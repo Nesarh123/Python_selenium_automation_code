@@ -13,7 +13,7 @@ class submit(baseclass):
         self.driver = driver
 
     # ---------- LOCATORS ----------
-    team = "//span[contains(text(),'{}')]"
+    teams = "//input[@name]"
     calender = "//div[@class='ant-picker-input']"
     all_dates = "//div[@class='ant-picker-cell-inner']"
     dates = "//div[@class='ant-picker-cell-inner'][normalize-space()='{}']"
@@ -21,8 +21,8 @@ class submit(baseclass):
     submit = "//button[@type='submit']"
 
     # ---------- WAIT METHODS ----------
-    def wait_team(self, assign_team):
-        formatted_xpath = self.team.format(assign_team)
+    def wait_teams(self, assign_team):
+        formatted_xpath = self.teams.format(assign_team)
         self.wait_for_clickability_of_element(By.XPATH, formatted_xpath)
 
     def wait_calender(self):
@@ -41,8 +41,8 @@ class submit(baseclass):
         self.wait_for_clickability_of_element(By.XPATH, self.submit)
 
     # ---------- GET METHODS ----------
-    def get_team(self, assign):
-        return self.driver.find_element(By.XPATH, self.team.format(assign))
+    def get_teams(self, assign):
+        return self.driver.find_element(By.XPATH, self.teams.format(assign))
 
     def get_calender(self):
         return self.driver.find_element(By.XPATH, self.calender)
@@ -62,8 +62,10 @@ class submit(baseclass):
 
     # ---------- ACTION METHODS ----------
     def click_team(self,assign):
-        self.wait_team(assign)
-        self.get_team(assign).click()
+        self.wait_teams(assign)
+        for team in self.get_teams(assign):
+            team.click()
+        self.logs.info("Clicked on the selected teams")
 
     def click_date(self, date):
         self.wait_calender()

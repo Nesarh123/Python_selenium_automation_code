@@ -1,5 +1,7 @@
 import logging
 import inspect
+import os
+
 from openpyxl import load_workbook
 
 class utils:
@@ -7,30 +9,28 @@ class utils:
     def logger(loglevel=logging.DEBUG):
         """
         Creates and returns a logger instance with the given log level.
-
-        - Dynamically sets the logger name based on the calling function.
-        - Writes logs to a file with timestamp, logger name, and message.
-        - Log file is overwritten on each execution (`mode='w'`).
-
-        Args:
-            loglevel (int): Logging level (e.g., logging.INFO, logging.ERROR)
-
-        Returns:
-            logger (logging.Logger): Configured logger object
+        Logs are saved to 'Logs/Logs.log' relative to the current script's directory.
         """
-        # Gets the name of the calling method to use as the logger name
+
+        # Get logger name from calling function
         log_name = inspect.stack()[1][3]
         logger = logging.getLogger(log_name)
         logger.setLevel(loglevel)
 
-        # Format for log messages
-        formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+        # Create 'Logs' directory relative to this file's location
+        current_dir = os.path.dirname(os.path.abspath(__file__))
+        log_dir = os.path.join(current_dir, "..", "Logs")
+        os.makedirs(log_dir, exist_ok=True)
 
-        # FileHandler to write logs to specified log file
-        fh = logging.FileHandler("D:\\Automation\\Rubick_Assignment\\Flow\\Logs\\Logs.log", mode='w')
+        # Create log file path
+        log_file_path = os.path.join(log_dir, "Logs.log")
+
+        # Create file handler with formatter
+        fh = logging.FileHandler(log_file_path, mode='w')
+        formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
         fh.setFormatter(formatter)
 
-        # Avoid adding multiple handlers if already added
+        # Add handler only once
         if not logger.hasHandlers():
             logger.addHandler(fh)
 
@@ -69,3 +69,33 @@ class utils:
         except Exception as ex:
             logging.error(f"Error while reading Excel file: {ex}")
             return []  # Return empty list on failure
+
+    @staticmethod
+    def get_test_data(sheet_name="Sheet1", file_name="Test_data.xlsx"):
+        """
+        Builds a portable path and loads Excel test data from the Testdata folder.
+
+        Args:
+            sheet_name (str): Name of the Excel sheet.
+            file_name (str): Excel file name in the Testdata folder.
+
+        Returns:
+            list: List of test data rows (excluding header).
+        """
+        current_dir = os.path.dirname(os.path.abspath(__file__))  # e.g., Flow/Utilities
+        excel_path = os.path.normpath(os.path.join(current_dir, "..", "Testdata", file_name))
+        return utils.read_xlsx(excel_path, sheet_name)
+
+    @staticmethod
+    def get_upload_file_path_by_name(file_name):
+        """
+        Returns the full path to a given filename inside the Testdata directory.
+        Args:
+            file_name (str): Name of the file (e.g., 'sku-template.xlsx')
+        Returns:
+            str: Absolute file path
+        """
+        current_dir = os.path.dirname(os.path.abspath(__file__))
+        testdata_path = os.path.normpath(os.path.join(current_dir, "..", "Testdata"))
+        file_path = os.path.join(testdata_path, file_name)
+        return file_path

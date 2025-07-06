@@ -15,7 +15,7 @@ from Flow.Utilities.Utils import utils
 
 # Load test data from Excel file and Sheet1 into result_data list
 # Each row from Excel is passed as parameters to the test
-result_data = utils.read_xlsx("D:\\Automation\\Rubick_Assignment\\Flow\\Testdata\\Test_data.xlsx", "Sheet1")
+result_data = utils.get_test_data("Sheet1")
 
 
 # Base test class using PyTest's fixture for setup
@@ -53,6 +53,7 @@ class TestCase:
         time.sleep(5)  # Wait for next screen transition
 
         # Step 4: Upload SKU file
+        #For now we need to manually, download the file, make some changes and then provide the location of the file
         self.upload = UploadFile(self.driver)
         self.upload.uploadfile(project_type)
         time.sleep(5) # Wait for upload confirmation
