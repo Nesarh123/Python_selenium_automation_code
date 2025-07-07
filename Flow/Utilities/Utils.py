@@ -85,17 +85,3 @@ class utils:
         current_dir = os.path.dirname(os.path.abspath(__file__))  # e.g., Flow/Utilities
         excel_path = os.path.normpath(os.path.join(current_dir, "..", "Testdata", file_name))
         return utils.read_xlsx(excel_path, sheet_name)
-
-    @staticmethod
-    def get_upload_file_path_by_name(file_name):
-        """
-        Returns the full path to a given filename inside the Testdata directory.
-        Args:
-            file_name (str): Name of the file (e.g., 'sku-template.xlsx')
-        Returns:
-            str: Absolute file path
-        """
-        current_dir = os.path.dirname(os.path.abspath(__file__))
-        testdata_path = os.path.normpath(os.path.join(current_dir, "..", "Testdata"))
-        file_path = os.path.join(testdata_path, file_name)
-        return file_path

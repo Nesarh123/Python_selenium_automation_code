@@ -77,7 +77,7 @@ class baseclass:
         Returns:
             WebElement once it's located in the DOM
         """
-        wait = WebDriverWait(self.driver, 60)
+        wait = WebDriverWait(self.driver, 30)
         return wait.until(EC.presence_of_element_located((locator_type, locator_value)))
 
     # -------------------------------------
@@ -93,7 +93,7 @@ class baseclass:
         Returns:
             WebElement when it is visible
         """
-        wait = WebDriverWait(self.driver, 60)
+        wait = WebDriverWait(self.driver, 30)
         return wait.until(EC.visibility_of_element_located((locator_type, locator_value)))
 
     # -------------------------------------
@@ -108,7 +108,7 @@ class baseclass:
         Returns:
             WebElement once it's clickable
         """
-        wait = WebDriverWait(self.driver, 60)
+        wait = WebDriverWait(self.driver, 30)
         return wait.until(EC.element_to_be_clickable((locator_type, locator_value)))
 
     # -------------------------------------
@@ -123,7 +123,7 @@ class baseclass:
         Returns:
             WebElement once it's clickable
         """
-        wait = WebDriverWait(self.driver, 60)
+        wait = WebDriverWait(self.driver, 30)
         return wait.until(EC.presence_of_all_elements_located((locator_type, locator_value)))
 
     # -------------------------------------

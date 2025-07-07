@@ -79,6 +79,7 @@ class Send(baseclass):
         Clicks the 'Send' button to trigger the notification action.
         Logs the action for traceability in test execution reports.
         """
+        self.wait_send_button()
         self.get_send_button().click()
         self.logs.info("Send Button Clicked")
 

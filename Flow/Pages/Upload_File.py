@@ -53,18 +53,15 @@ class UploadFile(baseclass):
         """
         file_input = self.get_upload_file()
         self.driver.execute_script("arguments[0].scrollIntoView(true);", file_input)
-        # Mapping of project types to file names
-        file_map = {
-            "cataloging": "sku-template.xlsx",
-            "content": "TASK-BULK-UPLOAD-TEMPLATE.xlsx"
-        }
         # Get the file name based on project type
-        file_name = file_map.get(project_type.lower())
-        if not file_name:
+        if project_type.lower() == "cataloging":
+            # Sends the local file path to the <input type="file"> element
+            file_input.send_keys(r"C:\Users\Admin\Downloads\sku-template.xlsx")
+        elif project_type.lower() == "content":
+            # Sends the local file path to the <input type="file"> element
+            file_input.send_keys(r"C:\Users\Admin\Downloads\TASK-BULK-UPLOAD-TEMPLATE.xlsx")
+        else:
             raise ValueError(f"Unsupported project type for file upload: {project_type}")
-        # Get full path from utils
-        file_path = utils.get_upload_file_path_by_name(file_name)
-        file_input.send_keys(file_path)
 
 
     def click_submit(self):

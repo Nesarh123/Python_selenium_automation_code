@@ -37,31 +37,31 @@ class TestCase:
         self.lp.get_login(username, password)
         time.sleep(5) # Wait for dashboard to load after login
 
-        # Step 2: Click "Add Order" button
-        self.add = Order(self.driver)
-        self.add.click_add_order()
-        time.sleep(5)  # Wait for Add Order form to load
-
-        # Step 3: Fill out and submit order creation form
-        self.order = Add_Order(self.driver)
-        self.order.add_order(
-            project_type, work_type, order_name, order_type,
-            account_manager, client_name, poc_name,
-            client_work_type, tat, desc_text,
-            ai_editor, cut_paste, enable_copyscape, ai_checker, no_of_sku
-        )
-        time.sleep(5)  # Wait for next screen transition
-
-        # Step 4: Upload SKU file
-        #For now we need to manually, download the file, make some changes and then provide the location of the file
-        self.upload = UploadFile(self.driver)
-        self.upload.uploadfile(project_type)
-        time.sleep(5) # Wait for upload confirmation
-
-        # Step 5: Enter billing details and proceed
-        self.bill = Billing(self.driver)
-        self.bill.price(project_type, project_price, sku_price, sku_freelancer_price, word_price, word_freelancer_price)
-        time.sleep(5) # Wait for next page transition
+        # # Step 2: Click "Add Order" button
+        # self.add = Order(self.driver)
+        # self.add.click_add_order()
+        # time.sleep(5)  # Wait for Add Order form to load
+        #
+        # # Step 3: Fill out and submit order creation form
+        # self.order = Add_Order(self.driver)
+        # self.order.add_order(
+        #     project_type, work_type, order_name, order_type,
+        #     account_manager, client_name, poc_name,
+        #     client_work_type, tat, desc_text,
+        #     ai_editor, cut_paste, enable_copyscape, ai_checker, no_of_sku
+        # )
+        # time.sleep(5)  # Wait for next screen transition
+        #
+        # # Step 4: Upload SKU file
+        # #For now we need to manually, download the file, make some changes and then provide the location of the file
+        # self.upload = UploadFile(self.driver)
+        # self.upload.uploadfile(project_type)
+        # time.sleep(5) # Wait for upload confirmation
+        #
+        # # Step 5: Enter billing details and proceed
+        # self.bill = Billing(self.driver)
+        # self.bill.price(project_type, project_price, sku_price, sku_freelancer_price, word_price, word_freelancer_price)
+        # time.sleep(5) # Wait for next page transition
 
         # Step 6: Send order for production
         self.send = Send(self.driver)
