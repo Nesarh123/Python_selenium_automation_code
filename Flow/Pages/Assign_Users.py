@@ -18,7 +18,7 @@ class Assignee(baseclass):
         super().__init__(driver)  # Call base class constructor
         self.driver = driver      # Set local driver
 
-    double_click = "//tbody/tr[2]/td"
+
     assign = "//span[normalize-space()='Assign Users']"
 
     # XPath locators for various UI elements used in the bulk assign flow
@@ -39,11 +39,9 @@ class Assignee(baseclass):
     assignee_user = "//div[@name='{}']//div[@class='ant-select-item-option-content']" #Format Example: editor h
     all_dates = "//div[@class='ant-picker-cell-inner']"
     ok_button = "//span[normalize-space()='OK']"
+    sku_viewer = "//span[text() = 'SKU Viewer']"
 
     #Wait Methods
-    def wait_double_click(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.double_click)
-
     def wait_assign(self):
         self.wait_for_clickability_of_element(By.XPATH, self.assign)
 
@@ -86,10 +84,10 @@ class Assignee(baseclass):
     def wait_ok(self):
         self.wait_for_clickability_of_element(By.XPATH, self.ok_button)
 
-    #Get_Methods
-    def get_double_click(self):
-        return self.driver.find_element(By.XPATH, self.double_click)
+    def wait_sku_viewer(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.sku_viewer)
 
+    #Get_Methods
     def get_assign(self):
         return self.driver.find_element(By.XPATH, self.assign)
 
@@ -132,15 +130,11 @@ class Assignee(baseclass):
     def get_ok(self):
         return self.driver.find_element(By.XPATH, self.ok_button)
 
+    def get_sku_viewer(self):
+        return self.driver.find_element(By.XPATH, self.sku_viewer)
+
     # ---- Action Methods ----
     # These methods perform complete actions using wait and getter methods
-    def double_clicked(self):
-        """Double-click on the tab"""
-        self.wait_double_click()
-        dc = self.get_double_click()
-        ActionChains(self.driver).double_click(dc).perform()
-        self.logs.info("Clicked the tab")
-
     def assigned(self):
         """Click on Assign Users tab"""
         self.wait_assign()
@@ -243,18 +237,18 @@ class Assignee(baseclass):
 
     # Bulk Assign Flow
     def bulk_assign_flow(self, role, role_tat, specific_date, role_assignee_user, number_of_tasks):
-        self.double_clicked()
         self.assigned()
         self.bulk_assigned()
         self.enter_number_of_tasks(number_of_tasks)
         self.editor(role, role_assignee_user)
         self.user_tat(role_tat, specific_date)
         self.click_bulk_assign()
+        self.get_sku_viewer().click()
 
     # Individual Assign Flow
     def individual_assign_flow(self, role, date_i, tat_i, role_assignee_user):
-        self.double_clicked()
         self.assigned()
         self.role_indi()
         self.editor(role, role_assignee_user)
         self.tat_indi(date_i, tat_i)
+        self.get_sku_viewer().click()

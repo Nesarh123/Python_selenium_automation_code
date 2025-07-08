@@ -55,39 +55,26 @@ def setup(request, browser):
 # ----------------------------
 # Screenshot Hook for pytest-html
 # ----------------------------
-@pytest.hookimpl(tryfirst=True, hookwrapper=True)
+@pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item):
-    pytest_html = item.config.pluginmanager.getplugin("html")
+    pytest_html = item.config.pluginmanager.getplugin('html')
     outcome = yield
     report = outcome.get_result()
-    extras = getattr(report, "extras", [])
-
-    if report.when == "call" and report.failed:
-        driver = getattr(item.instance, "driver", None) or getattr(item.config, "_driver", None)
-
-        if driver:
-            report_dir = os.path.dirname(item.config.option.htmlpath)
-            screenshot_dir = os.path.join(report_dir, "Screenshots")
-            os.makedirs(screenshot_dir, exist_ok=True)
-
-            safe_nodeid = re.sub(r'[^\w\d-]', '_', report.nodeid)
-            file_name = f"{safe_nodeid}.png"
-            file_path = os.path.join(screenshot_dir, file_name)
-
-            try:
-                driver.save_screenshot(file_path)
-                html = (
-                    f'<div><img src="Screenshots/{file_name}" '
-                    f'alt="screenshot" style="width:304px;height:228px;" '
-                    f'onclick="window.open(this.src)" align="right"/></div>'
-                )
-                extras.append(pytest_html.extras.html(html))
-            except Exception as e:
-                print(f"Screenshot failed: {e}")
-
-        report.extras = extras
+    extra = getattr(report, 'extra', [])
+    if report.when == 'call':
+        xfail = hasattr(report, 'wasxfail')
+        if (report.skipped and xfail) or (report.failed and not xfail) or report.passed:
+            report_directory = os.path.dirname(item.config.option.htmlpath)
+            file_name = report.nodeid.replace("::", "_").replace(":", "_").replace("/", "_") + ".png"
+            destination_file = os.path.join(report_directory, file_name)
+            driver.save_screenshot(destination_file)
+            if file_name:
+                html = '<div><img src="{}" alt="screenshot" style="width:304px;height:228px;" ' \
+                       'onclick="window.open(this.src)" align="right"/></div>'.format(file_name)
+                extra.append(pytest_html.extras.html(html))
+        report.extras = extra
 # ----------------------------
 # Custom HTML report title
 # ----------------------------
 def pytest_html_report_title(report):
-    report.title = "Rubick Test Report"
+    report.title = "Rubick_Flow_Report"

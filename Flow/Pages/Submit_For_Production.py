@@ -18,9 +18,9 @@ class submit(baseclass):
     # ---------- LOCATORS ----------
     teams = "//span[contains(text(),'{}')]"
     calender = "//input[@id='date-{}']"
-    all_dates = "(//td[@title])"
+    all_dates = "//div[@class='ant-picker-cell-inner']"
     dates = "//div[@class='ant-picker-cell-inner'][normalize-space()='{}']"
-    ok = "//span[normalize-space()='OK']"
+    ok = "//div[@class='ant-picker-dropdown css-sjgk7s ant-picker-dropdown-placement-bottomLeft']//div[@class='ant-picker-panel-container ant-picker-datetime-panel-container']//div[@class='ant-picker-panel-layout']//div//span[contains(text(),'OK')]"
     submit = "//button[@type='submit']"
 
     # ---------- WAIT METHODS ----------
@@ -31,13 +31,13 @@ class submit(baseclass):
         self.wait_for_clickability_of_element(By.XPATH, self.calender.format(assign_team))
 
     def wait_all_dates(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.all_dates)
+        self.wait_for_presence_of_element(By.XPATH, self.all_dates)
 
     def wait_date(self, date):
         self.wait_for_clickability_of_element(By.XPATH, self.dates.format(date))
 
     def wait_ok(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.ok)
+        self.wait_for_presence_of_element(By.XPATH, self.ok)
 
     def wait_submit(self):
         self.wait_for_clickability_of_element(By.XPATH, self.submit)
@@ -70,42 +70,47 @@ class submit(baseclass):
             self.get_teams(team).click()
 
     def click_date(self, assign_team, date):
-        # Iterate through each role (e.g., "Editor", "Reviewer") in the comma-separated assign_team string
-        for team in assign_team.split(','):
-            team = team.strip()  # Remove extra whitespace from role name
-            team_id = team.lower()  # Convert role to lowercase (used in input field IDs)
+        # Define mapping of team_id to calendar table index
+        team_calendar_xpath_map = {
+            "editor": "(//table[@class='ant-picker-content'])[1]//td",
+            "reviewer": "(//table[@class='ant-picker-content'])[2]//td",
+            "writer" : "(//table[@class='ant-picker-content'])[3]//td)"
+            # Add more team mappings here if needed
+        }
 
-            # Wait for the calendar input for this role and click it to open the calendar popup
+        for team in assign_team.split(','):
+            team = team.strip()
+            team_id = team.lower()
+
+            # Wait for and open the calendar for the given team
             self.wait_calender(team_id)
             self.get_calender(team_id).click()
 
             try:
-                # Wait until all dates in the calendar are visible
+                # Wait for the calendar dates to be visible
                 self.wait_all_dates()
 
-                # If team is Editor, find the first calendar popup table and click the matching date
-                if team_id == "editor":
-                    dates_editor = self.driver.find_elements(By.XPATH, "(//table[@class='ant-picker-content'])[1]//td")
-                    for date_element in dates_editor:
-                        if date_element.is_displayed() and date_element.text.strip() == date:
-                            date_element.click()  # Click the desired date
-                            break
+                # Get corresponding XPath from dictionary
+                date_xpath = team_calendar_xpath_map.get(team_id)
+                if not date_xpath:
+                    raise ValueError(f"No calendar XPath mapping found for team: {team_id}")
 
-                # If team is Reviewer, find the second calendar popup table and click the matching date
-                if team_id == "reviewer":
-                    dates_reviewer = self.driver.find_elements(By.XPATH,
-                                                               "(//table[@class='ant-picker-content'])[2]//td")
-                    for date_element in dates_reviewer:
-                        if date_element.is_displayed() and date_element.text.strip() == date:
-                            date_element.click()  # Click the desired date
-                            break
+                # Get all date elements from the calendar
+                date_elements = self.driver.find_elements(By.XPATH, date_xpath)
 
-                # Wait for the visible OK button (of the currently open calendar popup) and click it to confirm the date
+                # Click on the matching date
+                for date_element in date_elements:
+                    if date_element.is_displayed() and date_element.text.strip() == date:
+                        date_element.click()
+                        break
+
+                # Confirm date selection by clicking OK
                 self.wait_ok()
+                time.sleep(4)
                 self.get_ok().click()
 
             except Exception:
-                # Raise any exceptions encountered during the date selection process
+            # Optionally: log or screenshot here
                 raise
 
     def submit_prod(self, assign_team, date):

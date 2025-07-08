@@ -3,12 +3,13 @@ import pytest
 
 # Importing Page Object Model (POM) classes for each page/screen
 from Flow.Pages.login import Login  # Handles login functionality
-from Flow.Pages.Home_Page import Order, Send # Handles everything in the Home Page
+from Flow.Pages.Home_Page import Order, Send, DoubleClick  # Handles everything in the Home Page
 from Flow.Pages.Add_Order import Add_Order  # Handles filling out the Add Order form
 from Flow.Pages.Upload_File import UploadFile  # Handles uploading SKU files
 from Flow.Pages.Billing_details import Billing  # Handles entering billing information
 from Flow.Pages.Submit_For_Production import submit  # Handles Cataloguer selection and date submission
 from Flow.Pages.Assign_Users import Assignee  # Handles assigning tasks via Bulk Assign
+from Flow.Pages.Complete_Action import Complete_Using_List_View, Complete_Using_Grid_View
 
 # Utility class for logging and reading data from Excel
 from Flow.Utilities.Utils import utils
@@ -64,21 +65,26 @@ class TestCase:
         # time.sleep(5) # Wait for next page transition
 
         # Step 6: Send order for production
-        self.send = Send(self.driver)
-        self.send.send()
-        time.sleep(5) # Wait for cataloguer selection screen
+        # self.send = Send(self.driver)
+        # self.send.send()
+        # time.sleep(5) # Wait for cataloguer selection screen
 
         # Step 7: Select Cataloguer and Date, then Submit for Production
-        self.submit = submit(self.driver)
-        self.submit.submit_prod(assign_team, date)
-        time.sleep(5)  # Wait for order submission confirmation
+        # self.submit = submit(self.driver)
+        # self.submit.submit_prod(assign_team, date)
+        # time.sleep(5)  # Wait for order submission confirmation
 
-        # Step 8: Assign the task to a user using bulk assign
+        #Step 8: Double Click on the tab in the home page to go to the sku page
+        self.doubleclick = DoubleClick(self.driver)
+        self.doubleclick.double_clicked()
+        time.sleep(5)
+
+        # Step 9: Assign the task to a user using bulk assign
         # self.assign = Assignee(self.driver)
         # self.assign.assigning(flow_type, role, role_tat, specific_date, specific_tat_i, specific_date_i, role_assignee_user, number_of_tasks)
         # time.sleep(5) # Wait for SKU Viewer to reload
 
-        # Step 9: Complete the order by clicking Edit and Submit
-        # self.complete = Complete(self.driver)
-        # self.complete.completed()
-        # time.sleep(5) # Final confirmation and completion
+        # Step 10: Complete the order by clicking Edit and Submit
+        self.complete = Complete_Using_Grid_View(self.driver)
+        self.complete.completed_grid_view()
+        time.sleep(5) # Final confirmation and completion

@@ -1,5 +1,6 @@
 # Import required modules
 import logging
+from selenium.webdriver import ActionChains
 from selenium.webdriver.common.by import By
 from Flow.Bases.Base_class import baseclass
 from Flow.Utilities.Utils import utils
@@ -82,4 +83,31 @@ class Send(baseclass):
         self.wait_send_button()
         self.get_send_button().click()
         self.logs.info("Send Button Clicked")
+
+class DoubleClick(baseclass):
+
+    # Logger instance initialized with INFO level for debugging and reporting
+    logs = utils.logger(loglevel=logging.INFO)
+
+    # Constructor: accepts the Selenium WebDriver instance
+    def __init__(self, driver):
+        super().__init__(driver)  # Call to baseclass constructor for utility methods
+        self.driver = driver  # Assign driver for local use in this class
+
+    double_click = "//tbody/tr[2]/td"
+
+    def wait_double_click(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.double_click)
+
+    def get_double_click(self):
+        return self.driver.find_element(By.XPATH, self.double_click)
+
+    def double_clicked(self):
+        """Double-click on the tab"""
+        self.wait_double_click()
+        dc = self.get_double_click()
+        ActionChains(self.driver).double_click(dc).perform()
+        self.logs.info("Clicked the tab")
+
+
 
