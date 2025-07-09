@@ -2,6 +2,7 @@
 import logging
 import time
 
+from Flow.Pages.Submit_For_Production import submit
 from selenium.webdriver.common.by import By
 from Flow.Bases.Base_class import baseclass
 from Flow.Utilities.Utils import utils
@@ -22,6 +23,8 @@ class Complete_Using_Grid_View(baseclass):
     left_bar = "//div[@class='bar completed-bar-active left-bar']"  # First element of the stage bar element
     middle_bar = "//div[@class='bar middle-bar completed-bar-active']"  # Second element of the stage bar element
     right_bar = "//div[@class='bar right-bar completed-bar-active']"  # Third element of the stage bar element
+    submit_anyway = "//button[@type='submit']"
+    back_button = "(//div[@class='single-sku-editor-footer-prev-next']//*[name()='svg'])[1]"
     submit_button = "//button[@type = 'button']//span[text() = 'Approve']"
     success_message = "//div[@class = 'description-success']"  # Message shown after successful submission
     list_view = "//div[5]//button[1]"
@@ -49,6 +52,14 @@ class Complete_Using_Grid_View(baseclass):
     def wait_right_bar(self):
         """Waits until the 'right bar' button is present"""
         self.wait_for_clickability_of_element(By.XPATH, self.right_bar)
+
+    def wait_submit_anyway(self):
+        """Waits until the 'sumit anyway' button is present"""
+        self.wait_for_clickability_of_element(By.XPATH, self.submit_anyway)
+
+    def wait_back_button(self):
+        """Waits until the 'Back' button is present"""
+        self.wait_for_clickability_of_element(By.XPATH, self.back_button)
 
     def wait_submit_button(self):
         """Waits until the 'submit button' button is present"""
@@ -89,6 +100,14 @@ class Complete_Using_Grid_View(baseclass):
         """Returns the 'right bar' button WebElement"""
         return self.driver.find_element(By.XPATH, self.right_bar)
 
+    def get_submit_anyway(self):
+        """Returns the 'sumit anyway' button WebElement"""
+        return self.driver.find_element(By.XPATH, self.submit_anyway)
+
+    def get_back_button(self):
+        """Returns the 'Back' button WebElement"""
+        return self.driver.find_element(By.XPATH, self.back_button)
+
     def get_submit_button(self):
         """Returns the 'submit button' button WebElement"""
         return self.driver.find_element(By.XPATH, self.submit_button)
@@ -116,27 +135,70 @@ class Complete_Using_Grid_View(baseclass):
         self.get_grid_view().click()
         self.logs.info("Grid View Clicked")
 
+    def click_submit_anyway_button(self):
+        self.wait_submit_anyway()
+        if self.get_submit_anyway().is_displayed():
+            self.get_submit_anyway().click()
+        self.logs.info("Submit Anyway Button Clicked")
+
     def perform_submission(self):
         """Clicks the submit button"""
         self.wait_submit_button()
         self.get_submit_button().click()
         self.logs.info("Submit Button Clicked")
 
+    def click_back_button(self):
+        """Clicks on back button"""
+        self.wait_back_button()
+        self.get_back_button().click()
+        self.logs.info("Back Button Clicked")
+
     def handle_stages(self):
         stages = [
-            {"wait": self.wait_left_bar, "get": self.get_left_bar,
-             "log": "AM has assigned the task to the cataloger"},
-            {"wait": self.wait_middle_bar, "get": self.get_middle_bar,
-             "log": "Cataloger has completed the task and clicked on submit button"},
-            {"wait": self.wait_right_bar, "get": self.get_right_bar,
-             "log": "AM has approved the task"},
+            {
+                "name": "left",
+                "is_done": lambda: self.get_left_bar().is_displayed(),
+                "wait": self.wait_left_bar,
+                "log": "AM has assigned the task to the cataloger"
+            },
+            {
+                "name": "middle",
+                "is_done": lambda: self.get_middle_bar().is_displayed(),
+                "wait": self.wait_middle_bar,
+                "log": "Cataloger has completed the task and clicked on submit button"
+            },
+            {
+                "name": "right",
+                "is_done": lambda: self.get_right_bar().is_displayed(),
+                "wait": self.wait_right_bar,
+                "log": "AM has approved the task"
+            }
         ]
+
+        stages_to_submit = []
+
+        # Collect stages that are not yet done (not visible)
         for stage in stages:
             try:
-                stage["wait"]()  # Wait for stage element
-                stage["get"]()  # Get stage element (or click inside if needed)
-                self.perform_submission()  # Perform submission action
-                self.logs.info(stage["log"])  # Log the stage step
+                if not stage["is_done"]():
+                    stages_to_submit.append(stage)
+            except Exception as e:
+                self.logs.error(f"Error while checking stage '{stage['name']}': {str(e)}")
+                raise
+
+        # If all stages are done, just return (continue with next flow)
+        if not stages_to_submit:
+            self.logs.info("All stages already completed. Skipping submission.")
+            return
+
+        # Submit for remaining stages
+        for stage in stages_to_submit:
+            try:
+                stage["wait"]()
+                self.perform_submission()
+                self.click_submit_anyway_button()
+                self.click_back_button()
+                self.logs.info(f"Completed stage: {stage['log']}")
             except Exception as e:
                 self.logs.error(f"Stage failed: {stage['log']} | Error: {str(e)}")
                 raise
