@@ -118,22 +118,9 @@ class Reusable_Methods(baseclass):
         super().__init__(driver)  # Call to baseclass constructor for utility methods
         self.driver = driver  # Assign driver for local use in this class
 
-    
-class Delete(baseclass):
-
-    # Logger instance initialized with INFO level for debugging and reporting
-    logs = utils.logger(loglevel=logging.INFO)
-
-    # Constructor: accepts the Selenium WebDriver instance
-    def __init__(self, driver):
-        super().__init__(driver)  # Call to baseclass constructor for utility methods
-        self.driver = driver  # Assign driver for local use in this class
-
     # XPath locators for various elements involved in the delete operation
     particular_order = "//span[@class='capitalize'][normalize-space()='{}']"
     options_button = "(//span[@class='material-symbols-sharp options-icon'][normalize-space()='more_vert'])"
-    delete_button = "//span[normalize-space()='Delete']"
-    ok_button = "//span[normalize-space()='OK']"
     success_message = "//div[@class = 'description-success']"
 
     # Wait until the specific order name is clickable
@@ -143,14 +130,6 @@ class Delete(baseclass):
     # Wait until the options (three-dot) button is clickable
     def wait_options_button(self):
         self.wait_for_clickability_of_element(By.XPATH, self.options_button)
-
-    # Wait until the delete button is clickable
-    def wait_delete_button(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.delete_button)
-
-    # Wait until the OK button in the confirmation dialog is clickable
-    def wait_ok_button(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.ok_button)
 
     # Wait until the success message is visible after deletion
     def wait_success_message(self):
@@ -163,14 +142,6 @@ class Delete(baseclass):
     # Get all WebElements of the options buttons (for all orders)
     def get_options_button(self):
         return self.driver.find_elements(By.XPATH, self.options_button)
-
-    # Click the delete button element
-    def get_delete_button(self):
-        return self.driver.find_element(By.XPATH, self.delete_button).click()
-
-    # Click the OK button element in the confirmation dialog
-    def get_ok_button(self):
-        return self.driver.find_element(By.XPATH, self.ok_button).click()
 
     # Get the success message WebElement after deletion
     def get_success_message(self):
@@ -186,6 +157,44 @@ class Delete(baseclass):
                 break
         self.logs.info("Options Button Clicked")
 
+    # Assert the success message for the options
+    def assert_success_message(self):
+        self.wait_success_message()  # Wait for confirmation message
+        assert self.get_success_message().is_displayed()  # Verify success
+        self.logs.info("Assertion is successful")
+
+
+class Delete(baseclass):
+
+    # Logger instance initialized with INFO level for debugging and reporting
+    logs = utils.logger(loglevel=logging.INFO)
+
+    # Constructor: accepts the Selenium WebDriver instance
+    def __init__(self, driver):
+        super().__init__(driver)  # Call to baseclass constructor for utility methods
+        self.driver = driver  # Assign driver for local use in this class
+        self.helper = Reusable_Methods(driver) # reuse logic from Reusable Methods Class
+
+    # XPath locators for various elements involved in the delete operation
+    delete_button = "//span[normalize-space()='Delete']"
+    ok_button = "//span[normalize-space()='OK']"
+
+    # Wait until the delete button is clickable
+    def wait_delete_button(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.delete_button)
+
+    # Wait until the OK button in the confirmation dialog is clickable
+    def wait_ok_button(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.ok_button)
+
+    # Click the delete button element
+    def get_delete_button(self):
+        return self.driver.find_element(By.XPATH, self.delete_button).click()
+
+    # Click the OK button element in the confirmation dialog
+    def get_ok_button(self):
+        return self.driver.find_element(By.XPATH, self.ok_button).click()
+
     # Click the delete option from the dropdown
     def click_delete_button(self):
         self.wait_delete_button()
@@ -200,11 +209,10 @@ class Delete(baseclass):
 
     # High-level method to perform the full delete order flow
     def delete_order(self, ordername):
-        self.click_options_button(ordername)  # Open options for specific order
+        self.helper.click_options_button(ordername)  # Open options for specific order
         self.click_delete_button()            # Click Delete
         self.click_ok_button()                # Confirm deletion
-        self.wait_success_message()           # Wait for confirmation message
-        assert self.get_success_message().is_displayed()  # Verify success
+        self.helper.assert_success_message() # Assert the success message
         self.logs.info("Order is deleted")    # Log deletion
 
 class Hold(baseclass):
@@ -215,7 +223,7 @@ class Hold(baseclass):
     def __init__(self, driver):
         super().__init__(driver)  # Call to baseclass constructor for utility methods
         self.driver = driver  # Assign driver for local use in this class
-        self.helper_delete = Delete(driver)  # reuse logic from Delete
+        self.helper = Reusable_Methods(driver) # reuse logic from Reusable Methods Class
 
     hold_button = "//span[normalize-space()='Hold']"
 
@@ -232,9 +240,9 @@ class Hold(baseclass):
 
     def hold_order(self, ordername):
         try:
-            self.helper_delete.click_options_button(ordername)  # Open options for specific order
+            self.helper.click_options_button(ordername)  # Open options for specific order
             self.click_hold_button()
-            assert self.helper_delete.get_success_message().is_displayed()
+            self.helper.assert_success_message()
             self.logs.info("The order is on hold")
         except Exception:
             self.logs.error("There is an exception while holding the order")
@@ -248,11 +256,33 @@ class Resume_Order(baseclass):
     def __init__(self, driver):
         super().__init__(driver)  # Call to baseclass constructor for utility methods
         self.driver = driver  # Assign driver for local use in this class
-        self.helper_hold = Hold(driver)  # reuse logic from Hold
+        self.helper = Reusable_Methods(driver) # reuse logic from Reusable Methods Class
+        self.helper_hold = Hold(self.driver) #reuse logic from Hold Class
 
 
     resume_button = "//span[normalize-space()='Resume']"
 
+    def wait_resume_button(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.resume_button)
+
+    def get_resume_button(self):
+        return self.driver.find_element(By.XPATH, self.resume_button)
+
+    def click_resume_button(self):
+        self.wait_resume_button()
+        self.get_resume_button().click()
+        self.logs.info("Resume Button Clicked")
+
+    def resume_order(self, ordername):
+        try:
+            self.helper.click_options_button(ordername)
+            self.helper_hold.click_hold_button()
+            self.helper.click_options_button(ordername)
+            self.click_resume_button()
+            self.helper.assert_success_message()
+        except Exception:
+            self.logs.error("There is an exception while resuming the order")
+            raise
 
 class Logout(baseclass):
     # Logger instance initialized with INFO level for debugging and reporting
