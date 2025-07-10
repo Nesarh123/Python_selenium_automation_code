@@ -16,15 +16,21 @@ class Edit_Grid_View(baseclass):
 
     # XPath locator for the Grid View button
     grid_view = "//button[2]"
-    edit =
+    edit = "//span[normalize-space() = 'Edit']"
 
     # Waits until the Grid View button is clickable
     def wait_grid_view(self):
         self.wait_for_clickability_of_element(By.XPATH, self.grid_view)
 
+    def wait_edit(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.edit)
+
     # Returns the WebElement of the Grid View button
     def get_grid_view(self):
         return self.driver.find_element(By.XPATH, self.grid_view)
+
+    def get_edit(self):
+        return self.driver.find_element(By.XPATH, self.edit)
 
     # Waits for the Grid View button to be clickable and then clicks it
     def click_grid_view(self):
@@ -34,6 +40,24 @@ class Edit_Grid_View(baseclass):
             self.logs.info("Clicked on Grid View")  # Log the action
         except Exception as e:
             self.logs.error(f"Error occurred while clicking on Grid View button. Error: {e}")
+            raise
+
+    def click_edit(self):
+        try:
+            self.wait_edit()
+            self.get_edit().click()
+            self.logs.info("Clicked on Edit View")
+        except Exception as e:
+            self.logs.error(f"Error occurred while clicking on Edit View. Error: {e}")
+            raise
+
+    def sku_grid_view(self):
+        try:
+            self.click_grid_view()
+            self.click_edit()
+            self.logs.info("We are in the edit screen of sku grid view page")
+        except Exception as e:
+            self.logs.error(f"Error occurred while clicking on SKU Grid View. Error: {e}")
             raise
 
 class Mandatory_Attributes(baseclass):
@@ -235,3 +259,53 @@ class Optional_Attributes(baseclass):
     def wait_bottom_closure(self):
         self.wait_for_clickability_of_element(By.XPATH, self.select_bottom_closure)
 
+    def wait_wash_care(self):
+        self.wait_for_visibility_of_element(By.XPATH, self.select_wash_care)
+
+    def wait_sustainable(self):
+        self.wait_for_visibility_of_element(By.XPATH, self.select_sustainable)
+
+    def wait_character(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_character)
+
+    def wait_multipack_set(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_multipack_set)
+
+    def wait_discount(self):
+        self.wait_for_visibility_of_element(By.XPATH, self.select_discount)
+
+    def get_bottom_closure(self):
+        return self.driver.find_elements(By.XPATH, self.select_bottom_closure)
+
+    def get_wash_care(self):
+        return self.driver.find_element(By.XPATH, self.select_wash_care)
+
+    def get_sustainable(self):
+        return self.driver.find_element(By.XPATH, self.select_sustainable)
+
+    def get_character(self):
+        return self.driver.find_elements(By.XPATH, self.select_character)
+
+    def get_multipack_set(self):
+        return self.driver.find_elements(By.XPATH, self.select_multipack_set)
+
+    def get_discount(self):
+        return self.driver.find_element(By.XPATH, self.select_discount)
+
+class Images(baseclass):
+
+    # Initialize logger with INFO level
+    logs = utils.logger(loglevel=logging.INFO)
+
+    # Constructor: accepts the Selenium WebDriver instance
+    def __init__(self, driver):
+        super().__init__(driver)  # Call to baseclass constructor for utility methods
+        self.driver = driver  # Assign driver for local use in this class
+
+    select_product_images = "(//div[@class='horizontal-draggable-container']//child::div[@role = 'button'])[1]"
+
+    def wait_product_images(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_product_images)
+
+    def get_product_images(self):
+        return self.driver.find_elements(By.XPATH, self.select_product_images)

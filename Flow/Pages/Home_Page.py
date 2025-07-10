@@ -109,6 +109,16 @@ class DoubleClick(baseclass):
         ActionChains(self.driver).double_click(dc).perform()
         self.logs.info("Clicked the tab")
 
+class Reusable_Methods(baseclass):
+    # Logger instance initialized with INFO level for debugging and reporting
+    logs = utils.logger(loglevel=logging.INFO)
+
+    # Constructor: accepts the Selenium WebDriver instance
+    def __init__(self, driver):
+        super().__init__(driver)  # Call to baseclass constructor for utility methods
+        self.driver = driver  # Assign driver for local use in this class
+
+    
 class Delete(baseclass):
 
     # Logger instance initialized with INFO level for debugging and reporting
@@ -196,6 +206,53 @@ class Delete(baseclass):
         self.wait_success_message()           # Wait for confirmation message
         assert self.get_success_message().is_displayed()  # Verify success
         self.logs.info("Order is deleted")    # Log deletion
+
+class Hold(baseclass):
+    # Logger instance initialized with INFO level for debugging and reporting
+    logs = utils.logger(loglevel=logging.INFO)
+
+    # Constructor: accepts the Selenium WebDriver instance
+    def __init__(self, driver):
+        super().__init__(driver)  # Call to baseclass constructor for utility methods
+        self.driver = driver  # Assign driver for local use in this class
+        self.helper_delete = Delete(driver)  # reuse logic from Delete
+
+    hold_button = "//span[normalize-space()='Hold']"
+
+    def wait_hold_button(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.hold_button)
+
+    def get_hold_button(self):
+        return self.driver.find_element(By.XPATH, self.hold_button)
+
+    def click_hold_button(self):
+        self.wait_hold_button()
+        self.get_hold_button().click()
+        self.logs.info("Hold Button Clicked")
+
+    def hold_order(self, ordername):
+        try:
+            self.helper_delete.click_options_button(ordername)  # Open options for specific order
+            self.click_hold_button()
+            assert self.helper_delete.get_success_message().is_displayed()
+            self.logs.info("The order is on hold")
+        except Exception:
+            self.logs.error("There is an exception while holding the order")
+            raise
+
+class Resume_Order(baseclass):
+    # Logger instance initialized with INFO level for debugging and reporting
+    logs = utils.logger(loglevel=logging.INFO)
+
+    # Constructor: accepts the Selenium WebDriver instance
+    def __init__(self, driver):
+        super().__init__(driver)  # Call to baseclass constructor for utility methods
+        self.driver = driver  # Assign driver for local use in this class
+        self.helper_hold = Hold(driver)  # reuse logic from Hold
+
+
+    resume_button = "//span[normalize-space()='Resume']"
+
 
 class Logout(baseclass):
     # Logger instance initialized with INFO level for debugging and reporting
