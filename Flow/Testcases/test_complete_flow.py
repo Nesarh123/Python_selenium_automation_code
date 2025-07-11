@@ -21,7 +21,7 @@ result_data = utils.get_test_data("Complete_Flow")
 
 # Base test class using PyTest's fixture for setup
 @pytest.mark.usefixtures("setup")
-class TestCase:
+class TestCase_Complete_Flow:
 
     # Test is run with each row of Excel data (parameterized)
     @pytest.mark.parametrize(
