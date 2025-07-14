@@ -23,17 +23,17 @@ class TestCase_hold_order:
 
     # Test is run with each row of Excel data (parameterized)
     @pytest.mark.parametrize(
-        ("username", "password", "project_type", "work_type", "order_name", "order_type", "account_manager", "client_name", "poc_name", "client_work_type", "tat", "ai_editor",
+        ("username", "password", "org_name", "project_type", "work_type", "order_name", "order_type", "account_manager", "client_name", "poc_name", "client_work_type", "tat", "ai_editor",
          "cut_paste" , "enable_copyscape", "ai_checker", "no_of_sku", "desc_text", "project_price", "sku_price", "sku_freelancer_price", "word_price", "word_freelancer_price",
          "ordername"),
         result_data
     )
-    def test_hold_order(self, username, password, project_type, work_type, order_name, order_type, account_manager, client_name, poc_name, client_work_type, tat, ai_editor,
+    def test_hold_order(self, username, password, org_name, project_type, work_type, order_name, order_type, account_manager, client_name, poc_name, client_work_type, tat, ai_editor,
                    cut_paste, enable_copyscape, ai_checker, no_of_sku,desc_text, project_price, sku_price, sku_freelancer_price, word_price, word_freelancer_price, ordername):
 
         # Step 1: Login to the application
         self.lp = Login(self.driver)
-        self.lp.get_login(username, password)
+        self.lp.get_login(username, password, org_name)
         time.sleep(5)  # Wait for dashboard to load after login
 
         # Step 2: Click "Add Order" button

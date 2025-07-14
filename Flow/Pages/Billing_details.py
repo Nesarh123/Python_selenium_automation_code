@@ -1,5 +1,6 @@
 # Importing necessary modules
 import logging
+import time
 from selenium.webdriver.common.by import By
 from Flow.Bases.Base_class import baseclass
 from Flow.Utilities.Utils import utils
@@ -105,80 +106,105 @@ class Billing(baseclass):
     # Project Pricing Method
 
     def project_pricing(self, project_price):
-        self.select_pricing = "project"  # Assign the select_pricing to project
-        self.wait_project()  # Wait for the "Project Level Pricing" option to appear
-        self.get_project().click()  # Click on "Project Level Pricing"
+        self.select_pricing = "project"
+        self.wait_project()
+        self.get_project().click()
         self.logs.info("Clicked on Project Level Pricing")
 
-        self.wait_project_price()  # Wait for "Total Project Revenue" input field to be visible
-        self.get_project_price().send_keys(project_price)  # Enter the given price
-        self.logs.info("Entered price for Project Level Pricing")
+        # Enter Project Price if provided
+        self.wait_project_price()
+        if project_price and project_price.strip().lower() != "none":
+            self.get_project_price().send_keys(str(project_price))
+            self.logs.info("Entered Project Level price")
+        else:
+            self.logs.info("Project price not provided")
 
     def sku_pricing(self, sku_price, sku_freelancer_price):
-        self.select_pricing = "sku"  # Assign the select_pricing to sku
-        self.wait_sku() # Wait for the "SKU Level Pricing" option to appear
-        self.get_sku().click()  # Click on "SKU Level Pricing"
+        self.select_pricing = "sku"
+        self.wait_sku()
+        self.get_sku().click()
         self.logs.info("Clicked on Sku Level Pricing")
 
-        self.wait_sku_price() # Wait for "Price Per SKU" input field
-        self.get_sku_price().send_keys(sku_price) # Enter the "Price Per SKU"
-        self.logs.info("Entered price on Sku Level Pricing")
+        # Enter SKU Price if provided
+        self.wait_sku_price()
+        if sku_price and sku_price.strip().lower() != "none":
+            self.get_sku_price().send_keys(str(sku_price))
+            self.logs.info("Entered SKU price")
+        else:
+            self.logs.info("SKU price not provided")
 
-        self.wait_sku_freelancer_price() # Wait for "Freelancer Price Per SKU" input field to be visible
-        self.get_sku_freelancer_price().send_keys(sku_freelancer_price)  # Enter the "Freelancer Price Per SKU"
-        self.logs.info("Entered price on Freelancer Sku Level Pricing")
+        # Enter Freelancer SKU Price if provided
+        self.wait_sku_freelancer_price()
+        if sku_freelancer_price and sku_freelancer_price.strip().lower() != "none":
+            self.get_sku_freelancer_price().send_keys(str(sku_freelancer_price))
+            self.logs.info("Entered Freelancer SKU price")
+        else:
+            self.logs.info("Freelancer SKU price not provided")
+
 
     def word_pricing(self, word_price, word_freelancer_price):
-        self.select_pricing = "word"  # Assign the select_pricing to word
-        self.wait_word() # Wait for the "Word Level Pricing" option to appear
-        self.get_word().click()   # Click on "Word Level Pricing"
+        self.select_pricing = "word"
+        self.wait_word()
+        self.get_word().click()
         self.logs.info("Clicked on Word Level Pricing")
 
-        self.wait_client_price() # Wait for the "Client Price Per Word" option to appear
-        self.get_client_price().send_keys(word_price) # Enter the "Client Price Per Word"
-        self.logs.info("Entered price on Word Level Pricing")
+        # Enter Word Price if provided
+        self.wait_word_price()
+        if word_price and word_price.strip().lower() != "none":
+            self.get_word_price().send_keys(str(word_price))
+            self.logs.info("Entered Word price")
+        else:
+            self.logs.info("Word price not provided")
 
-        self.wait_word_freelancer_price() # Wait for the "Client Price Per Word" option to appear
-        self.get_word_freelancer_price().send_keys(word_freelancer_price) # Enter the "Client Price Per Word"
-        self.logs.info("Entered price on Freelancer Word Level Pricing")
+        # Enter Freelancer Word Price if provided
+        self.wait_word_freelancer_price()
+        if word_freelancer_price and word_freelancer_price.strip().lower() != "none":
+            self.get_word_freelancer_price().send_keys(str(word_freelancer_price))
+            self.logs.info("Entered Freelancer Word price")
+        else:
+            self.logs.info("Freelancer Word price not provided")
 
     # Performs the complete pricing flow
     def price(self, project_type, project_price, sku_price, sku_freelancer_price, word_price, word_freelancer_price):
         try:
-            # Automatically determine which pricing element is available
-            if self.is_element_present(By.XPATH, self.select_project_level):
-                self.select_pricing = "project"
-            elif self.is_element_present(By.XPATH, self.select_sku_level):
-                self.select_pricing = "sku"
-            elif self.is_element_present(By.XPATH, self.select_word_level):
-                self.select_pricing = "word"
-            else:
-                self.logs.error("No valid pricing method found on screen")
-                raise ValueError("No valid pricing method found on screen")
+            project_type = project_type.lower()
+            self.logs.info(f"Billing flow for project type: {project_type}")
 
-            if project_type.lower() == "cataloging" or project_type.lower() == "other task":
-                if self.select_pricing == "project":
-                    self.project_pricing(project_price)
-                elif self.select_pricing == "sku":
+            if project_type in ["cataloging", "other task"]:
+                if sku_price:
+                    self.select_pricing = "sku"
                     self.sku_pricing(sku_price, sku_freelancer_price)
                 else:
-                    self.logs.error("Selected pricing is not available")
-                    raise ValueError
-
-            elif project_type.lower() == "content":
-                if self.select_pricing == "project":
+                    self.select_pricing = "project"
                     self.project_pricing(project_price)
-                elif self.select_pricing == "sku":
-                    self.sku_pricing(sku_price, sku_freelancer_price)
-                elif self.select_pricing == "word":
+
+            elif project_type == "content":
+                if word_price:
+                    self.select_pricing = "word"
                     self.word_pricing(word_price, word_freelancer_price)
+                elif sku_price:
+                    self.select_pricing = "sku"
+                    self.sku_pricing(sku_price, sku_freelancer_price)
                 else:
-                    self.logs.error("Selected pricing is not available")
-                    raise ValueError
+                    self.select_pricing = "project"
+                    self.project_pricing(project_price)
+            else:
+                self.logs.error("Unsupported project type for billing")
+                raise ValueError("Unsupported project type for billing")
 
-            self.wait_next() # Wait till the next button is clickable
-            self.get_next().click() # Click on next button
+            # Click on next
+            self.wait_next()
+            self.get_next().click()
             self.logs.info("Clicked on Next button")
 
+            # Validation: Make sure navigation happened
+            import time
+            time.sleep(2)
+            if self.driver.current_url.endswith("/orders/add"):
+                self.logs.error("Navigation failed — still on billing page.")
+                self.check_error_toast()
+                raise AssertionError("Failed to proceed past billing — possibly due to validation errors.")
+
         except Exception as e:
+            self.logs.exception("Billing failed due to exception:")
             raise e

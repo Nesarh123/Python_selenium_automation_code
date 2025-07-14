@@ -22,7 +22,7 @@ class Login(baseclass):
     email = "//input[@id='username']"
     password = "//input[@id='password']"
     proceed = "//button[normalize-space()='Continue']"
-    demo = "(//button[@class])[2]"
+    demo = "//button[@type = 'submit']//span[normalize-space() = '{}']"
 
     # Waits until the login element is clickable
     def wait_login(self):
@@ -50,14 +50,14 @@ class Login(baseclass):
         return self.driver.find_element(By.XPATH, self.proceed)
 
     # Updated wait_demo to return the clickable element
-    def wait_demo(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.demo)
+    def wait_demo(self, org_name):
+        self.wait_for_clickability_of_element(By.XPATH, self.demo.format(org_name))
 
-    def get_demo(self):
-        return self.driver.find_element(By.XPATH, self.demo)
+    def get_demo(self, org_name):
+        return self.driver.find_element(By.XPATH, self.demo.format(org_name))
 
     # Complete login process using given username and password
-    def get_login(self, username, password):
+    def get_login(self, username, password, org_name):
         self.wait_login()
         self.get_click_login().click()
         self.logs.info("clicked on login")
@@ -75,14 +75,14 @@ class Login(baseclass):
         self.logs.info("clicked on proceed")
 
         try:
-            self.wait_demo()
-            self.get_demo().click()
+            self.wait_demo(org_name)
+            self.get_demo(org_name).click()
             self.logs.info("clicked on demo")
         except StaleElementReferenceException:
             self.logs.warning("StaleElementReferenceException: Retrying demo button click...")
             time.sleep(1)
-            self.wait_demo()
-            self.get_demo().click()
+            self.wait_demo(org_name)
+            self.get_demo(org_name).click()
             self.logs.info("Retried and clicked on demo")
 
 

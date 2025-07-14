@@ -25,18 +25,18 @@ class TestCase_Complete_Flow:
 
     # Test is run with each row of Excel data (parameterized)
     @pytest.mark.parametrize(
-        ("username", "password", "project_type", "work_type", "order_name", "order_type", "account_manager", "client_name", "poc_name", "client_work_type", "tat", "ai_editor",
+        ("username", "password", "org_name", "project_type", "work_type", "order_name", "order_type", "account_manager", "client_name", "poc_name", "client_work_type", "tat", "ai_editor",
          "cut_paste" , "enable_copyscape", "ai_checker", "no_of_sku", "desc_text", "project_price", "sku_price", "sku_freelancer_price", "word_price", "word_freelancer_price",
          "assign_team", "date", "ordername", "flow_type", "role", "role_tat", "specific_date", "specific_tat_i", "specific_date_i", "role_assignee_user", "number_of_tasks"),
         result_data
     )
-    def test_login(self, username, password, project_type, work_type, order_name, order_type, account_manager, client_name, poc_name, client_work_type, tat, ai_editor,
+    def test_login(self, username, password, org_name, project_type, work_type, order_name, order_type, account_manager, client_name, poc_name, client_work_type, tat, ai_editor,
                    cut_paste, enable_copyscape, ai_checker, no_of_sku,desc_text, project_price, sku_price, sku_freelancer_price, word_price, word_freelancer_price,
                    assign_team, date, ordername, flow_type, role, role_tat, specific_date, specific_tat_i, specific_date_i, role_assignee_user, number_of_tasks):
 
         # Step 1: Login to the application
         self.lp = Login(self.driver)
-        self.lp.get_login(username, password)
+        self.lp.get_login(username, password, org_name)
         time.sleep(5) # Wait for dashboard to load after login
 
         # # Step 2: Click "Add Order" button

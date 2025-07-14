@@ -307,7 +307,7 @@ class Filters(baseclass):
 
     # XPath locator for the 'Resume' button in the options menu
     select_filter = "//div[@class='header-button-wrapper ']"
-    select_project_type = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Project Type')]"
+
     select_work_type = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Work Type')]"
     select_account_manager = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Account Manager')]"
     select_request_type = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Request Type')]"
@@ -322,9 +322,6 @@ class Filters(baseclass):
     # Wait methods to ensure each element is clickable before interacting
     def wait_filter(self):
         self.wait_for_clickability_of_element(By.XPATH, self.select_filter)
-
-    def wait_project_type(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_project_type)
 
     def wait_work_type(self):
         self.wait_for_clickability_of_element(By.XPATH, self.select_work_type)
@@ -356,9 +353,6 @@ class Filters(baseclass):
     # Getter methods to locate the actual filter field WebElements
     def get_filter(self):
         return self.driver.find_element(By.XPATH, self.select_filter)
-
-    def get_project_type(self):
-        return self.driver.find_element(By.XPATH, self.select_project_type)
 
     def get_work_type(self):
         return self.driver.find_element(By.XPATH, self.select_work_type)
@@ -392,11 +386,6 @@ class Filters(baseclass):
         self.wait_filter()
         self.get_filter().click()
         self.logs.info("Filter Button Clicked")
-
-    def click_project_type(self):
-        self.wait_project_type()
-        self.get_project_type().click()
-        self.logs.info("Project Type Button Clicked")
 
     def click_work_type(self):
         self.wait_work_type()
@@ -611,6 +600,50 @@ class Client_Name(baseclass):
         self.click_text_field(text)  # Enter the order name in the text field
         self.logs.info("Filtered Client Name")  # Log completion
 
+class Project_Type(baseclass):
+    # Logger instance initialized with INFO level for debugging and reporting
+    logs = utils.logger(loglevel=logging.INFO)
+
+    # Constructor: accepts the Selenium WebDriver instance
+    def __init__(self, driver):
+        super().__init__(driver)  # Call to baseclass constructor for utility methods
+        self.driver = driver  # Assign driver for local use in this class
+        self.help = Filters(driver)  # Create instance of Filters class to reuse filter logic
+
+    # XPath locators for interacting with 'Project Type' filter section
+    select_project_type = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Project Type')]"
+    select_types = "//span[@class='ant-checkbox-label'][normalize-space()='{}']"
+
+    def wait_project_type(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_project_type)
+
+    def wait_type(self, type_of_project):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_types.format(type_of_project))
+
+    def get_project_type(self):
+        return self.driver.find_element(By.XPATH, self.select_project_type)
+
+    def get_type(self, type_of_project):
+        return self.driver.find_elements(By.XPATH, self.select_types.format(type_of_project))
+
+    def click_project_type(self):
+        self.wait_project_type()
+        self.get_project_type().click()
+        self.logs.info("Project Type Button Clicked")
+
+    def click_type(self, type_of_project):
+        self.wait_type(type_of_project)
+        for option in self.get_type(type_of_project):
+            option.click()
+        self.logs.info("Type Selected")
+
+    def project_type(self, type_of_project):
+        self.help.click_filter()
+        self.click_project_type()
+        self.click_type(type_of_project)
+        self.logs.info("Project Type Button Clicked")
+
+
 class Apply_Filter(baseclass):
     # Logger instance initialized with INFO level for debugging and reporting
     logs = utils.logger(loglevel=logging.INFO)
@@ -632,7 +665,9 @@ class Apply_Filter(baseclass):
     def click_filter_submit_button(self):
         self.wait_filter_submit_button()
         self.get_filter_submit_button().click()
-        self.logs.info("Filter Submit Button Clicked")
+        self.logs.info("Filtered Project Type")
+
+    
 
 class Logout(baseclass):
     # Logger instance initialized with INFO level for debugging and reporting

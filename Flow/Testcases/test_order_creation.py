@@ -12,7 +12,7 @@ from Flow.Pages.Billing_details import Billing  # Handles entering billing infor
 # Utility class for logging and reading data from Excel
 from Flow.Utilities.Utils import utils
 
-# Load test data from Excel file and Sheet1 into result_data list
+# Load test data from an Excel file and Sheet1 into result_data list
 # Each row from Excel is passed as parameters to the test
 result_data = utils.get_test_data("Order_Creation")
 
@@ -23,16 +23,25 @@ class TestCase:
 
     # Test is run with each row of Excel data (parameterized)
     @pytest.mark.parametrize(
-        ("username", "password", "project_type", "work_type", "order_name", "order_type", "account_manager", "client_name", "poc_name", "client_work_type", "tat", "ai_editor",
+        ("username", "password", "org_name", "project_type", "work_type", "order_name", "order_type", "account_manager", "client_name", "poc_name", "client_work_type", "tat", "ai_editor",
          "cut_paste" , "enable_copyscape", "ai_checker", "no_of_sku", "desc_text", "project_price", "sku_price", "sku_freelancer_price", "word_price", "word_freelancer_price"),
         result_data
     )
-    def test_order_creation(self, username, password, project_type, work_type, order_name, order_type, account_manager, client_name, poc_name, client_work_type, tat, ai_editor,
+    def test_order_creation(self, username, password, org_name, project_type, work_type, order_name, order_type, account_manager, client_name, poc_name, client_work_type, tat, ai_editor,
                    cut_paste, enable_copyscape, ai_checker, no_of_sku,desc_text, project_price, sku_price, sku_freelancer_price, word_price, word_freelancer_price):
+
+        # Step 0: Clean input values from Excel
+        project_price = str(project_price) if project_price and project_price != "None" else ""
+        sku_price = str(sku_price) if sku_price and sku_price != "None" else ""
+        sku_freelancer_price = str(
+            sku_freelancer_price) if sku_freelancer_price and sku_freelancer_price != "None" else ""
+        word_price = str(word_price) if word_price and word_price != "None" else ""
+        word_freelancer_price = str(
+            word_freelancer_price) if word_freelancer_price and word_freelancer_price != "None" else ""
 
         # Step 1: Login to the application
         self.lp = Login(self.driver)
-        self.lp.get_login(username, password)
+        self.lp.get_login(username, password, org_name)
         time.sleep(5)  # Wait for dashboard to load after login
 
         # Step 2: Click "Add Order" button

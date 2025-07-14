@@ -23,14 +23,14 @@ class TestCase_Filter:
 
     # Test is run with each row of Excel data (parameterized)
     @pytest.mark.parametrize(
-        ("username", "password", "type_order_name", "text"),
+        ("username", "password", "org_name", "type_order_name", "text"),
         result_data
     )
-    def test_filter_orders(self, username, password, type_order_name, text):
+    def test_filter_orders(self, username, password, org_name, type_order_name, text):
 
         # Step 1: Login to the application
         self.lp = Login(self.driver)
-        self.lp.get_login(username, password)
+        self.lp.get_login(username, password, org_name)
         time.sleep(5)  # Wait for dashboard to load after login
 
         # # Step 2: Click "Add Order" button

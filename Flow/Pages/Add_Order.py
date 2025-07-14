@@ -300,12 +300,17 @@ class Add_Order(baseclass):
         time.sleep(2)
         self.select_dropdown_item(poc_name)  # Select item
 
-    def client_work_type(self, client_work_type):
-        """Selects the client-specific work type from dropdown"""
+    def client_work_type(self, client_work_type_list):
+        """Selects one or multiple client-specific work types from dropdown"""
         self.wait_client_work_type()
         self.get_client_work_type().click()
         time.sleep(2)
-        self.select_dropdown_item(client_work_type)  # Select item
+
+        if isinstance(client_work_type_list, str):
+            client_work_type_list = [client_work_type_list]
+
+        for item in client_work_type_list:
+            self.select_dropdown_item(item)
 
     def tat(self, date):
         """Selects Turn Around Time (TAT) from calendar widget"""
