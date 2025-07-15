@@ -308,10 +308,6 @@ class Filters(baseclass):
     # XPath locator for the 'Resume' button in the options menu
     select_filter = "//div[@class='header-button-wrapper ']"
 
-    select_work_type = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Work Type')]"
-    select_account_manager = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Account Manager')]"
-    select_request_type = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Request Type')]"
-    select_order_placed = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Order Placed At')]"
     select_tat = "//span[contains(text(),'TAT')]"
     select_status = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Status')]"
     select_billing_type = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Billing Type')]"
@@ -322,18 +318,6 @@ class Filters(baseclass):
     # Wait methods to ensure each element is clickable before interacting
     def wait_filter(self):
         self.wait_for_clickability_of_element(By.XPATH, self.select_filter)
-
-    def wait_work_type(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_work_type)
-
-    def wait_account_manager(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_account_manager)
-
-    def wait_request_type(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_request_type)
-
-    def wait_order_placed(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_order_placed)
 
     def wait_tat(self):
         self.wait_for_clickability_of_element(By.XPATH, self.select_tat)
@@ -353,18 +337,6 @@ class Filters(baseclass):
     # Getter methods to locate the actual filter field WebElements
     def get_filter(self):
         return self.driver.find_element(By.XPATH, self.select_filter)
-
-    def get_work_type(self):
-        return self.driver.find_element(By.XPATH, self.select_work_type)
-
-    def get_account_manager(self):
-        return self.driver.find_element(By.XPATH, self.select_account_manager)
-
-    def get_request_type(self):
-        return self.driver.find_element(By.XPATH, self.select_request_type)
-
-    def get_order_placed(self):
-        return self.driver.find_element(By.XPATH, self.select_order_placed)
 
     def get_tat(self):
         return self.driver.find_element(By.XPATH, self.select_tat)
@@ -387,25 +359,6 @@ class Filters(baseclass):
         self.get_filter().click()
         self.logs.info("Filter Button Clicked")
 
-    def click_work_type(self):
-        self.wait_work_type()
-        self.get_work_type().click()
-        self.logs.info("Work Type Button Clicked")
-
-    def click_account_manager(self):
-        self.wait_account_manager()
-        self.get_account_manager().click()
-        self.logs.info("Account Manager Button Clicked")
-
-    def click_request_type(self):
-        self.wait_request_type()
-        self.get_request_type().click()
-        self.logs.info("Request Type Button Clicked")
-
-    def click_order_placed(self):
-        self.wait_order_placed()
-        self.get_order_placed().click()
-        self.logs.info("Order Placed Button Clicked")
 
     def click_tat(self):
         self.wait_tat()
@@ -444,9 +397,9 @@ class Order_Name(baseclass):
 
     # XPath locators for interacting with 'Order Name' filter section
     select_order_name = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Order Name')]"  # Order Name section header
-    select_type_button = "(//div[@class='ant-select-selector'])[1]"  # Type dropdown button
-    select_type = "//div[@class='ant-select-item-option-content'][normalize-space()='{}']"  # Specific type option
-    select_text_field = "(//input[@class='ant-input css-sjgk7s ant-input-outlined ant-dropdown-trigger'])[1]"  # Text field to input order name
+    select_type_order_name_button = "(//div[@class='ant-select-selector'])[1]"  # Type dropdown button
+    select_type_order_name = "(//div[@class='ant-select-item-option-content'][normalize-space()='{}'])[1]" # Specific type option
+    select_text_field_order_name = "(//input[@type='text'])[2]"  # Text field to input order name
 
     # Wait until 'Order Name' filter section is clickable
     def wait_order_name(self):
@@ -454,15 +407,15 @@ class Order_Name(baseclass):
 
     # Wait until type dropdown is clickable
     def wait_type_button(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_type_button)
+        self.wait_for_clickability_of_element(By.XPATH, self.select_type_order_name_button)
 
     # Wait until the specific type option is clickable
     def wait_type(self, type_order_name):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_type.format(type_order_name))
+        self.wait_for_clickability_of_element(By.XPATH, self.select_type_order_name.format(type_order_name))
 
     # Wait until the text field is visible
     def wait_text_field(self):
-        self.wait_for_visibility_of_element(By.XPATH, self.select_text_field)
+        self.wait_for_visibility_of_element(By.XPATH, self.select_text_field_order_name)
 
     # Get the WebElement of the 'Order Name' section
     def get_order_name(self):
@@ -470,15 +423,15 @@ class Order_Name(baseclass):
 
     # Get the WebElement of the type dropdown button
     def get_type_button(self):
-        return self.driver.find_element(By.XPATH, self.select_type_button)
+        return self.driver.find_element(By.XPATH, self.select_type_order_name_button)
 
     # Get all WebElements matching the specific type option
     def get_type(self, type_order_name):
-        return self.driver.find_elements(By.XPATH, self.select_type.format(type_order_name))
+        return self.driver.find_elements(By.XPATH, self.select_type_order_name.format(type_order_name))
 
     # Get the WebElement of the text input field
     def get_text_field(self):
-        return self.driver.find_element(By.XPATH, self.select_text_field)
+        return self.driver.find_element(By.XPATH, self.select_text_field_order_name)
 
     # Click on the 'Order Name' section to expand it
     def click_order_name(self):
@@ -490,7 +443,7 @@ class Order_Name(baseclass):
     def click_type_button(self):
         self.wait_type_button()
         self.get_type_button().click()
-        self.logs.info("Type Button Clicked")
+        self.logs.info("Order Type Button Clicked")
 
     # Click a specific type option from the dropdown
     def click_type(self, type_order_name):
@@ -499,13 +452,13 @@ class Order_Name(baseclass):
             if option.text.strip() == type_order_name:
                 option.click()
                 break
-        self.logs.info("Type Selected")
+        self.logs.info("Order Type Selected")
 
     # Enter the given text into the text field for filtering by order name
     def click_text_field(self, text_order_name):
         self.wait_text_field()
         self.get_text_field().send_keys(text_order_name)
-        self.logs.info("Text Field Entered")
+        self.logs.info("Order Text Field Entered")
 
     # High-level method to perform the complete filter operation using Order Name
     def order_name(self, type_order_name, text):
@@ -528,9 +481,9 @@ class Client_Name(baseclass):
 
     # XPath locators for interacting with 'Order Name' filter section
     select_client_name = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Client Name')]"
-    select_type_button = "(//div[@class='ant-select-selector'])[2]"
-    select_type = "//div[@class='ant-select-item-option-content'][normalize-space()='{}']"
-    select_text_field = "(//input[@class='ant-input css-sjgk7s ant-input-outlined ant-dropdown-trigger'])[1]"
+    select_type_client_name_button = "(//div[@class='ant-select-selector'])[2]"
+    select_type_client_name = "(//div[@class='ant-select-item-option-content'][normalize-space()='{}'])[2]"
+    select_text_field_client_name = "(//input[@type='text'])[3]"
 
     # Wait until 'Client Name' filter section is clickable
     def wait_client_name(self):
@@ -538,15 +491,15 @@ class Client_Name(baseclass):
 
     # Wait until type dropdown is clickable
     def wait_type_button(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_type_button)
+        self.wait_for_clickability_of_element(By.XPATH, self.select_type_client_name_button)
 
     # Wait until the specific type option is clickable
     def wait_type(self, type_client_name):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_type.format(type_client_name))
+        self.wait_for_clickability_of_element(By.XPATH, self.select_type_client_name.format(type_client_name))
 
     # Wait until the text field is visible
     def wait_text_field(self):
-        self.wait_for_visibility_of_element(By.XPATH, self.select_text_field)
+        self.wait_for_visibility_of_element(By.XPATH, self.select_text_field_client_name)
 
     # Get the WebElement of the 'Client Name' section
     def get_client_name(self):
@@ -554,15 +507,15 @@ class Client_Name(baseclass):
 
     # Get the WebElement of the type dropdown button
     def get_type_button(self):
-        return self.driver.find_element(By.XPATH, self.select_type_button)
+        return self.driver.find_element(By.XPATH, self.select_type_client_name_button)
 
     # Get all WebElements matching the specific type option
     def get_type(self, type_client_name):
-        return self.driver.find_elements(By.XPATH, self.select_type.format(type_client_name))
+        return self.driver.find_elements(By.XPATH, self.select_type_client_name.format(type_client_name))
 
     # Get the WebElement of the text input field
     def get_text_field(self):
-        return self.driver.find_element(By.XPATH, self.select_text_field)
+        return self.driver.find_element(By.XPATH, self.select_text_field_client_name)
 
     # Click on the 'Client Name' section to expand it
     def click_client_name(self):
@@ -574,7 +527,7 @@ class Client_Name(baseclass):
     def click_type_button(self):
         self.wait_type_button()
         self.get_type_button().click()
-        self.logs.info("Type Button Clicked")
+        self.logs.info("Client Type Button Clicked")
 
     # Click a specific type option from the dropdown
     def click_type(self, type_client_name):
@@ -583,13 +536,13 @@ class Client_Name(baseclass):
             if option.text.strip() == type_client_name:
                 option.click()
                 break
-        self.logs.info("Type Selected")
+        self.logs.info("Client Type Selected")
 
     # Enter the given text into the text field for filtering by client name
     def click_text_field(self, text_client_name):
         self.wait_text_field()
         self.get_text_field().send_keys(text_client_name)
-        self.logs.info("Text Field Entered")
+        self.logs.info("Client Text Field Entered")
 
     # High-level method to perform the complete filter operation using Client Name
     def client_name(self, type_client_name, text):
@@ -612,19 +565,19 @@ class Project_Type(baseclass):
 
     # XPath locators for interacting with 'Project Type' filter section
     select_project_type = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Project Type')]"
-    select_types = "//span[@class='ant-checkbox-label'][normalize-space()='{}']"
+    select_types_project = "//span[@class='ant-checkbox-label'][normalize-space()='{}']"
 
     def wait_project_type(self):
         self.wait_for_clickability_of_element(By.XPATH, self.select_project_type)
 
     def wait_type(self, type_of_project):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_types.format(type_of_project))
+        self.wait_for_clickability_of_element(By.XPATH, self.select_types_project.format(type_of_project))
 
     def get_project_type(self):
         return self.driver.find_element(By.XPATH, self.select_project_type)
 
     def get_type(self, type_of_project):
-        return self.driver.find_elements(By.XPATH, self.select_types.format(type_of_project))
+        return self.driver.find_elements(By.XPATH, self.select_types_project.format(type_of_project))
 
     def click_project_type(self):
         self.wait_project_type()
@@ -635,13 +588,196 @@ class Project_Type(baseclass):
         self.wait_type(type_of_project)
         for option in self.get_type(type_of_project):
             option.click()
-        self.logs.info("Type Selected")
+        self.logs.info("Project Type Selected")
 
     def project_type(self, type_of_project):
         self.help.click_filter()
         self.click_project_type()
         self.click_type(type_of_project)
         self.logs.info("Project Type Button Clicked")
+
+class Work_Type(baseclass):
+    # Logger instance initialized with INFO level for debugging and reporting
+    logs = utils.logger(loglevel=logging.INFO)
+
+    # Constructor: accepts the Selenium WebDriver instance
+    def __init__(self, driver):
+        super().__init__(driver)  # Call to baseclass constructor for utility methods
+        self.driver = driver  # Assign driver for local use in this class
+        self.help = Filters(driver)  # Create instance of Filters class to reuse filter logic
+
+    # XPath locators for interacting with 'Work Type' filter section
+    select_work_type = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Work Type')]"
+    select_types_work = "//span[normalize-space()='{}']"
+
+    def wait_work_type(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_work_type)
+
+    def wait_type(self, type_of_work):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_types_work.format(type_of_work))
+
+    def get_work_type(self):
+        return self.driver.find_element(By.XPATH, self.select_work_type)
+
+    def get_type(self, type_of_work):
+        return self.driver.find_elements(By.XPATH, self.select_types_work.format(type_of_work))
+
+    def click_work_type(self):
+        self.wait_work_type()
+        self.get_work_type().click()
+        self.logs.info("Work Type Button Clicked")
+
+    def click_type(self, type_of_work):
+        self.wait_type(type_of_work)
+        for option in self.get_type(type_of_work):
+            option.click()
+        self.logs.info("Work Type Selected")
+
+    def work_type(self, type_of_work):
+        self.help.click_filter()
+        self.click_work_type()
+        self.click_type(type_of_work)
+        self.logs.info("Work Type Button Clicked")
+
+class Account_Manager(baseclass):
+    # Logger instance initialized with INFO level for debugging and reporting
+    logs = utils.logger(loglevel=logging.INFO)
+
+    # Constructor: accepts the Selenium WebDriver instance
+    def __init__(self, driver):
+        super().__init__(driver)  # Call to baseclass constructor for utility methods
+        self.driver = driver  # Assign driver for local use in this class
+        self.help = Filters(driver)  # Create instance of Filters class to reuse filter logic
+
+    # XPath locators for interacting with 'Account Manager' filter section
+    select_account_manager = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Account Manager')]"
+    select_account_manager_names = "//span[@class='ant-checkbox-label'][normalize-space()='{}']" #Format: nesar h
+
+    def wait_account_manager(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_account_manager)
+
+    def wait_type_account_manager(self, name_account_manager):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_account_manager_names.format(name_account_manager))
+
+    def get_account_manager(self):
+        return self.driver.find_element(By.XPATH, self.select_account_manager)
+
+    def get_type_account_manager(self, name_account_manager):
+        return self.driver.find_elements(By.XPATH, self.select_account_manager_names)
+
+    def click_account_manager(self):
+        self.wait_account_manager()
+        self.get_account_manager().click()
+        self.logs.info("Account Manager Button Clicked")
+
+    def click_type_account_manager(self, name_account_manager):
+        self.wait_type_account_manager(name_account_manager)
+        for option in self.get_type_account_manager(name_account_manager):
+            option.click()
+        self.logs.info("Account Manager Selected")
+
+    def account_manager(self, name_account_manager):
+        self.click_account_manager()
+        self.click_type_account_manager(name_account_manager)
+        self.logs.info("Filtered Account Manager")
+
+class Request_Type(baseclass):
+    # Logger instance initialized with INFO level for debugging and reporting
+    logs = utils.logger(loglevel=logging.INFO)
+
+    # Constructor: accepts the Selenium WebDriver instance
+    def __init__(self, driver):
+        super().__init__(driver)  # Call to baseclass constructor for utility methods
+        self.driver = driver  # Assign driver for local use in this class
+        self.help = Filters(driver)  # Create instance of Filters class to reuse filter logic
+
+    # XPath locators for interacting with 'Account Manager' filter section
+    select_request_type = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Request Type')]"
+    select_type_request_button = "(//div[@class='ant-select-selector'])[3]"
+    select_type_request = "(//div[@class='ant-select-item-option-content'][normalize-space()='{}'])[3]"
+    select_text_field_request_type = "(//input[@type='text'])[4]"
+
+    def wait_request_type(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_request_type)
+
+    def wait_type_request_button(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_type_request_button)
+
+    def wait_type_request(self, type_of_request):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_type_request_button.format(type_of_request))
+
+    def wait_text_field_request_type(self):
+        self.wait_for_visibility_of_element(By.XPATH, self.select_text_field_request_type)
+
+    def get_request_type(self):
+        return self.driver.find_element(By.XPATH, self.select_request_type)
+
+    def get_type_request_button(self):
+        return self.driver.find_element(By.XPATH, self.select_type_request_button)
+
+    def get_type_request(self, type_of_request):
+        return self.driver.find_element(By.XPATH, self.select_request_type.format(type_of_request))
+
+    def get_text_field_request_type(self):
+        return self.driver.find_element(By.XPATH, self.select_text_field_request_type)
+
+    def click_request_type(self):
+        self.wait_request_type()
+        self.get_request_type().click()
+        self.logs.info("Request Button Clicked")
+
+    def click_type_request_button(self):
+        self.wait_type_request_button()
+        self.get_type_request_button().click()
+        self.logs.info("Request Type Button Clicked")
+
+    def click_type_request(self, type_of_request):
+        self.wait_type_request(type_of_request)
+        for option in self.get_type_request(type_of_request):
+            if option.text.strip() == type_of_request:
+                option.click()
+                break
+        self.logs.info("Request Type Selected")
+
+    def click_text_field_request_type(self, text_field_request):
+        self.wait_text_field_request_type()
+        self.get_text_field_request_type().send_keys(text_field_request)
+        self.logs.info("Request Text Field Entered")
+
+    def request_type(self, type_of_request, text_field_request):
+        self.help.click_filter()
+        self.click_request_type()
+        self.click_type_request_button()
+        self.click_type_request(type_of_request)
+        self.click_text_field_request_type(text_field_request)
+        self.logs.info("Filtered Request Type")
+
+class Order_Placed_At(baseclass):
+    # Logger instance initialized with INFO level for debugging and reporting
+    logs = utils.logger(loglevel=logging.INFO)
+
+    # Constructor: accepts the Selenium WebDriver instance
+    def __init__(self, driver):
+        super().__init__(driver)  # Call to baseclass constructor for utility methods
+        self.driver = driver  # Assign driver for local use in this class
+        self.help = Filters(driver)  # Create instance of Filters class to reuse filter logic
+
+    # XPath locators for interacting with 'Order Placed At' filter section
+    select_order_placed = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Order Placed At')]"
+
+    def wait_order_placed(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_order_placed)
+
+    def get_order_placed(self):
+        return self.driver.find_element(By.XPATH, self.select_order_placed)
+
+    def click_order_placed(self):
+        self.wait_order_placed()
+        self.get_order_placed().click()
+        self.logs.info("Order Placed Button Clicked")
+
+    
+
 
 
 class Apply_Filter(baseclass):
@@ -666,8 +802,6 @@ class Apply_Filter(baseclass):
         self.wait_filter_submit_button()
         self.get_filter_submit_button().click()
         self.logs.info("Filtered Project Type")
-
-    
 
 class Logout(baseclass):
     # Logger instance initialized with INFO level for debugging and reporting
