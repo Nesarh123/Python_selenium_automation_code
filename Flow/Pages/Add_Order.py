@@ -38,7 +38,6 @@ class Add_Order(baseclass):
     select_client_catalog = "//div[@class='ant-select-item ant-select-item-option ant-select-item-option-active']//div[@class='ant-select-item-option-content'][normalize-space()='{}']"
     select_tat = "//input[@id='turnAroundTime']"
     select_all_dates = "//td[@title]"
-    select_date = "//td[@title='{}']" #Date_Format = "YYY-MM-DD"
     select_ok = "//span[normalize-space()='OK']"
     select_cut_paste = "//span[@title='Enabled']"
     cut_paste_select = "(//div[@class='ant-select-item-option-content'][normalize-space()='{}'])[1]"
@@ -107,9 +106,6 @@ class Add_Order(baseclass):
 
     def wait_all_dates(self):
         self.wait_for_clickability_of_element(By.XPATH, self.select_all_dates)
-
-    def wait_date(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_date)
 
     def wait_ok(self):
         self.wait_for_clickability_of_element(By.XPATH, self.select_ok)
@@ -202,9 +198,6 @@ class Add_Order(baseclass):
 
     def get_all_dates(self):
         return self.driver.find_elements(By.XPATH, self.select_all_dates)
-
-    def get_date(self, date):
-        return self.driver.find_element(By.XPATH, self.select_date.format(date))
 
     def get_ok(self):
         return self.driver.find_element(By.XPATH, self.select_ok)
@@ -318,9 +311,9 @@ class Add_Order(baseclass):
         self.get_tat().click()
         time.sleep(2)
         day = str(date.day)
-        for elem in self.get_all_dates():
-            if elem.text.strip() == day:
-                elem.click()
+        for date in self.get_all_dates():
+            if date.text.strip() == day:
+                date.click()
                 break
         else:
             raise NoSuchElementException(f"TAT date '{date}' not found in calendar.")

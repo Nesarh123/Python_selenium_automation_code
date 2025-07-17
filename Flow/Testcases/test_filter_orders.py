@@ -3,10 +3,11 @@ import pytest
 
 # Importing Page Object Model (POM) classes for each page/screen
 from Flow.Pages.Login_Page import Login  # Handles login functionality
-from Flow.Pages.Home_Page import Filters, Order_Name, Client_Name, Apply_Filter  # Handles everything in the Home Page
+from Flow.Pages.Home_Page import Filters  # Handles everything in the Home Page
 from Flow.Pages.Add_Order import Add_Order  # Handles filling out the Add Order form
 from Flow.Pages.Upload_File import UploadFile  # Handles uploading SKU files
 from Flow.Pages.Billing_details import Billing  # Handles entering billing information
+from Flow.Pages.Filters_Page import Order_Name, Client_Name, Apply_Filter, Filters_Logic  # Handles everything in the Filter Page
 
 
 # Utility class for logging and reading data from Excel
@@ -60,8 +61,6 @@ class TestCase_Filter:
         # time.sleep(5) # Wait for next page transition
 
         # Step 6: Filtering the order
-        self.filter = Order_Name(self.driver)
-        self.apply = Apply_Filter(self.driver)
-        self.filter.order_name(type_order_name, text)
-        self.apply.click_filter_submit_button()
-        time.sleep(5)
+        self.fp = Filters_Logic(self.driver)
+        self.fp.filters_logic(type_order_name, text)
+        time.sleep(2)

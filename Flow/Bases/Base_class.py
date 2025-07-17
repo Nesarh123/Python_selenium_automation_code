@@ -145,6 +145,26 @@ class baseclass:
         except:
             return False # Element is not found, return False
 
+        # -------------------------------------
+        # Method: is_element_present
+        # -------------------------------------
+
+    def is_clicked(self, locator_type, locator_value):
+        """
+         Utility method to check if a web element is present on the page
+       Args:
+            locator_type: Type of locator
+            locator_value: The locator string
+        Returns:
+            WebElement is present on the page
+        """
+        try:
+            # Try to locate the element using the specified locator strategy
+            self.driver.find_element(locator_type, locator_value)
+            return True  # Element is found, return True
+        except:
+            return False  # Element is not found, return False
+
     # -------------------------------------
     # Method: window_handle
     # -------------------------------------
