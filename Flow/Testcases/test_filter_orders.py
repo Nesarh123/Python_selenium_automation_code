@@ -24,10 +24,12 @@ class TestCase_Filter:
 
     # Test is run with each row of Excel data (parameterized)
     @pytest.mark.parametrize(
-        ("username", "password", "org_name", "type_order_name", "text"),
+        ("username", "password", "org_name", "type_order_name", "text", "type_of_project", "type_of_work", "name_account_manager", "type_of_request", "text_field_request",
+         "date", "status_type", "billing_type", "project_total_type", "text_field_total_project_billing", "project_estimated_type", "text_field_estimated_project_billing"),
         result_data
     )
-    def test_filter_orders(self, username, password, org_name, type_order_name, text):
+    def test_filter_orders(self, username, password, org_name, type_order_name, text, type_of_project, type_of_work, name_account_manager, type_of_request, text_field_request,
+                           date, status_type, billing_type, project_total_type, text_field_total_project_billing, project_estimated_type, text_field_estimated_project_billing):
 
         # Step 1: Login to the application
         self.lp = Login(self.driver)
@@ -62,5 +64,6 @@ class TestCase_Filter:
 
         # Step 6: Filtering the order
         self.fp = Filters_Logic(self.driver)
-        self.fp.filters_logic(type_order_name, text)
+        self.fp.filters_logic(type_order_name, text, type_of_project, type_of_work, name_account_manager, type_of_request, text_field_request, date, status_type, billing_type,
+                      project_total_type, text_field_total_project_billing, project_estimated_type, text_field_estimated_project_billing)
         time.sleep(2)

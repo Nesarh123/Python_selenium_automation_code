@@ -33,11 +33,11 @@ def browser(request):
 def setup(request, browser):
     global driver
 
-    if browser == "chrome":
+    if browser.lower() == "chrome":
         driver = webdriver.Chrome(service=ChromeService(ChromeDriverManager().install()))
-    elif browser == "firefox":
+    elif browser.lower() == "firefox":
         driver = webdriver.Firefox(service=FirefoxService(GeckoDriverManager().install()))
-    elif browser == "edge":
+    elif browser.lower() == "edge":
         driver = webdriver.Edge(service=EdgeService(EdgeChromiumDriverManager().install()))
     else:
         raise ValueError("Invalid browser option.")
