@@ -29,7 +29,7 @@ class Add_Order(baseclass):
     select_order_type = "//input[@id='orderType']"
     select_POC = "//div[@class='ant-select-item-option-content'][normalize-space()='{}']"
     select_account_manager = "//input[@id='assigneeId']"
-    select_manager = "//span[normalize-space()='{}']"
+    select_manager = "//span[@class='capitalize'][normalize-space()='{}']"
     select_client_name = "//input[@id='clientId']"
     select_demo = "//span[@class='capitalize'][normalize-space()='{}']"
     select_poc_name = "//input[@id='employeeId']"

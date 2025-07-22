@@ -13,7 +13,9 @@ from Flow.Utilities.Utils import utils
 
 # Load test data from an Excel file and Sheet1 into result_data list
 # Each row from Excel is passed as parameters to the test
-result_data = utils.get_test_data("Order_Creation_Without_Logout")
+result_data = utils.get_test_data("Order_Creation")
+login_data = result_data[0][:3]
+order_data = [row[3:] for row in result_data if len(row[3:]) == 20]
 
 
 # Base test class using PyTest's fixture for setup
@@ -22,18 +24,15 @@ class TestCase:
 
     def test_login(self):
         # Get login credentials from the first row
-        username = "nesarh24+auto@gmail.com",
-        password = "20@Tgurus",
-        org_name =  "Test Organization"
+        username, password, org_name = login_data
 
         # Step 1: Login once
         self.lp = Login(self.driver)
         self.lp.get_login(username, password, org_name)
         time.sleep(5)
 
-    @pytest.mark.parametrize("project_type", "work_type", "order_name", "order_type", "account_manager", "client_name", "poc_name", "client_work_type", "tat", "ai_editor",
-                              "cut_paste", "enable_copyscape", "ai_checker", "no_of_sku", "desc_text", "project_price", "sku_price", "sku_freelancer_price", "word_price",
-                              "word_freelancer_price", result_data)
+    @pytest.mark.parametrize("project_type, work_type, order_name, order_type, account_manager, client_name, poc_name, client_work_type, tat, ai_editor, cut_paste, enable_copyscape, ai_checker, no_of_sku, desc_text, project_price, sku_price, sku_freelancer_price, word_price, word_freelancer_price"
+                            , order_data)
     def test_order_creation(self, project_type, work_type, order_name, order_type, account_manager, client_name, poc_name, client_work_type, tat, ai_editor, cut_paste, enable_copyscape,
                  ai_checker, no_of_sku, desc_text, project_price, sku_price, sku_freelancer_price, word_price, word_freelancer_price):
 

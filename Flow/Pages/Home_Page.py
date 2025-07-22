@@ -2,6 +2,7 @@
 import time
 
 import logging
+from selenium.common import TimeoutException
 from selenium.webdriver import ActionChains, Keys
 from selenium.webdriver.common.by import By
 from Flow.Bases.Base_class import baseclass
@@ -213,11 +214,15 @@ class Delete(baseclass):
 
     # High-level method to perform the full delete action for a given order
     def delete_order(self, ordername):
-        self.helper.click_options_button(ordername)  # Open the options menu for the specific order
-        self.click_delete_button()  # Click the Delete option from the dropdown
-        self.click_ok_button()  # Confirm deletion in the popup
-        self.helper.assert_success_message()  # Validate that a success message is shown
-        self.logs.info("Order is deleted")  # Log the deletion action
+        try:
+            self.helper.click_options_button(ordername)  # Open the options menu for the specific order
+            self.click_delete_button()  # Click the Delete option from the dropdown
+            self.click_ok_button()  # Confirm deletion in the popup
+            self.helper.assert_success_message()  # Validate that a success message is shown
+            self.logs.info("Order is deleted")  # Log the deletion action
+        except TimeoutException:
+            self.logs.error(f"Order name '{ordername}' not found on the page.")
+            raise ValueError(f"Order name '{ordername}' not found on the page.")
 
 class Hold(baseclass):
     # Logger instance initialized with INFO level for debugging and reporting

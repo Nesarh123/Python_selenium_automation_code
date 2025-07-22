@@ -63,7 +63,7 @@ def pytest_runtest_makereport(item):
     extra = getattr(report, 'extra', [])
     if report.when == 'call':
         xfail = hasattr(report, 'wasxfail')
-        if (report.skipped and xfail) or (report.failed and not xfail):
+        if (report.skipped and xfail) or (report.failed and not xfail) :
             report_directory = os.path.dirname(item.config.option.htmlpath)
             file_name = report.nodeid.replace("::", "_").replace(":", "_").replace("/", "_") + ".png"
             destination_file = os.path.join(report_directory, file_name)
