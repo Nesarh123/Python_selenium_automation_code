@@ -1,0 +1,591 @@
+import logging
+from Flow.Bases.Base_class import baseclass
+from Flow.Utilities.Utils import utils
+from selenium.webdriver import ActionChains, Keys
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.select import Select
+from webdriver_manager.core import driver
+
+
+class SKU_Viewer(baseclass):
+    # Initialize logger with INFO level for capturing execution details
+    logs = utils.logger(loglevel=logging.INFO)
+
+    # Constructor: accepts the Selenium WebDriver instance
+    def __init__(self, driver):
+        super().__init__(driver)  # Initialize baseclass for utility methods
+        self.driver = driver  # Store the driver instance for use within this class
+
+    select_single_view = "//button[2]"
+    select_list_view = "//button[1]"
+    select_enter_attribute_name = "//input[@placeholder='Enter attribute name']"
+    select_details_button = "//span[@class='ao-sub-heading']"
+    select_information = "//div[contains(@class,'ant-tabs-content-holder')]//button[1]"
+    select_knowledgebase = "//div[contains(@class,'ant-tabs-content-holder')]//button[1]"
+    select_previous_page = ".iconify.iconify--weui.disable-html" #CSS Selector
+    select_next_page = "(//*[name()='svg'][@role='img'])[84]"
+
+
+    def wait_single_view(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_single_view)
+
+    def get_single_view(self):
+        return self.driver.find_element(By.XPATH, self.select_single_view)
+
+
+    def click_single_view(self):
+        try:
+            self.wait_single_view()  # Ensure the element is ready for interaction
+            self.get_single_view().click()  # Perform the click operation
+            self.logs.info("Clicked on Single View")  # Log the action
+        except Exception as e:
+            self.logs.error(f"Error occurred while clicking on Single View button. Error: {e}")
+            raise
+
+# Class to handle actions related to the Grid View selection in the UI
+class Edit_Single_View(baseclass):
+    # Initialize logger with INFO level for capturing execution details
+    logs = utils.logger(loglevel=logging.INFO)
+
+    # Constructor: accepts the Selenium WebDriver instance
+    def __init__(self, driver):
+        super().__init__(driver)  # Initialize baseclass for utility methods
+        self.driver = driver  # Store the driver instance for use within this class
+        self.help = SKU_Viewer(driver)
+
+    # XPath locator for the Grid View button
+    edit = "//span[normalize-space() = 'Edit']"
+
+    # Waits until the Grid View button is clickable
+    def wait_edit(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.edit)
+
+    # Returns the WebElement of the Grid View button
+    def get_edit(self):
+        return self.driver.find_element(By.XPATH, self.edit)
+
+    def click_single_view(self):
+        try:
+            self.wait_edit()
+            self.get_edit().click()
+            self.logs.info("Clicked on Edit View")
+        except Exception as e:
+            self.logs.error(f"Error occurred while clicking on Edit View. Error: {e}")
+            raise
+
+    def edit_single_view(self):
+        try:
+            self.help.click_single_view()
+            self.click_single_view()
+            self.logs.info("We are in the edit screen of sku grid view page")
+        except Exception as e:
+            self.logs.error(f"Error occurred while clicking on SKU Grid View. Error: {e}")
+            raise
+
+class Mandatory_Attributes(baseclass):
+
+    # Initialize logger with INFO level
+    logs = utils.logger(loglevel=logging.INFO)
+
+    # Constructor: accepts the Selenium WebDriver instance
+    def __init__(self, driver):
+        super().__init__(driver)  # Call to baseclass constructor for utility methods
+        self.driver = driver  # Assign driver for local use in this class
+
+    class Description(baseclass):
+        def __init__(self, driver, logs):
+            super().__init__(driver)
+            self.driver = driver
+            self.logs = logs
+
+        select_description = "//div[@id='Description']//child::textarea"
+
+        def wait_description(self):
+            self.wait_for_visibility_of_element(By.XPATH, self.select_description)
+
+        def get_description(self):
+            return self.driver.find_element(By.XPATH, self.select_description)
+
+        def description(self, description):
+            try:
+                self.wait_description()
+                self.get_description().send_keys(description)
+                self.logs.info("Description was added successfully")
+            except Exception as e:
+                self.logs.error(f"Error occurred while adding description. Error: {e}")
+                raise
+
+    class Style_Note(baseclass):
+        def __init__(self, driver, logs):
+            super().__init__(driver)
+            self.driver = driver
+            self.logs = logs
+
+        select_style_note = "//div[@id='styleNote']//child::textarea"
+
+        def wait_styleNote(self):
+            self.wait_for_visibility_of_element(By.XPATH, self.select_style_note)
+
+        def get_style_note(self):
+            return self.driver.find_element(By.XPATH, self.select_style_note)
+
+        def style_note(self, style_note):
+            try:
+                self.wait_styleNote()
+                self.get_style_note().send_keys(style_note)
+                self.logs.info("Style Note was added successfully")
+            except Exception as e:
+                self.logs.error(f"Error occurred while adding style note. Error: {e}")
+
+    class Material_and_Core(baseclass):
+        def __init__(self, driver, logs):
+            super().__init__(driver)
+            self.driver = driver
+            self.logs = logs
+
+        select_material_and_core = "//div[@id='materialAndCare']//child::textarea"
+
+        def wait_material_and_core(self):
+            self.wait_for_visibility_of_element(By.XPATH, self.select_material_and_core)
+
+        def get_material_and_core(self):
+            return self.driver.find_element(By.XPATH, self.select_material_and_core)
+
+        def material_and_core(self, material_and_core):
+            try:
+                self.wait_material_and_core()
+                self.get_material_and_core().send_keys(material_and_core)
+                self.logs.info("Material and Core was added successfully")
+            except Exception as e:
+                self.logs.error(f"Error occurred while adding material and core. Error: {e}")
+                raise
+
+    class Size_and_Fit(baseclass):
+        def __init__(self, driver, logs):
+            super().__init__(driver)
+            self.driver = driver
+            self.logs = logs
+
+        select_size_and_fit = "//div[@id='sizeAndFit']//child::textarea"
+
+        def wait_size_and_fit(self):
+            self.wait_for_visibility_of_element(By.XPATH, self.select_size_and_fit)
+
+        def get_size_and_fit(self):
+            return self.driver.find_element(By.XPATH, self.select_size_and_fit)
+
+        def size_and_fit(self, size_and_fit):
+            try:
+                self.wait_size_and_fit()
+                self.get_size_and_fit().send_keys(size_and_fit)
+                self.logs.info("Size and Fit was added successfully")
+            except Exception as e:
+                self.logs.error(f"Error occurred while adding size and fit. Error: {e}")
+                raise
+
+    class Product_Display_Name(baseclass):
+        def __init__(self, driver, logs):
+            super().__init__(driver)
+            self.driver = driver
+            self.logs = logs
+
+        select_product_display_name = "//div[@id='productDisplayName']//child::textarea"
+
+        def wait_product_display_name(self):
+            self.wait_for_visibility_of_element(By.XPATH, self.select_product_display_name)
+
+        def get_product_display_name(self):
+            return self.driver.find_element(By.XPATH, self.select_product_display_name)
+
+        def product_display_name(self, product_display_name):
+            try:
+                self.wait_product_display_name()
+                self.get_product_display_name().send_keys(product_display_name)
+                self.logs.info("Product Display Name was added successfully")
+            except Exception as e:
+                self.logs.error(f"Error occurred while adding product display name. Error: {e}")
+                raise
+
+    class List_View_Name(baseclass):
+        def __init__(self, driver, logs):
+            super().__init__(driver)
+            self.driver = driver
+            self.logs = logs
+
+        select_list_view_name = "//div[@id='listViewName']"
+
+        def wait_list_view_name(self):
+            self.wait_for_visibility_of_element(By.XPATH, self.select_list_view_name)
+
+        def get_list_view_name(self):
+            return self.driver.find_element(By.XPATH, self.select_list_view_name)
+
+        def list_view_name(self, list_view_name):
+            try:
+                self.wait_list_view_name()
+                self.get_list_view_name().send_keys(list_view_name)
+                self.logs.info("List View Name was added successfully")
+            except Exception as e:
+                self.logs.error(f"Error occurred while adding list view name. Error: {e}")
+
+    class Comments(baseclass):
+        def __init__(self, driver, logs):
+            super().__init__(driver)
+            self.driver = driver
+            self.logs = logs
+
+        select_comments = "//div[@id='comments']//child::textarea"
+
+        def wait_comments(self):
+            self.wait_for_visibility_of_element(By.XPATH, self.select_comments)
+
+        def get_comments(self):
+            return self.driver.find_element(By.XPATH, self.select_comments)
+
+        def comments(self, comments):
+            try:
+                self.wait_comments()
+                self.get_comments().send_keys(comments)
+                self.logs.info("Comments was added successfully")
+            except Exception as e:
+                self.logs.error(f"Error occurred while adding comments. Error: {e}")
+                raise
+
+        class Product_Name(baseclass):
+            def __init__(self, driver, logs):
+                super().__init__(driver)
+                self.driver = driver
+                self.logs = logs
+
+            select_product_name = "//div[@id='productName']"
+
+            def wait_product_name(self):
+                self.wait_for_visibility_of_element(By.XPATH, self.select_product_name)
+
+            def get_product_name(self):
+                return self.driver.find_element(By.XPATH, self.select_product_name)
+
+            def product_name(self, product_name):
+                try:
+                    self.wait_product_name()
+                    self.get_product_name().send_keys(product_name)
+                    self.logs.info("Product Name was added successfully")
+                except Exception as e:
+                    self.logs.error(f"Error occurred while adding product name. Error: {e}")
+
+    class Occasion(baseclass):
+        def __init__(self, driver, logs):
+            super().__init__(driver)
+            self.driver = driver
+            self.logs = logs
+
+        select_occasion = "//span[contains(@title,'Casual')]"
+        select_occasion_type = "//div[contains(text(),'{}')]"
+
+        def wait_occasion(self):
+            self.wait_for_clickability_of_element(By.XPATH, self.select_occasion)
+
+        def wait_occasion_type(self, occasion_type):
+            self.wait_for_clickability_of_element(By.XPATH, self.select_occasion_type.format(occasion_type))
+
+        def get_occasion(self):
+            return self.driver.find_element(By.XPATH, self.select_occasion)
+
+        def get_occasion_type(self, occasion_type):
+            return self.driver.find_element(By.XPATH, self.select_occasion_type.format(occasion_type))
+
+        def occasion(self, occasion_type):
+            try:
+                self.wait_occasion()
+                self.get_occasion().click()
+                self.wait_occasion_type(occasion_type)
+                self.get_occasion_type(occasion_type).click()
+                self.logs.info("Occasion was added successfully")
+            except Exception as e:
+                self.logs.error(f"Error occurred while adding occasion. Error: {e}")
+                raise
+
+    class Sleeve_Length(baseclass):
+        def __init__(self, driver, logs):
+            super().__init__(driver)
+            self.driver = driver
+            self.logs = logs
+
+        select_sleeve_length = "//span[contains(@title,'Long Sleeves')]"
+
+        def wait_sleeve_length(self):
+            self.wait_for_clickability_of_element(By.XPATH, self.select_sleeve_length)
+
+        def get_sleeve_length(self):
+            return self.driver.find_element(By.XPATH, self.select_sleeve_length)
+
+        
+    select_neck = "//div[@id='Occasion']"
+    select_add_ons = "//div[@id='Occasion']"
+    select_top_fabric = "//div[@id='Top Fabric']"
+    select_bottom_fabric = "//div[@id='Bottom Fabric']"
+    select_bottom_type = "//div[@id='Bottom Type']"
+    select_top_type = "//div[@id='Top Type']"
+    select_bottom_pattern = "//div[@id='Bottom Pattern']"
+    select_top_pattern = "//div[@id='Top Pattern']"
+    select_body_or_garment_size = "//div[@id='Body or Garment Size']"
+    select_brand_name = "//div[@id='brandName']"
+    select_gender = "//div[@id='gender']"
+    select_usage = "//div[@id='usage']"
+    select_quantity = "//div[@id='Quantity ']"
+    select_price = "//div[@id='Price ']"
+
+    def wait_sleeve_length(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_sleeve_length)
+
+    def wait_neck(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_neck)
+
+    def wait_add_ons(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_add_ons)
+
+    def wait_top_fabric(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_top_fabric)
+
+    def wait_bottom_fabric(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_bottom_fabric)
+
+    def wait_bottom_type(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_bottom_type)
+
+    def wait_top_type(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_top_type)
+
+    def wait_bottom_pattern(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_bottom_pattern)
+
+    def wait_top_pattern(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_top_pattern)
+
+    def wait_body_or_garment_size(self):
+        self.wait_for_visibility_of_element(By.XPATH, self.select_body_or_garment_size)
+
+    def wait_brand_name(self):
+        self.wait_for_visibility_of_element(By.XPATH, self.select_brand_name)
+
+    def wait_gender(self):
+        self.wait_for_visibility_of_element(By.XPATH, self.select_gender)
+
+    def wait_usage(self):
+        self.wait_for_visibility_of_element(By.XPATH, self.select_usage)
+
+    def wait_quantity(self):
+        self.wait_for_visibility_of_element(By.XPATH, self.select_quantity)
+
+    def wait_price(self):
+        self.wait_for_visibility_of_element(By.XPATH, self.select_price)
+
+
+    def get_sleeve_length(self):
+        return self.driver.find_element(By.XPATH, self.select_sleeve_length)
+
+    def get_neck(self):
+        return self.driver.find_element(By.XPATH, self.select_neck)
+
+    def get_add_ons(self):
+        return self.driver.find_element(By.XPATH, self.select_add_ons)
+
+    def get_top_fabric(self):
+        return self.driver.find_element(By.XPATH, self.select_top_fabric)
+
+    def get_bottom_fabric(self):
+        return self.driver.find_element(By.XPATH, self.select_bottom_fabric)
+
+    def get_bottom_type(self):
+        return self.driver.find_element(By.XPATH, self.select_bottom_type)
+
+    def get_top_type(self):
+        return self.driver.find_element(By.XPATH, self.select_top_type)
+
+    def get_bottom_pattern(self):
+        return self.driver.find_element(By.XPATH, self.select_bottom_pattern)
+
+    def get_top_pattern(self):
+        return self.driver.find_element(By.XPATH, self.select_top_pattern)
+
+    def get_body_or_garment_size(self):
+        return self.driver.find_element(By.XPATH, self.select_body_or_garment_size)
+
+    def get_brand_name(self):
+        return self.driver.find_element(By.XPATH, self.select_brand_name)
+
+    def get_gender(self):
+        return self.driver.find_element(By.XPATH, self.select_gender)
+
+    def get_usage(self):
+        return self.driver.find_element(By.XPATH, self.select_usage)
+
+    def get_quantity(self):
+        return self.driver.find_element(By.XPATH, self.select_quantity)
+
+    def get_price(self):
+        return self.driver.find_element(By.XPATH, self.select_price)
+
+class Optional_Attributes(baseclass):
+
+    # Initialize logger with INFO level
+    logs = utils.logger(loglevel=logging.INFO)
+
+    # Constructor: accepts the Selenium WebDriver instance
+    def __init__(self, driver):
+        super().__init__(driver)  # Call to baseclass constructor for utility methods
+        self.driver = driver  # Assign driver for local use in this class
+
+    select_bottom_closure = "//div[@id='Bottom Closure']"
+    select_wash_care = "//div[@id='Wash Care']"
+    select_sustainable = "//div[@id='Sustainable']"
+    select_character = "//div[@id='Character']"
+    select_multipack_set = "//div[@id='Multipack Set']"
+    select_discount = "//div[@id='Discount ']"
+
+    def wait_bottom_closure(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_bottom_closure)
+
+    def wait_wash_care(self):
+        self.wait_for_visibility_of_element(By.XPATH, self.select_wash_care)
+
+    def wait_sustainable(self):
+        self.wait_for_visibility_of_element(By.XPATH, self.select_sustainable)
+
+    def wait_character(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_character)
+
+    def wait_multipack_set(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_multipack_set)
+
+    def wait_discount(self):
+        self.wait_for_visibility_of_element(By.XPATH, self.select_discount)
+
+    def get_bottom_closure(self):
+        return self.driver.find_elements(By.XPATH, self.select_bottom_closure)
+
+    def get_wash_care(self):
+        return self.driver.find_element(By.XPATH, self.select_wash_care)
+
+    def get_sustainable(self):
+        return self.driver.find_element(By.XPATH, self.select_sustainable)
+
+    def get_character(self):
+        return self.driver.find_elements(By.XPATH, self.select_character)
+
+    def get_multipack_set(self):
+        return self.driver.find_elements(By.XPATH, self.select_multipack_set)
+
+    def get_discount(self):
+        return self.driver.find_element(By.XPATH, self.select_discount)
+
+class Images(baseclass):
+
+    # Initialize logger with INFO level
+    logs = utils.logger(loglevel=logging.INFO)
+
+    # Constructor: accepts the Selenium WebDriver instance
+    def __init__(self, driver):
+        super().__init__(driver)  # Call to baseclass constructor for utility methods
+        self.driver = driver  # Assign driver for local use in this class
+
+    select_product_images = "(//div[@class='horizontal-draggable-container']//child::div[@role = 'button'])[1]"
+
+    def wait_product_images(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_product_images)
+
+    def get_product_images(self):
+        return self.driver.find_elements(By.XPATH, self.select_product_images)
+
+    def click_product_images(self):
+        self.wait_product_images()
+        actions = ActionChains(self.driver)
+        actions.double_click(self.get_product_images()).perform()
+        self.logs.info("Clicked on product images")
+
+class Image_Properties(baseclass):
+    # Initialize logger with INFO level
+    logs = utils.logger(loglevel=logging.INFO)
+
+    # Constructor: accepts the Selenium WebDriver instance
+    def __init__(self, driver):
+        super().__init__(driver)  # Call to baseclass constructor for utility methods
+        self.driver = driver  # Assign driver for local use in this class
+
+    select_show_original = "//span[@class = 'image-viewer-footer-text link enable-pointer active disable-html'][normalize-space() = 'Show Original']"
+    select_restore_original = "//span[@class = 'image-viewer-footer-text active link enable-pointer disable-html'][normalize-space() = 'Restore Original']"
+    select_edit_image = "//div[contains(@class,'action-button enable-pointer active')][normalize-space() = 'Edit Image']"
+    select_upload_image = "//div[@class='image-carousal-content-upload enable-pointer']//img"
+    select_delete_image = "//div[@class='delete-button enable-pointer ']"
+    select_file_name_edit = "(//div[@class = 'property']//child::div[contains(@class, 'ant-image')])[1]"
+    select_file_image_edit = "(//div[@class = 'property']//child::div[contains(@class, 'ant-image')])[2]"
+    select_next_image = "//span[normalize-space()='chevron_right']"
+    select_previous_image = "//span[normalize-space()='chevron_left']"
+    select_cancel_button = "//img[@alt='close icon']"
+    select_save_button = "//button[@id='save-button']"
+
+    def wait_show_original(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_show_original)
+
+    def wait_restore_original(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_restore_original)
+
+    def wait_edit_image(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_edit_image)
+
+    def wait_upload_image(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_upload_image)
+
+    def wait_delete_image(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_delete_image)
+
+    def wait_file_name_edit(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_file_name_edit)
+
+    def wait_file_image_edit(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_file_image_edit)
+
+    def wait_next_image(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_next_image)
+
+    def wait_previous_image(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_previous_image)
+
+    def wait_cancel_button(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_cancel_button)
+
+    def wait_save_button(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_save_button)
+
+    def get_show_original(self):
+        return self.driver.find_element(By.XPATH, self.select_show_original)
+
+    def get_restore_original(self):
+        return self.driver.find_element(By.XPATH, self.select_restore_original)
+
+    def get_edit_image(self):
+        return self.driver.find_element(By.XPATH, self.select_edit_image)
+
+    def get_upload_image(self):
+        return self.driver.find_element(By.XPATH, self.select_upload_image)
+
+    def get_delete_image(self):
+        return self.driver.find_element(By.XPATH, self.select_delete_image)
+
+    def get_file_name_edit(self):
+        return self.driver.find_element(By.XPATH, self.select_file_name_edit)
+
+    def get_file_image_edit(self):
+        return self.driver.find_element(By.XPATH, self.select_file_image_edit)
+
+    def get_next_image(self):
+        return self.driver.find_element(By.XPATH, self.select_next_image)
+
+    def get_previous_image(self):
+        return self.driver.find_element(By.XPATH, self.select_previous_image)
+
+    def get_cancel_button(self):
+        return self.driver.find_element(By.XPATH, self.select_cancel_button)
+
+    def get_save_button(self):
+        return self.driver.find_element(By.XPATH, self.select_save_button)

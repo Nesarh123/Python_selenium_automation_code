@@ -83,12 +83,12 @@ class Order_Name(baseclass):
         self.logs.info("Order Text Field Entered")
 
     # High-level method to perform the complete filter operation using Order Name
-    def order_name(self, type_order_name, text):
+    def order_name(self, type_order_name, text_order_name):
         self.help.click_filter()  # Click the main filter button
         self.click_order_name()  # Expand the Order Name filter section
         self.click_type_button()  # Open the type dropdown
         self.click_type(type_order_name)  # Select the desired type
-        self.click_text_field(text)  # Enter the order name in the text field
+        self.click_text_field(text_order_name)  # Enter the order name in the text field
         self.logs.info("Filtered Order Name")  # Log completion
 
 
@@ -432,7 +432,7 @@ class Order_Placed_At(baseclass):
     select_order_placed = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Order Placed At')]"  # Section header
     start_date_button = "//input[@id='createdAt']"  # Start date calendar input
     end_date_button = "(//input[@placeholder='End date'])[1]"  # End date calendar input
-    all_date_button = "//div[@class='ant-picker-cell-inner'][normalize-space()]"  # All date options in calendar
+    all_date_button = "(//table[@class='ant-picker-content'])[1]//div[@class = 'ant-picker-cell-inner'][normalize-space() = '{}']"  # All date options in calendar
     ok_button = "//span[normalize-space()='OK']"  # OK button to confirm date selection
 
     # Wait until 'Order Placed At' section is clickable
@@ -448,8 +448,8 @@ class Order_Placed_At(baseclass):
         self.wait_for_clickability_of_element(By.XPATH, self.end_date_button)
 
     # Wait until date elements are clickable in calendar popup
-    def wait_all_date_button(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.all_date_button)
+    def wait_all_date_button(self, date_order_placed_at):
+        self.wait_for_clickability_of_element(By.XPATH, self.all_date_button.format(date_order_placed_at))
 
     # Wait until OK button is clickable in date picker
     def wait_ok_button(self):
@@ -468,8 +468,8 @@ class Order_Placed_At(baseclass):
         return self.driver.find_element(By.XPATH, self.end_date_button)
 
     # Get all date WebElements available in the calendar
-    def get_all_date_button(self):
-        return self.driver.find_elements(By.XPATH, self.all_date_button)
+    def get_all_date_button(self, date_order_placed_at):
+        return self.driver.find_elements(By.XPATH, self.all_date_button.format(date_order_placed_at))
 
     # Get the WebElement for the OK button in the calendar popup
     def get_ok_button(self):
@@ -494,20 +494,18 @@ class Order_Placed_At(baseclass):
         self.logs.info("Order End Date Button Clicked")
 
     # Select a specific day from the calendar based on given `date` object
-    def click_all_dates(self, date):
-        self.wait_all_date_button()
+    def click_all_dates(self, date_order_placed_at):
+        self.wait_all_date_button(date_order_placed_at)
         time.sleep(2)  # Allow time for calendar to render
         #Determine the day as string based on input type
-        if isinstance(date, int):
-            day = str(date)
-        elif isinstance(date, dt_date):
-            day = str(date.day)
+        if isinstance(date_order_placed_at, int):
+            day = str(date_order_placed_at)
+        elif isinstance(date_order_placed_at, dt_date):
+            day = str(date_order_placed_at.day)
         else:
             raise ValueError("Expected a date object or integer for date_value")
-        all_dates = self.get_all_date_button()
-        first_half_dates = all_dates[:42]
         # Select the date from the calendar popup
-        for date_elem in first_half_dates:
+        for date_elem in self.get_all_date_button(date_order_placed_at):
             if date_elem.text.strip() == day:
                 date_elem.click()
                 return
@@ -520,14 +518,14 @@ class Order_Placed_At(baseclass):
         self.logs.info("Order Ok Button Clicked")
 
     # High-level method to apply the date filter using the same start and end date
-    def order_place_at(self, date):
-        # self.help.click_filter()  # Click the main filter button
+    def order_place_at(self, date_order_placed_at):
+        self.help.click_filter()  # Click the main filter button
         self.click_order_placed()  # Expand the 'Order Placed At' section
         self.click_start_date()  # Open start date picker
-        self.click_all_dates(date)  # Select the desired start date
+        self.click_all_dates(date_order_placed_at)  # Select the desired start date
         self.click_ok_button()  # Confirm start date
         self.click_end_date()  # Open end date picker
-        self.click_all_dates(date)  # Select the same end date (for single-day filter)
+        self.click_all_dates(date_order_placed_at)  # Select the same end date (for single-day filter)
         self.click_ok_button()  # Confirm end date
         self.logs.info("Filtered Order Placed At")  # Log completion
 
@@ -545,7 +543,7 @@ class TAT(baseclass):
     select_tat = "//span[contains(text(),'TAT')]"
     select_start_date = "//input[@id='turnAroundTime']"
     select_end_date = "(//input[@placeholder='End date'])[2]"
-    select_all_dates = "//div[@class='ant-picker-cell-inner'][normalize-space()]"
+    select_all_dates = "(//table[@class='ant-picker-content'])[2]//div[@class = 'ant-picker-cell-inner'][normalize-space() = '{}']"
     select_ok_button = "(//span[contains(text(),'OK')])[2]"
 
     # Waits until the TAT filter is clickable
@@ -561,8 +559,8 @@ class TAT(baseclass):
         self.wait_for_clickability_of_element(By.XPATH, self.select_end_date)
 
     # Waits until the calendar date buttons are clickable
-    def wait_all_dates_button(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_all_dates)
+    def wait_all_dates_button(self, date_tat):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_all_dates.format(date_tat))
 
     # Waits until the OK button is clickable
     def wait_ok_button(self):
@@ -581,8 +579,8 @@ class TAT(baseclass):
         return self.driver.find_element(By.XPATH, self.select_end_date)
 
     # Returns all available date buttons (calendar cells)
-    def get_all_dates(self):
-        return self.driver.find_elements(By.XPATH, self.select_all_dates)
+    def get_all_dates_button(self, date_tat):
+        return self.driver.find_elements(By.XPATH, self.select_all_dates.format(date_tat))
 
     # Returns the OK button element
     def get_ok_button(self):
@@ -607,27 +605,24 @@ class TAT(baseclass):
         self.logs.info("TAT End Date Button Clicked")
 
     # Selects the specified day from the calendar
-    def click_all_dates(self, date_value):
+    def click_all_dates(self, date_tat):
         """
         Selects a date from the calendar popup by matching the day.
         Accepts a datetime.date object or an integer day.
         """
-        self.wait_all_dates_button()  # Wait for calendar to be ready
+        self.wait_all_dates_button(date_tat)  # Wait for calendar to be ready
         time.sleep(2)  # Ensure calendar UI is fully rendered
 
         # Extract day as string (e.g., "5", "22") based on input type
-        if isinstance(date_value, dt_date):
-            target_day = str(date_value.day)
-        elif isinstance(date_value, int):
-            target_day = str(date_value)
+        if isinstance(date_tat, dt_date):
+            target_day = str(date_tat.day)
+        elif isinstance(date_tat, int):
+            target_day = str(date_tat)
         else:
             raise ValueError("click_all_dates() expects a datetime.date or integer.")
 
-        all_dates = self.get_all_dates()
-        second_half_dates = all_dates[43:84]
-
         # Click on the matching day in calendar
-        for calendar_cell in second_half_dates:
+        for calendar_cell in self.get_all_dates_button(date_tat):
             if calendar_cell.text.strip() == target_day:
                 calendar_cell.click()
                 self.logs.info(f"TAT date selected: {target_day}")
@@ -642,14 +637,14 @@ class TAT(baseclass):
         self.logs.info("TAT Ok Button Clicked")
 
     # High-level method to apply the 'TAT' filter using the same date for start and end
-    def tat(self, date):
+    def tat(self, date_tat):
         # self.help.click_filter()              # Expands the main filter panel
         self.click_tat()                      # Expands the TAT section
         self.click_start_date()              # Clicks the start date input
-        self.click_all_dates(date)           # Selects the start date
+        self.click_all_dates(date_tat)           # Selects the start date
         self.click_ok_button()               # Confirms the date
         self.click_end_date()                # Clicks the end date input
-        self.click_all_dates(date)           # Selects the end date
+        self.click_all_dates(date_tat)           # Selects the end date
         self.click_ok_button()               # Confirms the date
         self.logs.info("Filtered TAT")       # Logs successful filter application
 
@@ -774,7 +769,7 @@ class Total_Project_Billing(baseclass):
     # XPath locators for interacting with 'Total Project Billing' filter section
     select_total_project_billing = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Total Project Billing')]"
     select_type_total_project_button = "(//div[@class='ant-select-selector'])[4]"  # Dropdown to choose type (e.g., =, >, <)
-    select_type_total_project = "(//div[@class = 'ant-select-item-option-content'][normalize-space()='{}'])[4]"  # Dropdown option
+    select_type_total_project = "(//div[@class = 'ant-select-item-option-content'][normalize-space()='{}'])[1]"  # Dropdown option
     select_text_field_total_project_billing = "(//input[@type='text'])[5]"  # Input field for the billing amount
 
     # Wait until the 'Total Project Billing' section is clickable
@@ -840,6 +835,7 @@ class Total_Project_Billing(baseclass):
     def total_project_billing(self, project_total_type, text_field_total_project_billing):
         # self.help.click_filter()  # Expand filter section
         self.click_total_project_billing()  # Expand 'Total Project Billing' section
+        self.click_type_total_project_button() # Opens dropdown
         self.click_type_total_project(project_total_type)  # Choose comparison type
         self.click_text_field_total_project_billing(text_field_total_project_billing)  # Input billing value
         self.logs.info("Filtered Total Project Billing")  # Final log entry for the flow
@@ -857,7 +853,7 @@ class Estimated_Project_Billing(baseclass):
     # XPath locators for interacting with 'Estimated Project Billing' filter section
     select_estimated_project_billing = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Estimated Project Billing')]"
     select_type_estimated_project_button = "(//div[@class='ant-select-selector'])[5]"
-    select_type_estimated_project = "(//div[@class = 'ant-select-item-option-content'][normalize-space()='{}'])[5]"
+    select_type_estimated_project = "(//div[@class = 'ant-select-item-option-content'][normalize-space()='{}'])[2]"
     select_text_field_estimated_project_billing = "(//input[@type='text'])[6]"
 
     # Waits until the 'Estimated Project Billing' header is clickable
@@ -929,6 +925,29 @@ class Estimated_Project_Billing(baseclass):
         self.click_text_field_estimated_project_billing(text_field_estimated_project_billing)  # Enters value
         self.logs.info("Filtered Estimated Project Billing") # Final log entry for the flow
 
+class Cancel_Filter(baseclass):
+    # Logger instance initialized with INFO level for debugging and reporting
+    logs = utils.logger(loglevel=logging.INFO)
+
+    # Constructor: accepts the Selenium WebDriver instance
+    def __init__(self, driver):
+        super().__init__(driver)  # Call to baseclass constructor for utility methods
+        self.driver = driver  # Assign driver for local use in this class
+        self.help = Filters(driver)  # Create instance of Filters class to reuse filter logic
+
+    select_cancel_button =  "//span[normalize-space()='playlist_remove']"
+
+    def wait_cancel(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_cancel_button)
+
+    def get_cancel(self):
+        return self.driver.find_element(By.XPATH, self.select_cancel_button)
+
+    def click_cancel(self):
+        self.wait_cancel()
+        self.get_cancel().click()
+        self.logs.info("Cancel Filter Clicked")
+
 class Apply_Filter(baseclass):
     # Logger instance initialized with INFO level for debugging and reporting
     logs = utils.logger(loglevel=logging.INFO)
@@ -979,19 +998,32 @@ class Filters_Logic(baseclass):
         self.epb = Estimated_Project_Billing(driver)
         self.af = Apply_Filter(driver)
 
-    def filters_logic(self, type_order_name, text, type_of_project, type_of_work, name_account_manager, type_of_request, text_field_request, date, status_type, billing_type,
-                      project_total_type, text_field_total_project_billing, project_estimated_type, text_field_estimated_project_billing):
-        self.on.order_name(type_order_name, text)
-        self.cn.client_name(type_order_name, text)
-        self.pt.project_type(type_of_project)
-        self.wt.work_type(type_of_work)
-        self.am.account_manager(name_account_manager)
-        self.rt.request_type(type_of_request, text_field_request)
-        self.opt.order_place_at(date)
-        # self.tat.tat(date)
-        self.stat.status(status_type)
-        self.bt.billing_type(billing_type)
-        self.tpb.total_project_billing(project_total_type, text_field_total_project_billing)
-        self.epb.estimated_project_billing(project_estimated_type, text_field_estimated_project_billing)
+    def filters_logic(self, type_order_name, text_order_name, type_client_name, text_client_name,  type_of_project, type_of_work, name_account_manager,
+                      type_of_request, text_field_request, date_order_placed_at, date_tat, status_type, billing_type, project_total_type,
+                      text_field_total_project_billing, project_estimated_type, text_field_estimated_project_billing):
+        if type_order_name or text_order_name:
+            self.on.order_name(type_order_name, text_order_name)
+        if type_client_name or text_client_name:
+            self.cn.client_name(type_order_name, text_client_name)
+        if type_of_project:
+            self.pt.project_type(type_of_project)
+        if type_of_work:
+            self.wt.work_type(type_of_work)
+        if name_account_manager:
+            self.am.account_manager(name_account_manager)
+        if type_of_request or text_field_request:
+            self.rt.request_type(type_of_request, text_field_request)
+        if date_order_placed_at:
+            self.opt.order_place_at(date_order_placed_at)
+        if date_tat:
+            self.tat.tat(date_tat)
+        if status_type:
+            self.stat.status(status_type)
+        if billing_type:
+            self.bt.billing_type(billing_type)
+        if project_total_type or text_field_total_project_billing:
+            self.tpb.total_project_billing(project_total_type, text_field_total_project_billing)
+        if project_estimated_type or text_field_estimated_project_billing:
+            self.epb.estimated_project_billing(project_estimated_type, text_field_estimated_project_billing)
         self.af.click_apply_filter_button()
 
