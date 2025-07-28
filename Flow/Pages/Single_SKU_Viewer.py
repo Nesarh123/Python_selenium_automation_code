@@ -312,21 +312,224 @@ class Mandatory_Attributes(baseclass):
             self.logs = logs
 
         select_sleeve_length = "//span[contains(@title,'Long Sleeves')]"
+        select_sleeve_length_type = "//div[contains(text(),'{}')]"
 
         def wait_sleeve_length(self):
             self.wait_for_clickability_of_element(By.XPATH, self.select_sleeve_length)
 
+        def wait_sleeve_length_type(self, sleeve_length_type):
+            self.wait_for_clickability_of_element(By.XPATH, self.select_sleeve_length_type.format(sleeve_length_type))
+
         def get_sleeve_length(self):
             return self.driver.find_element(By.XPATH, self.select_sleeve_length)
 
-        
-    select_neck = "//div[@id='Occasion']"
-    select_add_ons = "//div[@id='Occasion']"
-    select_top_fabric = "//div[@id='Top Fabric']"
-    select_bottom_fabric = "//div[@id='Bottom Fabric']"
-    select_bottom_type = "//div[@id='Bottom Type']"
-    select_top_type = "//div[@id='Top Type']"
-    select_bottom_pattern = "//div[@id='Bottom Pattern']"
+        def get_sleeve_length_type(self, sleeve_length_type):
+            return self.driver.find_element(By.XPATH, self.select_sleeve_length_type.format(sleeve_length_type))
+
+        def sleeve_length(self, sleeve_length_type):
+            try:
+                self.wait_sleeve_length()
+                self.get_sleeve_length().click()
+                self.wait_sleeve_length_type(sleeve_length_type)
+                self.get_sleeve_length_type(sleeve_length_type).click()
+                self.logs.info("Sleeve length was added successfully")
+            except Exception as e:
+                self.logs.error(f"Error occurred while adding sleeve. Error: {e}")
+    class Neck(baseclass):
+        def __init__(self, driver, logs):
+            super().__init__(driver)
+            self.driver = driver
+            self.logs = logs
+
+        select_neck = "//span[@title='Round Neck']"
+        select_neck_type = "//div[contains(text(),'{}')]"
+
+        def wait_neck(self):
+            self.wait_for_clickability_of_element(By.XPATH, self.select_neck)
+
+        def wait_neck_type(self, neck_type):
+            self.wait_for_clickability_of_element(By.XPATH, self.select_neck_type.format(neck_type))
+
+        def get_neck(self):
+            return self.driver.find_element(By.XPATH, self.select_neck)
+
+        def get_neck_type(self, neck_type):
+            return self.driver.find_element(By.XPATH, self.select_neck_type.format(neck_type))
+
+        def neck(self, neck_type):
+            try:
+                self.wait_neck()
+                self.get_neck().click()
+                self.wait_neck_type(neck_type)
+                self.get_neck_type(neck_type).click()
+                self.logs.info("Neck was added successfully")
+            except Exception as e:
+                self.logs.error(f"Error occurred while adding neck. Error: {e}")
+                raise
+
+    class Add_Ons(baseclass):
+        def __init__(self, driver, logs):
+            super().__init__(driver)
+            self.driver = driver
+            self.logs = logs
+
+        select_add_ons = "//div[@id='Add-Ons']//div[@class='ant-select-selector']"
+        select_add_ons_type = "//div[contains(text(),'{}')]"
+
+        def wait_add_ons(self):
+            self.wait_for_clickability_of_element(By.XPATH, self.select_add_ons)
+
+        def wait_add_ons_type(self, add_ons_type):
+            self.wait_for_clickability_of_element(By.XPATH, self.select_add_ons_type.format(add_ons_type))
+
+        def get_add_ons(self):
+            return self.driver.find_element(By.XPATH, self.select_add_ons)
+
+        def get_add_ons_type(self, add_ons_type):
+            return self.driver.find_element(By.XPATH, self.select_add_ons_type.format(add_ons_type))
+
+        def add_ons(self, add_ons_type):
+            try:
+                self.wait_add_ons()
+                self.get_add_ons().click()
+                self.wait_add_ons_type(add_ons_type)
+                self.get_add_ons_type(add_ons_type).click()
+            except Exception as e:
+                self.logs.error(f"Error occurred while adding ons. Error: {e}")
+
+    class Top_Fabric(baseclass):
+        def __init__(self, driver, logs):
+            super().__init__(driver)
+            self.driver = driver
+            self.logs = logs
+
+        select_top_fabric = "//div[@id='Top Fabric']//div[@class='ant-select-selector']"
+        select_top_fabric_type = "(//div[@class='ant-select-item-option-content'][normalize-space()='{}'])[1]]"
+
+        def wait_top_fabric(self):
+            self.wait_for_clickability_of_element(By.XPATH, self.select_top_fabric)
+
+        def wait_top_fabric_type(self, top_fabric_type):
+            self.wait_for_clickability_of_element(By.XPATH, self.select_top_fabric_type.format(top_fabric_type))
+
+        def get_top_fabric(self):
+            return self.driver.find_element(By.XPATH, self.select_top_fabric)
+
+        def get_top_fabric_type(self, top_fabric_type):
+            return self.driver.find_element(By.XPATH, self.select_top_fabric_type.format(top_fabric_type))
+
+        def top_fabric(self, top_fabric_type):
+            try:
+                self.wait_top_fabric()
+                self.get_top_fabric().click()
+                self.wait_top_fabric_type(top_fabric_type)
+                self.get_top_fabric_type(top_fabric_type).click()
+            except Exception as e:
+                self.logs.error(f"Error occurred while adding top fabric. Error: {e}")
+                raise
+
+    class Bottom_Fabric(baseclass):
+        def __init__(self, driver, logs):
+            super().__init__(driver)
+            self.driver = driver
+            self.logs = logs
+
+        select_bottom_fabric = "//div[@id='Bottom Fabric']//div[@class='ant-select-selector']"
+        select_bottom_fabric_type = "(//div[@class='ant-select-item-option-content'][normalize-space()='{}'])[2]"
+
+        def wait_bottom_fabric(self):
+            self.wait_for_clickability_of_element(By.XPATH, self.select_bottom_fabric)
+
+        def wait_bottom_fabric_type(self, bottom_fabric_type):
+            self.wait_for_clickability_of_element(By.XPATH, self.select_bottom_fabric_type.format(bottom_fabric_type))
+
+        def get_bottom_fabric(self):
+            return self.driver.find_element(By.XPATH, self.select_bottom_fabric)
+
+        def get_bottom_fabric_type(self, bottom_fabric_type):
+            return self.driver.find_element(By.XPATH, self.select_bottom_fabric_type.format(bottom_fabric_type))
+
+        def bottom_fabric(self, bottom_fabric_type):
+            try:
+                self.wait_bottom_fabric()
+                self.get_bottom_fabric().click()
+                self.wait_bottom_fabric_type(bottom_fabric_type)
+                self.get_bottom_fabric_type(bottom_fabric_type).click()
+                self.logs.info("Bottom fabric was added successfully")
+            except Exception as e:
+                self.logs.error(f"Error occurred while adding bottom fabric. Error: {e}")
+                raise
+
+    class Bottom_Type(baseclass):
+        def __init__(self, driver, logs):
+            super().__init__(driver)
+            self.driver = driver
+            self.logs = logs
+
+        select_bottom_type = "//div[@id='Bottom Type']//div[@class='ant-select-selector']"
+        select_bottom_type_options = "//div[contains(text(),'{}')]"
+
+        def wait_bottom_type(self):
+            self.wait_for_clickability_of_element(By.XPATH, self.select_bottom_type)
+
+        def wait_bottom_type_options(self, bottom_type_options):
+            self.wait_for_clickability_of_element(By.XPATH, self.select_bottom_type_options.format(bottom_type_options))
+
+        def get_bottom_type(self):
+            return self.driver.find_element(By.XPATH, self.select_bottom_type)
+
+        def get_bottom_type_options(self, bottom_type_options):
+            return self.driver.find_element(By.XPATH, self.select_bottom_type_options.format(bottom_type_options))
+
+        def bottom_type(self, bottom_type_options):
+            try:
+                self.wait_bottom_type()
+                self.get_bottom_type().click()
+                self.wait_bottom_type_options(bottom_type_options)
+                self.get_bottom_type_options(bottom_type_options).click()
+            except Exception as e:
+                self.logs.error(f"Error occurred while adding bottom type. Error: {e}")
+
+    class Top_Type(baseclass):
+        def __init__(self, driver, logs):
+            super().__init__(driver)
+            self.driver = driver
+            self.logs = logs
+
+
+        select_top_type = "//div[@id='Top Type']//div[@class='ant-select-selector']"
+        select_top_type_options = "//div[contains(text(),'{}')]"
+
+        def wait_top_type(self):
+            self.wait_for_clickability_of_element(By.XPATH, self.select_top_type)
+
+        def wait_top_type_options(self, top_type_options):
+            self.wait_for_clickability_of_element(By.XPATH, self.select_top_type_options.format(top_type_options))
+
+        def get_top_type(self):
+            return self.driver.find_element(By.XPATH, self.select_top_type)
+
+        def get_top_type_options(self, top_type_options):
+            return self.driver.find_element(By.XPATH, self.select_top_type_options.format(top_type_options))
+
+        def top_type(self, top_type_options):
+            try:
+                self.wait_top_type()
+                self.get_top_type().click()
+                self.wait_top_type_options(top_type_options)
+                self.get_top_type_options(top_type_options).click()
+            except Exception as e:
+                self.logs.error(f"Error occurred while adding top type. Error: {e}")
+                raise
+
+    class Bottom_Pattern(baseclass):
+        def __init__(self, driver, logs):
+            super().__init__(driver)
+            self.driver = driver
+            self.logs = logs
+
+        select_bottom_pattern = "//div[@id='Bottom Pattern']"
+
     select_top_pattern = "//div[@id='Top Pattern']"
     select_body_or_garment_size = "//div[@id='Body or Garment Size']"
     select_brand_name = "//div[@id='brandName']"
@@ -335,26 +538,6 @@ class Mandatory_Attributes(baseclass):
     select_quantity = "//div[@id='Quantity ']"
     select_price = "//div[@id='Price ']"
 
-    def wait_sleeve_length(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_sleeve_length)
-
-    def wait_neck(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_neck)
-
-    def wait_add_ons(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_add_ons)
-
-    def wait_top_fabric(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_top_fabric)
-
-    def wait_bottom_fabric(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_bottom_fabric)
-
-    def wait_bottom_type(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_bottom_type)
-
-    def wait_top_type(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_top_type)
 
     def wait_bottom_pattern(self):
         self.wait_for_clickability_of_element(By.XPATH, self.select_bottom_pattern)
@@ -379,28 +562,6 @@ class Mandatory_Attributes(baseclass):
 
     def wait_price(self):
         self.wait_for_visibility_of_element(By.XPATH, self.select_price)
-
-
-    def get_sleeve_length(self):
-        return self.driver.find_element(By.XPATH, self.select_sleeve_length)
-
-    def get_neck(self):
-        return self.driver.find_element(By.XPATH, self.select_neck)
-
-    def get_add_ons(self):
-        return self.driver.find_element(By.XPATH, self.select_add_ons)
-
-    def get_top_fabric(self):
-        return self.driver.find_element(By.XPATH, self.select_top_fabric)
-
-    def get_bottom_fabric(self):
-        return self.driver.find_element(By.XPATH, self.select_bottom_fabric)
-
-    def get_bottom_type(self):
-        return self.driver.find_element(By.XPATH, self.select_bottom_type)
-
-    def get_top_type(self):
-        return self.driver.find_element(By.XPATH, self.select_top_type)
 
     def get_bottom_pattern(self):
         return self.driver.find_element(By.XPATH, self.select_bottom_pattern)

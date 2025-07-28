@@ -30,7 +30,7 @@ class TestCase_delete_order:
         time.sleep(5)
 
     # Test is run with each row of Excel data (parameterized)
-    @pytest.mark.parametrize("ordername", delete_data)
+    @pytest.mark.parametrize("ordername",  delete_data)
     def test_delete_order(self, ordername):
         # Step 2: Deleting the order
         self.delete = Delete(self.driver)

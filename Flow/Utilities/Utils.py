@@ -11,28 +11,24 @@ class utils:
         Creates and returns a logger instance with the given log level.
         Logs are saved to 'Logs/Logs.log' relative to the current script's directory.
         """
-
-        # Get logger name from calling function
         log_name = inspect.stack()[1][3]
         logger = logging.getLogger(log_name)
         logger.setLevel(loglevel)
 
-        # Create 'Logs' directory relative to this file's location
+        # Create 'Logs' directory
         current_dir = os.path.dirname(os.path.abspath(__file__))
         log_dir = os.path.join(current_dir, "..", "Logs")
         os.makedirs(log_dir, exist_ok=True)
 
-        # Create log file path
+        # Log file path
         log_file_path = os.path.join(log_dir, "Logs.log")
 
-        # Create file handler with formatter
+        # Create file handler
         fh = logging.FileHandler(log_file_path, mode='w')
         formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
         fh.setFormatter(formatter)
 
-        # Add handler only once
-        if not logger.hasHandlers():
-            logger.addHandler(fh)
+        logger.addHandler(fh)
 
         return logger
 

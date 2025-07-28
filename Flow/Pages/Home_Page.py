@@ -122,29 +122,21 @@ class Reusable_Methods(baseclass):
         self.driver = driver  # Assign driver for local use in this class
 
     # XPath locators for various elements involved in the delete operation
-    particular_order = "//span[@class='capitalize'][normalize-space()='{}']"  # Placeholder-based XPath for locating a specific order by name
-    options_button = "(//span[@class='material-symbols-sharp options-icon'][normalize-space()='more_vert'])"  # XPath for locating all three-dot options buttons
+    options_button = ".//span[contains(text(),'more_vert')]"  # XPath for locating all three-dot options buttons
     success_message = "//div[@class = 'description-success']"  # XPath to locate the success message after an action like delete
 
-    # Wait until the specific order name is clickable
-    def wait_particular_order(self, ordername):
-        self.wait_for_clickability_of_element(By.XPATH, self.particular_order.format(ordername))
 
     # Wait until the options (three-dot) button is clickable
-    def wait_options_button(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.options_button)
+    def wait_options_button(self, ordername):
+        self.wait_for_clickability_of_element(By.XPATH, self.options_button.format(ordername))
 
     # Wait until the success message is visible after deletion
     def wait_success_message(self):
         self.wait_for_visibility_of_element(By.XPATH, self.success_message)
 
-    # Get the WebElement representing the specific order by name
-    def get_particular_order(self, ordername):
-        return self.driver.find_element(By.XPATH, self.particular_order.format(ordername))
-
     # Get all WebElements of the options buttons (for all orders)
-    def get_options_button(self):
-        return self.driver.find_elements(By.XPATH, self.options_button)
+    def get_options_button(self, ordername):
+        return self.driver.find_element(By.XPATH, self.options_button.format(ordername))
 
     # Get the success message WebElement after deletion
     def get_success_message(self):
@@ -153,15 +145,9 @@ class Reusable_Methods(baseclass):
     # Click the options button next to the specific order name
     def click_options_button(self, ordername):
         # Ensure options and the specific order are ready to interact with
-        self.wait_options_button()
-        self.wait_particular_order(ordername)
-
-        # Iterate through all options buttons and click the one for the visible matching order
-        for option in self.get_options_button():
-            if self.get_particular_order(ordername).is_displayed():
-                option.click()
-                break
-        self.logs.info("Options Button Clicked")
+        self.wait_options_button(ordername)
+        self.get_options_button(ordername).click()
+        self.logs.info("Successfully clicked options button")
 
     # Assert the success message is displayed to confirm the action completed
     def assert_success_message(self):

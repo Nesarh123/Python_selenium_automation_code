@@ -3,6 +3,7 @@ import logging
 import time
 
 from selenium.common import NoSuchElementException
+from selenium.webdriver import Keys
 from selenium.webdriver.common.by import By
 
 from Flow.Bases.Base_class import baseclass
@@ -31,7 +32,7 @@ class Add_Order(baseclass):
     select_account_manager = "//input[@id='assigneeId']"
     select_manager = "//span[@class='capitalize'][normalize-space()='{}']"
     select_client_name = "//input[@id='clientId']"
-    select_demo = "//span[@class='capitalize'][normalize-space()='{}']"
+    select_demo = "//div[@name='{}']//div[@class='ant-select-item-option-content']"
     select_poc_name = "//input[@id='employeeId']"
     select_poc = "//div[@name='{}']//div[@class='ant-select-item-option-content']"
     select_client_work_type = "//div[@class='ant-select-selection-overflow']"
@@ -352,7 +353,12 @@ class Add_Order(baseclass):
     def no_of_sku(self, sku_number):
         """Inputs a custom order name into the text field"""
         self.wait_sku()
+        self.get_sku().click()
+        self.wait_sku()
+        self.get_sku().send_keys(Keys.DELETE)
+        self.wait_sku()
         self.get_sku().send_keys(sku_number)
+        time.sleep(2)
 
     def description(self, description):
         """Fills in the project description text area"""
