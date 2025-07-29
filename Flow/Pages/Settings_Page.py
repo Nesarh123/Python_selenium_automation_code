@@ -2,7 +2,7 @@
 import time
 import logging
 from multiprocessing.util import log_to_stderr
-from selenium.common import TimeoutException
+from selenium.common import TimeoutException, ElementClickInterceptedException
 from selenium.webdriver import ActionChains, Keys
 from selenium.webdriver.common.by import By
 from Flow.Bases.Base_class import baseclass
@@ -142,7 +142,7 @@ class Settings_Page(baseclass):
             select_user_email = "//textarea[@id='invitees']"
             select_invite_type = "//span[@title='Google']"
             select_type_of_invite = "//div[contains(text(),'{}')]"
-            select_user_roles = "(//span[@class='ant-select-selection-search'])[7]"
+            select_user_roles = "(//span[@class = 'ant-select-selection-search'])[7]"
             select_role_of_user = "//div[contains(text(),'{}')]"
             submit_button = "//span[normalize-space()='Send Invite']"
             success_message = "//div[@class='description-success']"
@@ -165,7 +165,10 @@ class Settings_Page(baseclass):
 
             def wait_user_roles(self):
                 """Wait for the user roles to be opened"""
-                self.wait_for_visibility_of_element(By.XPATH, self.select_user_roles)
+                self.wait_for_clickability_of_element(By.XPATH, self.select_user_roles)
+
+            def wait_scroll_container(self):
+                self.wait_for_presence_of_element(By.XPATH, self.select_scroll_container)
 
             def wait_role_of_user(self, user_role):
                 """Wait for the user role to be opened"""
@@ -199,6 +202,9 @@ class Settings_Page(baseclass):
             def get_user_roles(self):
                 """Get the user role"""
                 return self.driver.find_element(By.XPATH, self.select_user_roles)
+
+            def get_scroll_container(self):
+                return self.driver.find_element(By.CLASS_NAME, self.select_scroll_container)
 
             def get_role_of_user(self, user_role):
                 """Get the role of the user"""
@@ -239,15 +245,18 @@ class Settings_Page(baseclass):
             def click_role_of_user(self, user_role):
                 """Click on the role of the user"""
                 self.wait_user_roles()
-                element = self.get_user_roles()
-                self.driver.execute_script("arguments[0].scrollIntoView(true);", element)
-                time.sleep(5)  # Give scroll/transition a moment
-                self.driver.execute_script("arguments[0].click();", element)
+                self.get_user_roles().click()
                 self.wait_role_of_user(user_role)
-                for user in self.get_role_of_user(user_role):
-                    if user.text == user_role:
-                        user.click()
-                        break
+                scroll_container = self.get_scroll_container()
+                for _ in range(10):
+                    for user in self.get_role_of_user(user_role):
+                        if user.text == user_role:
+                            self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'})", user)
+                            time.sleep(2)
+                            user.click()
+                            return
+                    self.driver.execute_script("arguments[0].scrollTop += 50", scroll_container)
+                    time.sleep(0.3)
                 self.logs.info("User role is selected")
 
             def click_submit_button(self):
@@ -259,7 +268,7 @@ class Settings_Page(baseclass):
             def assert_success_message(self):
                 """Assert that the success message is displayed"""
                 self.wait_success_message()
-                assert "Invitation sent successfully." in self.get_success_message().text
+                assert "Invitations sent successfully." in self.get_success_message().text
                 self.logs.info("Success message displayed, assertion succeeded")
 
             def invite_user_to_organization(self, email, google_or_email, user_role):
@@ -272,7 +281,8 @@ class Settings_Page(baseclass):
                     self.click_invite_type(google_or_email)
                     self.click_role_of_user(user_role)
                     self.click_submit_button()
-                    self.logs.info("Invite user to organization clicked")
+                    self.assert_success_message()
+                    self.logs.info("Invitation is sent to the user")
                 except TimeoutException as e:
                     self.logs.error(e)
                     raise ValueError
