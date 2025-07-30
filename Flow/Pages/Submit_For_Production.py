@@ -8,7 +8,7 @@ from selenium.webdriver.common.by import By
 from Flow.Bases.Base_class import baseclass
 from Flow.Utilities.Utils import utils
 
-class submit(baseclass):
+class Submit(baseclass):
     logs = utils.logger(loglevel=logging.INFO)
 
     def __init__(self, driver):

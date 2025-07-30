@@ -77,7 +77,7 @@ class TestCase_Complete_Flow:
 
         #Step 8: Double Click on the tab in the home page to go to the sku page
         self.doubleclick = DoubleClick(self.driver)
-        self.doubleclick.double_clicked(ordername)
+        self.doubleclick.double_clicked(order_name)
         time.sleep(5)
 
         # Step 9: Assign the task to a user using bulk assign

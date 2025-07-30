@@ -144,6 +144,7 @@ class Settings_Page(baseclass):
             select_type_of_invite = "//div[contains(text(),'{}')]"
             select_user_roles = "(//span[@class = 'ant-select-selection-search'])[7]"
             select_role_of_user = "//div[contains(text(),'{}')]"
+            select_dropdown = "rc-virtual-lis"
             submit_button = "//span[normalize-space()='Send Invite']"
             success_message = "//div[@class='description-success']"
 
@@ -167,8 +168,9 @@ class Settings_Page(baseclass):
                 """Wait for the user roles to be opened"""
                 self.wait_for_clickability_of_element(By.XPATH, self.select_user_roles)
 
-            def wait_scroll_container(self):
-                self.wait_for_presence_of_element(By.XPATH, self.select_scroll_container)
+            def wait_dropdown(self):
+                """Wait for the dropdown to be opened"""
+                self.wait_for_presence_of_element(By.XPATH, self.select_dropdown)
 
             def wait_role_of_user(self, user_role):
                 """Wait for the user role to be opened"""
@@ -203,8 +205,9 @@ class Settings_Page(baseclass):
                 """Get the user role"""
                 return self.driver.find_element(By.XPATH, self.select_user_roles)
 
-            def get_scroll_container(self):
-                return self.driver.find_element(By.CLASS_NAME, self.select_scroll_container)
+            def get_dropdown(self):
+                """Get the dropdown"""
+                return self.driver.find_element(By.CLASS_NAME, self.select_dropdown)
 
             def get_role_of_user(self, user_role):
                 """Get the role of the user"""
@@ -247,16 +250,13 @@ class Settings_Page(baseclass):
                 self.wait_user_roles()
                 self.get_user_roles().click()
                 self.wait_role_of_user(user_role)
-                scroll_container = self.get_scroll_container()
-                for _ in range(10):
-                    for user in self.get_role_of_user(user_role):
-                        if user.text == user_role:
-                            self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'})", user)
-                            time.sleep(2)
-                            user.click()
-                            return
-                    self.driver.execute_script("arguments[0].scrollTop += 50", scroll_container)
-                    time.sleep(0.3)
+                for user in self.get_role_of_user(user_role):
+                    if user.text == user_role:
+                        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'})", user)
+                        time.sleep(2)
+                        user.click()
+                        return
+                self.driver.execute_script("arguments[0].scrollTop = arguments[0].scrollHeight", self.wait_dropdown())
                 self.logs.info("User role is selected")
 
             def click_submit_button(self):

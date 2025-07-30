@@ -99,16 +99,16 @@ class DoubleClick(baseclass):
 
     double_click = "//tbody/tr[2]/td"
 
-    def wait_double_click(self, name_order):
-        self.wait_for_clickability_of_element(By.XPATH, self.double_click.format(name_order))
+    def wait_double_click(self, order_name):
+        self.wait_for_clickability_of_element(By.XPATH, self.double_click.format(order_name))
 
-    def get_double_click(self, name_order):
-        return self.driver.find_element(By.XPATH, self.double_click.format(name_order))
+    def get_double_click(self, order_name):
+        return self.driver.find_element(By.XPATH, self.double_click.format(order_name))
 
-    def double_clicked(self, name_order):
+    def double_clicked(self, order_name):
         """Double-click on the tab"""
-        self.wait_double_click(name_order)
-        dc = self.get_double_click(name_order)
+        self.wait_double_click(order_name)
+        dc = self.get_double_click(order_name)
         ActionChains(self.driver).double_click(dc).perform()
         self.logs.info("Clicked the tab")
 
