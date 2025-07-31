@@ -353,11 +353,10 @@ class Add_Order(baseclass):
     def no_of_sku(self, sku_number):
         """Inputs a custom order name into the text field"""
         self.wait_sku()
-        self.get_sku().click()
-        self.wait_sku()
-        self.get_sku().send_keys(Keys.DELETE)
-        self.wait_sku()
-        self.get_sku().send_keys(sku_number)
+        text_area = self.get_sku()
+        text_area.send_keys(Keys.CONTROL + "a")
+        text_area.send_keys(Keys.DELETE)
+        text_area.send_keys(sku_number)
         time.sleep(2)
 
     def description(self, description):

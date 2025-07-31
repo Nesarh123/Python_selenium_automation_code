@@ -1,3 +1,5 @@
+import time
+
 import logging
 from Flow.Bases.Base_class import baseclass
 from Flow.Utilities.Utils import utils
@@ -112,7 +114,10 @@ class Single_Viewer(baseclass):
             def description(self, description):
                 try:
                     self.wait_description()
-                    self.get_description().send_keys(description)
+                    text_area = self.get_description()
+                    text_area.send_keys(Keys.CONTROL + "a")
+                    text_area.send_keys(Keys.DELETE)
+                    text_area.send_keys(description)
                     self.logs.info("Description was added successfully")
                 except Exception as e:
                     self.logs.error(f"Error occurred while adding description. Error: {e}")
@@ -135,12 +140,15 @@ class Single_Viewer(baseclass):
             def style_note(self, style_note):
                 try:
                     self.wait_styleNote()
-                    self.get_style_note().send_keys(style_note)
+                    text_area = self.get_style_note()
+                    text_area.send_keys(Keys.CONTROL + "a")
+                    text_area.send_keys(Keys.DELETE)
+                    text_area.send_keys(style_note)
                     self.logs.info("Style Note was added successfully")
                 except Exception as e:
                     self.logs.error(f"Error occurred while adding style note. Error: {e}")
 
-        class Material_and_Core(baseclass):
+        class Material_And_Core(baseclass):
             def __init__(self, driver, logs):
                 super().__init__(driver)
                 self.driver = driver
@@ -157,13 +165,16 @@ class Single_Viewer(baseclass):
             def material_and_core(self, material_and_core):
                 try:
                     self.wait_material_and_core()
-                    self.get_material_and_core().send_keys(material_and_core)
+                    text_area = self.get_material_and_core()
+                    text_area.send_keys(Keys.CONTROL + "a")
+                    text_area.send_keys(Keys.DELETE)
+                    text_area.send_keys(material_and_core)
                     self.logs.info("Material and Core was added successfully")
                 except Exception as e:
                     self.logs.error(f"Error occurred while adding material and core. Error: {e}")
                     raise
 
-        class Size_and_Fit(baseclass):
+        class Size_And_Fit(baseclass):
             def __init__(self, driver, logs):
                 super().__init__(driver)
                 self.driver = driver
@@ -180,7 +191,10 @@ class Single_Viewer(baseclass):
             def size_and_fit(self, size_and_fit):
                 try:
                     self.wait_size_and_fit()
-                    self.get_size_and_fit().send_keys(size_and_fit)
+                    text_area = self.get_size_and_fit()
+                    text_area.send_keys(Keys.CONTROL + "a")
+                    text_area.send_keys(Keys.DELETE)
+                    text_area.send_keys(size_and_fit)
                     self.logs.info("Size and Fit was added successfully")
                 except Exception as e:
                     self.logs.error(f"Error occurred while adding size and fit. Error: {e}")
@@ -203,7 +217,10 @@ class Single_Viewer(baseclass):
             def product_display_name(self, product_display_name):
                 try:
                     self.wait_product_display_name()
-                    self.get_product_display_name().send_keys(product_display_name)
+                    text_area = self.get_product_display_name()
+                    text_area.send_keys(Keys.CONTROL + "a")
+                    text_area.send_keys(Keys.DELETE)
+                    text_area.send_keys(product_display_name)
                     self.logs.info("Product Display Name was added successfully")
                 except Exception as e:
                     self.logs.error(f"Error occurred while adding product display name. Error: {e}")
@@ -226,7 +243,10 @@ class Single_Viewer(baseclass):
             def list_view_name(self, list_view_name):
                 try:
                     self.wait_list_view_name()
-                    self.get_list_view_name().send_keys(list_view_name)
+                    text_area = self.get_list_view_name()
+                    text_area.send_keys(Keys.CONTROL + "a")
+                    text_area.send_keys(Keys.DELETE)
+                    text_area.send_keys(list_view_name)
                     self.logs.info("List View Name was added successfully")
                 except Exception as e:
                     self.logs.error(f"Error occurred while adding list view name. Error: {e}")
@@ -248,7 +268,10 @@ class Single_Viewer(baseclass):
             def comments(self, comments):
                 try:
                     self.wait_comments()
-                    self.get_comments().send_keys(comments)
+                    text_area = self.get_comments()
+                    text_area.send_keys(Keys.CONTROL + "a")
+                    text_area.send_keys(Keys.DELETE)
+                    text_area.send_keys(comments)
                     self.logs.info("Comments was added successfully")
                 except Exception as e:
                     self.logs.error(f"Error occurred while adding comments. Error: {e}")
@@ -271,7 +294,10 @@ class Single_Viewer(baseclass):
             def product_name(self, product_name):
                 try:
                     self.wait_product_name()
-                    self.get_product_name().send_keys(product_name)
+                    text_area = self.get_product_name()
+                    text_area.send_keys(Keys.CONTROL + "a")
+                    text_area.send_keys(Keys.DELETE)
+                    text_area.send_keys(product_name)
                     self.logs.info("Product Name was added successfully")
                 except Exception as e:
                     self.logs.error(f"Error occurred while adding product name. Error: {e}")
@@ -282,7 +308,7 @@ class Single_Viewer(baseclass):
                 self.driver = driver
                 self.logs = logs
 
-            select_occasion = "//span[contains(@title,'Casual')]"
+            select_occasion = "//div[@id='Occasion']//span[@class='ant-select-selection-wrap']"
             select_occasion_type = "//div[contains(text(),'{}')]"
 
             def wait_occasion(self):
@@ -322,7 +348,7 @@ class Single_Viewer(baseclass):
                 self.driver = driver
                 self.logs = logs
 
-            select_sleeve_length = "//span[contains(@title,'Long Sleeves')]"
+            select_sleeve_length = "//div[@id='Sleeve Length']//span[@class='ant-select-selection-wrap']"
             select_sleeve_length_type = "//div[contains(text(),'{}')]"
 
             def wait_sleeve_length(self):
@@ -361,7 +387,7 @@ class Single_Viewer(baseclass):
                 self.driver = driver
                 self.logs = logs
 
-            select_neck = "//span[@title='Round Neck']"
+            select_neck = "//div[@id='Neck']//span[@class='ant-select-selection-wrap']"
             select_neck_type = "//div[contains(text(),'{}')]"
 
             def wait_neck(self):
@@ -401,7 +427,7 @@ class Single_Viewer(baseclass):
                 self.driver = driver
                 self.logs = logs
 
-            select_add_ons = "//div[@id='Add-Ons']//div[@class='ant-select-selector']"
+            select_add_ons = "//div[@id='Add-Ons']//span[@class='ant-select-selection-wrap']"
             select_add_ons_type = "//div[contains(text(),'{}')]"
 
             def wait_add_ons(self):
@@ -441,7 +467,7 @@ class Single_Viewer(baseclass):
                 self.logs = logs
 
             select_top_fabric = "//div[@id='Top Fabric']//div[@class='ant-select-selector']"
-            select_top_fabric_type = "(//div[@class='ant-select-item-option-content'][normalize-space()='{}'])[1]]"
+            select_top_fabric_type = "(//div[@class='ant-select-item-option-content'][normalize-space()='{}'])[1]"
 
             def wait_top_fabric(self):
                 self.wait_for_clickability_of_element(By.XPATH, self.select_top_fabric)
@@ -458,11 +484,13 @@ class Single_Viewer(baseclass):
             def click_top_fabric(self):
                 self.wait_top_fabric()
                 self.get_top_fabric().click()
-                self.logs.info("Top Fabric button clicked")
+                self.logs.info("Top Fabric dropdown clicked")
 
             def click_top_fabric_type(self, top_fabric_type):
                 self.wait_top_fabric_type(top_fabric_type)
-                self.get_top_fabric_type(top_fabric_type).click()
+                element = self.get_top_fabric_type(top_fabric_type)
+                self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
+                self.driver.execute_script("arguments[0].click();", element)
                 self.logs.info("Top Fabric type selected")
 
             def top_fabric(self, top_fabric_type):
@@ -502,7 +530,9 @@ class Single_Viewer(baseclass):
 
             def click_bottom_fabric_type(self, bottom_fabric_type):
                 self.wait_bottom_fabric_type(bottom_fabric_type)
-                self.get_bottom_fabric_type(bottom_fabric_type).click()
+                element = self.get_bottom_fabric_type(bottom_fabric_type)
+                self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
+                self.driver.execute_script("arguments[0].click();", element)
                 self.logs.info("Bottom Fabric type selected")
 
             def bottom_fabric(self, bottom_fabric_type):
@@ -542,7 +572,9 @@ class Single_Viewer(baseclass):
 
             def click_bottom_type_options(self, bottom_type_options):
                 self.wait_bottom_type_options(bottom_type_options)
-                self.get_bottom_type_options(bottom_type_options).click()
+                element = self.get_bottom_type_options(bottom_type_options)
+                self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
+                self.driver.execute_script("arguments[0].click();", element)
                 self.logs.info("Bottom Type options selected")
 
             def bottom_type(self, bottom_type_options):
@@ -582,7 +614,9 @@ class Single_Viewer(baseclass):
 
             def click_top_type_options(self, top_type_options):
                 self.wait_top_type_options(top_type_options)
-                self.get_top_type_options(top_type_options).click()
+                element = self.get_top_type_options(top_type_options)
+                self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
+                self.driver.execute_script("arguments[0].click();", element)
                 self.logs.info("Top Type options selected")
 
             def top_type(self, top_type_options):
@@ -602,7 +636,7 @@ class Single_Viewer(baseclass):
                 self.logs = logs
 
             select_bottom_pattern = "//div[@id='Bottom Pattern']//div[@class='ant-select-selector']"
-            select_bottom_pattern_options = "//div[contains(text(),'{}')]"
+            select_bottom_pattern_options = "(//div[contains(text(),'{}')])[1]"
 
             def wait_bottom_pattern(self):
                 self.wait_for_clickability_of_element(By.XPATH, self.select_bottom_pattern)
@@ -623,7 +657,9 @@ class Single_Viewer(baseclass):
 
             def click_bottom_pattern_options(self, bottom_pattern_options):
                 self.wait_bottom_pattern_options(bottom_pattern_options)
-                self.get_bottom_pattern_options(bottom_pattern_options).click()
+                element = self.get_bottom_pattern_options(bottom_pattern_options)
+                self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
+                self.driver.execute_script("arguments[0].click();", element)
                 self.logs.info("Bottom Pattern options selected")
 
             def bottom_pattern(self, bottom_pattern_options):
@@ -642,7 +678,7 @@ class Single_Viewer(baseclass):
                 self.logs = logs
 
             select_top_pattern = "//div[@id='Top Pattern']//div[@class='ant-select-selector']"
-            select_top_pattern_options = "//div[contains(text(),'{}')]"
+            select_top_pattern_options = "(//div[contains(text(),'{}')])[2]"
 
             def wait_top_pattern(self):
                 self.wait_for_clickability_of_element(By.XPATH, self.select_top_pattern)
@@ -663,7 +699,9 @@ class Single_Viewer(baseclass):
 
             def click_top_pattern_options(self, top_pattern_options):
                 self.wait_top_pattern_options(top_pattern_options)
-                self.get_top_pattern_options(top_pattern_options).click()
+                element = self.get_top_pattern_options(top_pattern_options)
+                self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
+                self.driver.execute_script("arguments[0].click();", element)
                 self.logs.info("Top Pattern options selected")
 
             def top_pattern(self, top_pattern_options):
@@ -692,7 +730,10 @@ class Single_Viewer(baseclass):
             def body_or_garment_size(self, body_or_garment_size):
                 try:
                     self.wait_body_or_garment_size()
-                    self.get_body_or_garment_size().send_keys(body_or_garment_size)
+                    text_area = self.get_body_or_garment_size()
+                    text_area.send_keys(Keys.CONTROL + "a")
+                    text_area.send_keys(Keys.DELETE)
+                    text_area.send_keys(body_or_garment_size)
                     self.logs.info("Body or Garment size was added successfully")
                 except Exception as e:
                     self.logs.error(f"Error occurred while adding body or garment size. Error: {e}")
@@ -715,7 +756,10 @@ class Single_Viewer(baseclass):
             def brand_name(self, brand_name):
                 try:
                     self.wait_brand_name()
-                    self.get_brand_name().send_keys(brand_name)
+                    text_area = self.get_brand_name()
+                    text_area.send_keys(Keys.CONTROL + "a")
+                    text_area.send_keys(Keys.DELETE)
+                    text_area.send_keys(brand_name)
                     self.logs.info("Brand name was added successfully")
                 except Exception as e:
                     self.logs.error(f"Error occurred while adding brand name. Error: {e}")
@@ -738,7 +782,10 @@ class Single_Viewer(baseclass):
             def gender(self, gender):
                 try:
                     self.wait_gender()
-                    self.get_gender().send_keys(gender)
+                    text_area = self.get_gender()
+                    text_area.send_keys(Keys.CONTROL + "a")
+                    text_area.send_keys(Keys.DELETE)
+                    text_area.send_keys(gender)
                     self.logs.info("Gender was added successfully")
                 except Exception as e:
                     self.logs.error(f"Error occurred while adding gender. Error: {e}")
@@ -761,7 +808,10 @@ class Single_Viewer(baseclass):
             def usage(self, usage):
                 try:
                     self.wait_usage()
-                    self.get_usage().send_keys(usage)
+                    text_area = self.get_usage()
+                    text_area.send_keys(Keys.CONTROL + "a")
+                    text_area.send_keys(Keys.DELETE)
+                    text_area.send_keys(usage)
                     self.logs.info("Usage was added successfully")
                 except Exception as e:
                     self.logs.error(f"Error occurred while adding usage. Error: {e}")
@@ -773,7 +823,7 @@ class Single_Viewer(baseclass):
                 self.driver = driver
                 self.logs = logs
 
-            select_quantity = "//div[@id='Quantity ']//child::textarea"
+            select_quantity = "//div[@id='Quantity ']//child::input"
 
             def wait_quantity(self):
                 self.wait_for_visibility_of_element(By.XPATH, self.select_quantity)
@@ -784,7 +834,10 @@ class Single_Viewer(baseclass):
             def quantity(self, quantity):
                 try:
                     self.wait_quantity()
-                    self.get_quantity().send_keys(quantity)
+                    text_area = self.get_quantity()
+                    text_area.send_keys(Keys.CONTROL + "a")
+                    text_area.send_keys(Keys.DELETE)
+                    text_area.send_keys(quantity)
                     self.logs.info("Quantity was added successfully")
                 except Exception as e:
                     self.logs.error(f"Error occurred while adding quantity. Error: {e}")
@@ -796,7 +849,7 @@ class Single_Viewer(baseclass):
                 self.driver = driver
                 self.logs = logs
 
-            select_price = "//div[@id='Price ']//child::textarea"
+            select_price = "//div[@id='Price ']//child::input"
 
             def wait_price(self):
                 self.wait_for_visibility_of_element(By.XPATH, self.select_price)
@@ -807,7 +860,10 @@ class Single_Viewer(baseclass):
             def price(self, price):
                 try:
                     self.wait_price()
-                    self.get_price().send_keys(price)
+                    text_area = self.get_price()
+                    text_area.send_keys(Keys.CONTROL + "a")
+                    text_area.send_keys(Keys.DELETE)
+                    text_area.send_keys(price)
                     self.logs.info("Price was added successfully")
                 except Exception as e:
                     self.logs.error(f"Error occurred while adding price. Error: {e}")
@@ -821,12 +877,17 @@ class Single_Viewer(baseclass):
                 self.edit = Edit_Single_View(driver)
                 mandatory_attributes = [ "description", "style_note", "material_and_core", "size_and_fit", "product_display_name", "list_view_name", "comments",
                                     "product_name", "occasion", "sleeve_length", "neck", "add_ons", "top_fabric", "bottom_fabric", "bottom_type", "top_type",
-                                    "bottom_pattern", "top_pattern", "body_or_garment", "brand_name", "gender", "usage", "quantity", "price" ]
+                                    "bottom_pattern", "top_pattern", "body_or_garment_size", "brand_name", "gender", "usage", "quantity", "price" ]
                 for attribute in mandatory_attributes:
-                    for word in attribute.split("_"):
-                        class_name = "".join([word.capitalize()])
-                        class_ref = getattr(Single_Viewer.Mandatory_Attributes, class_name)
-                        setattr(self, attribute, class_ref(driver, logs))
+                    words = attribute.split("_")  # Step 1: Split the attribute by underscore
+                    capitalized_words = []  # Step 2: Initialize a list
+
+                    for word in words:
+                        capitalized_words.append(word.capitalize())  # Step 3: Capitalize each word
+
+                    class_name = "_".join(capitalized_words)  # Step 4: Join them into a PascalCase name
+                    class_ref = getattr(Single_Viewer.Mandatory_Attributes, class_name)
+                    setattr(self, attribute, class_ref(driver, logs))
 
             def edit_mandatory_attributes(self, description, style_note, material_and_core, size_and_fit, product_display_name, list_view_name, comments,
                                           product_name, occasion_type, sleeve_length_type, neck_type, add_ons_type, top_fabric_type, bottom_fabric_type,
@@ -841,17 +902,28 @@ class Single_Viewer(baseclass):
                 self.list_view_name.list_view_name(list_view_name)
                 self.comments.comments(comments)
                 self.product_name.product_name(product_name)
+                time.sleep(2)
                 self.occasion.occasion(occasion_type)
+                time.sleep(2)
                 self.sleeve_length.sleeve_length(sleeve_length_type)
+                time.sleep(2)
                 self.neck.neck(neck_type)
+                time.sleep(2)
                 self.add_ons.add_ons(add_ons_type)
+                time.sleep(2)
                 self.top_fabric.top_fabric(top_fabric_type)
+                time.sleep(2)
                 self.bottom_fabric.bottom_fabric(bottom_fabric_type)
+                time.sleep(2)
                 self.bottom_type.bottom_type(bottom_type_options)
+                time.sleep(2)
                 self.top_type.top_type(top_type_options)
+                time.sleep(2)
                 self.bottom_pattern.bottom_pattern(bottom_pattern_options)
+                time.sleep(2)
                 self.top_pattern.top_pattern(top_pattern_options)
-                self.body_or_garment.body_or_garment_size(body_or_garment_size)
+                time.sleep(2)
+                self.body_or_garment_size.body_or_garment_size(body_or_garment_size)
                 self.brand_name.brand_name(brand_name)
                 self.gender.gender(gender)
                 self.usage.usage(usage)

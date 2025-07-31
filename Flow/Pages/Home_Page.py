@@ -97,7 +97,7 @@ class DoubleClick(baseclass):
         super().__init__(driver)  # Call to baseclass constructor for utility methods
         self.driver = driver  # Assign driver for local use in this class
 
-    double_click = "//tbody/tr[2]/td"
+    double_click = "//span[normalize-space()='{}']"
 
     def wait_double_click(self, order_name):
         self.wait_for_clickability_of_element(By.XPATH, self.double_click.format(order_name))
@@ -108,6 +108,7 @@ class DoubleClick(baseclass):
     def double_clicked(self, order_name):
         """Double-click on the tab"""
         self.wait_double_click(order_name)
+        time.sleep(3)
         dc = self.get_double_click(order_name)
         ActionChains(self.driver).double_click(dc).perform()
         self.logs.info("Clicked the tab")

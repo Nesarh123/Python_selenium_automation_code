@@ -45,9 +45,9 @@ class TestCase_Edit_SKU_In_Single_View:
         time.sleep(5)
 
         # Step 3: Assign the task to the user
-        self.assign = Assignee(self.driver)
-        self.assign.assigning(flow_type, role, role_tat, specific_date, specific_tat_i, specific_date_i, role_assignee_user, number_of_tasks)
-        time.sleep(5) # Wait for SKU Viewer to reload
+        # self.assign = Assignee(self.driver)
+        # self.assign.assigning(flow_type, role, role_tat, specific_date, specific_tat_i, specific_date_i, role_assignee_user, number_of_tasks)
+        # time.sleep(5) # Wait for SKU Viewer to reload
 
         #Step 4: Edit the mandatory single sku
         self.sku = Single_Viewer.Mandatory_Attributes.Edit_Mandatory_Attributes(self.driver, utils.logger())

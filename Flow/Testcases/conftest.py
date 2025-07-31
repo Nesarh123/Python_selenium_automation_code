@@ -42,7 +42,7 @@ def setup(request, browser):
     else:
         raise ValueError("Invalid browser option.")
 
-    driver.get("https://dev-os.rubick.ai/orders")
+    driver.get("https://dev-os.rubick.ai/")
     driver.maximize_window()
     time.sleep(5)
 
