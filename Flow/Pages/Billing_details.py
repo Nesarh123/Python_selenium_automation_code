@@ -149,7 +149,7 @@ class Billing(baseclass):
         self.logs.info("Clicked on Word Level Pricing")
 
         # Enter Word Price if provided
-        self.wait_word_price()
+        self.wait_word_freelancer_price()
         if word_price and word_price.strip().lower() != "none":
             self.get_word_price().send_keys(str(word_price))
             self.logs.info("Entered Word price")

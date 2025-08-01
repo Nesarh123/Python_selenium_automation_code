@@ -1,6 +1,7 @@
 # Import required modules
 import time
 import logging
+import softest
 from multiprocessing.util import log_to_stderr
 from selenium.common import TimeoutException, ElementClickInterceptedException
 from selenium.webdriver import ActionChains, Keys
@@ -130,7 +131,7 @@ class Settings_Page(baseclass):
                 """Get the organizations"""
                 return self.driver.find_element(By.XPATH, self.select_connect_organizations)
 
-        class Teams(baseclass):
+        class Teams(baseclass, softest.TestCase):
             def __init__(self, driver, logs):
                 super().__init__(driver)
                 self.driver = driver
@@ -268,7 +269,7 @@ class Settings_Page(baseclass):
             def assert_success_message(self):
                 """Assert that the success message is displayed"""
                 self.wait_success_message()
-                assert "Invitations sent successfully." in self.get_success_message().text
+                self.soft_assert(self.assertIn("Invitations sent successfully.", self.get_success_message().text))
                 self.logs.info("Success message displayed, assertion succeeded")
 
             def invite_user_to_organization(self, email, google_or_email, user_role):

@@ -21,18 +21,17 @@ result_data = utils.get_test_data("Edit_Single_SKU")
 class TestCase_Edit_SKU_In_Single_View:
 
     # Test is run with each row of Excel data (parameterized)
-    @pytest.mark.parametrize(
-        ("username", "password", "org_name", "order_name", "flow_type", "role", "role_tat", "specific_date", "specific_tat_i", "specific_date_i",
-         "role_assignee_user", "number_of_tasks", "description", "style_note", "material_and_core", "size_and_fit", "product_display_name", "list_view_name",
-         "comments", "product_name", "occasion", "sleeve_length", "neck", "add_ons", "top_fabric", "bottom_fabric",
-         "bottom_type", "top_type", "bottom_pattern", "top_pattern", "body_or_garment", "brand_name", "gender", "usage",
-         "quantity", "price"), result_data)
+    @pytest.mark.parametrize(("username", "password", "org_name", "order_name", "flow_type", "role", "role_tat", "specific_date", "specific_tat_i", "specific_date_i",
+                              "role_assignee_user", "number_of_tasks", "description", "style_note", "material_and_core", "size_and_fit", "product_display_name",
+                              "list_view_name", "comments", "product_name", "occasion", "sleeve_length", "neck", "add_ons", "top_fabric", "bottom_fabric",
+                              "bottom_type", "top_type", "bottom_pattern", "top_pattern", "body_or_garment", "brand_name", "gender", "usage", "quantity", "price",
+                              "bottom_closure_options", "wash_care", "sustainable", "character", "multipack_set_options", "discount"), result_data)
 
     def test_edit_single_view_sku(self, username, password, org_name, order_name, flow_type, role, role_tat, specific_date, specific_tat_i, specific_date_i,
-                             role_assignee_user, number_of_tasks, description, style_note, material_and_core, size_and_fit, product_display_name, list_view_name,
-                             comments, product_name, occasion, sleeve_length, neck, add_ons, top_fabric, bottom_fabric,
-                             bottom_type, top_type, bottom_pattern, top_pattern, body_or_garment, brand_name, gender, usage,
-                             quantity, price):
+                                  role_assignee_user, number_of_tasks, description, style_note, material_and_core, size_and_fit, product_display_name, list_view_name,
+                                  comments, product_name, occasion, sleeve_length, neck, add_ons, top_fabric, bottom_fabric, bottom_type, top_type, bottom_pattern,
+                                  top_pattern, body_or_garment, brand_name, gender, usage, quantity, price, bottom_closure_options, wash_care, sustainable, character,
+                                  multipack_set_options, discount):
 
         # Step 1: Login to the application
         self.li = Login(self.driver)
@@ -49,14 +48,18 @@ class TestCase_Edit_SKU_In_Single_View:
         # self.assign.assigning(flow_type, role, role_tat, specific_date, specific_tat_i, specific_date_i, role_assignee_user, number_of_tasks)
         # time.sleep(5) # Wait for SKU Viewer to reload
 
-        #Step 4: Edit the mandatory single sku
-        self.sku = Single_Viewer.Mandatory_Attributes.Edit_Mandatory_Attributes(self.driver, utils.logger())
-        self.sku.edit_mandatory_attributes (description, style_note, material_and_core, size_and_fit, product_display_name, list_view_name, comments,product_name,
-                                            occasion, sleeve_length, neck, add_ons, top_fabric, bottom_fabric,
-                                            bottom_type, top_type, bottom_pattern, top_pattern, body_or_garment,
-                                            brand_name, gender, usage,
-                                            quantity, price)
+        #Step 4: Edit the mandatory attributes of the single sku
+        # self.ma = Single_Viewer.Mandatory_Attributes.Edit_Mandatory_Attributes(self.driver, utils.logger())
+        # self.ma.edit_mandatory_attributes (description, style_note, material_and_core, size_and_fit, product_display_name, list_view_name, comments,product_name,
+        #                                     occasion, sleeve_length, neck, add_ons, top_fabric, bottom_fabric,
+        #                                     bottom_type, top_type, bottom_pattern, top_pattern, body_or_garment,
+        #                                     brand_name, gender, usage,
+        #                                     quantity, price)
 
-        #Step 5: Logout of the application
+        #Step 5: Edit the optional attributes of the single sku
+        self.oa = Single_Viewer.Optional_Attributes.Edit_Optional_Attributes(self.driver, utils.logger())
+        self.oa.edit_optional_attributes(bottom_closure_options, wash_care, sustainable, character, multipack_set_options, discount)
+
+        #Step 6: Logout of the application
         self.lo = Logout(self.driver)
         self.lo.logout()

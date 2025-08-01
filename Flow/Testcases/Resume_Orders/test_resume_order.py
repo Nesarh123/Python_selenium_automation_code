@@ -1,5 +1,6 @@
 import time
 import pytest
+import pytest_check as check
 
 # Importing Page Object Model (POM) classes for each page/screen
 from Flow.Pages.Login_Page import Login  # Handles login functionality
@@ -19,7 +20,7 @@ result_data = utils.get_test_data("Resume_Order")
 
 # Base test class using PyTest's fixture for setup
 @pytest.mark.usefixtures("setup")
-class TestCase_hold_order:
+class TestCase_hold_order():
 
     # Test is run with each row of Excel data (parameterized)
     @pytest.mark.parametrize(
@@ -65,4 +66,9 @@ class TestCase_hold_order:
         # Step 6: Resuming the order
         self.resume = Resume_Order(self.driver)
         self.resume.resume_order(ordername)
-        time.sleep(5)
+        try:
+            success_message_element = self.resume.helper.assert_success_message()
+            check.is_true(success_message_element.is_displayed(), "Success message should be visible after resuming the order")
+        except Exception as e:
+            check.fail(f"Exception occurred while verifying success message: {e}")
+            time.sleep(5)

@@ -7,6 +7,7 @@ from selenium.webdriver import ActionChains, Keys
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.select import Select
 from test.libregrtest.cmdline import DESCRIPTION
+from tkinter import Image
 from webdriver_manager.core import driver
 
 
@@ -875,6 +876,7 @@ class Single_Viewer(baseclass):
                 self.driver = driver
                 self.logs = logs
                 self.edit = Edit_Single_View(driver)
+
                 mandatory_attributes = [ "description", "style_note", "material_and_core", "size_and_fit", "product_display_name", "list_view_name", "comments",
                                     "product_name", "occasion", "sleeve_length", "neck", "add_ons", "top_fabric", "bottom_fabric", "bottom_type", "top_type",
                                     "bottom_pattern", "top_pattern", "body_or_garment_size", "brand_name", "gender", "usage", "quantity", "price" ]
@@ -940,48 +942,239 @@ class Single_Viewer(baseclass):
             super().__init__(driver)  # Call to baseclass constructor for utility methods
             self.driver = driver  # Assign driver for local use in this class
 
-        select_bottom_closure = "//div[@id='Bottom Closure']"
-        select_wash_care = "//div[@id='Wash Care']"
-        select_sustainable = "//div[@id='Sustainable']"
-        select_character = "//div[@id='Character']"
-        select_multipack_set = "//div[@id='Multipack Set']"
-        select_discount = "//div[@id='Discount ']"
+        class Bottom_Closure(baseclass):
+            def __init__(self, driver, logs):
+                super().__init__(driver)
+                self.driver = driver
+                self.logs = logs
 
-        def wait_bottom_closure(self):
-            self.wait_for_clickability_of_element(By.XPATH, self.select_bottom_closure)
+            select_bottom_closure = "//div[@id='Bottom Closure']//div[@class='ant-select-selector']"
+            select_bottom_closure_type = "//div[contains(text(),'{}')]"
 
-        def wait_wash_care(self):
-            self.wait_for_visibility_of_element(By.XPATH, self.select_wash_care)
+            def wait_bottom_closure(self):
+                self.wait_for_clickability_of_element(By.XPATH, self.select_bottom_closure)
 
-        def wait_sustainable(self):
-            self.wait_for_visibility_of_element(By.XPATH, self.select_sustainable)
+            def get_bottom_closure(self):
+                return self.driver.find_element(By.XPATH, self.select_bottom_closure)
 
-        def wait_character(self):
-            self.wait_for_clickability_of_element(By.XPATH, self.select_character)
+            def wait_bottom_closure_type(self, bottom_closure_options):
+                self.wait_for_clickability_of_element(By.XPATH, self.select_bottom_closure_type.format(bottom_closure_options))
 
-        def wait_multipack_set(self):
-            self.wait_for_clickability_of_element(By.XPATH, self.select_multipack_set)
+            def get_bottom_closure_type(self, bottom_closure_options):
+                return self.driver.find_element(By.XPATH, self.select_bottom_closure_type.format(bottom_closure_options))
 
-        def wait_discount(self):
-            self.wait_for_visibility_of_element(By.XPATH, self.select_discount)
+            def click_bottom_closure(self):
+                self.wait_bottom_closure()
+                self.get_bottom_closure().click()
+                self.logs.info("Bottom closure button clicked")
 
-        def get_bottom_closure(self):
-            return self.driver.find_elements(By.XPATH, self.select_bottom_closure)
+            def click_bottom_closure_type(self, bottom_closure_options):
+                self.wait_bottom_closure_type(bottom_closure_options)
+                element = self.get_bottom_closure_type(bottom_closure_options)
+                self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
+                self.driver.execute_script("arguments[0].click();", element)
+                self.logs.info("Bottom closure type selected")
 
-        def get_wash_care(self):
-            return self.driver.find_element(By.XPATH, self.select_wash_care)
+            def bottom_closure(self, bottom_closure_options):
+                try:
+                    self.click_bottom_closure()
+                    self.click_bottom_closure_type(bottom_closure_options)
+                    self.logs.info("Bottom closure was added successfully")
+                except Exception as e:
+                    self.logs.error(f"Error occurred while adding bottom_closure. Error: {e}")
+                    raise
 
-        def get_sustainable(self):
-            return self.driver.find_element(By.XPATH, self.select_sustainable)
+        class Wash_Care(baseclass):
+            def __init__(self, driver, logs):
+                super().__init__(driver)
+                self.driver = driver
+                self.logs = logs
 
-        def get_character(self):
-            return self.driver.find_elements(By.XPATH, self.select_character)
+            select_wash_care = "//div[@id='Wash Care']//child::textarea"
 
-        def get_multipack_set(self):
-            return self.driver.find_elements(By.XPATH, self.select_multipack_set)
+            def wait_wash_care(self):
+                self.wait_for_visibility_of_element(By.XPATH, self.select_wash_care)
 
-        def get_discount(self):
-            return self.driver.find_element(By.XPATH, self.select_discount)
+            def get_wash_care(self):
+                return self.driver.find_element(By.XPATH, self.select_wash_care)
+
+            def wash_care(self, wash_care):
+                try:
+                    self.wait_wash_care()
+                    text_area = self.get_wash_care()
+                    text_area.send_keys(Keys.CONTROL + "a")
+                    text_area.send_keys(Keys.DELETE)
+                    text_area.send_keys(wash_care)
+                    self.logs.info("Wash care was added successfully")
+                except Exception as e:
+                    self.logs.error(f"Error occurred while adding wash_care. Error: {e}")
+                    raise
+
+        class Sustainable(baseclass):
+            def __init__(self, driver, logs):
+                super().__init__(driver)
+                self.driver = driver
+                self.logs = logs
+
+            select_sustainable = "//div[@id='Sustainable']//child::textarea"
+
+            def wait_sustainable(self):
+                self.wait_for_visibility_of_element(By.XPATH, self.select_sustainable)
+
+            def get_sustainable(self):
+                return self.driver.find_element(By.XPATH, self.select_sustainable)
+
+            def click_sustainable(self, sustainable):
+                try:
+                    self.wait_sustainable()
+                    text_area = self.get_sustainable()
+                    text_area.send_keys(Keys.CONTROL + "a")
+                    text_area.send_keys(Keys.DELETE)
+                    text_area.send_keys(sustainable)
+                    self.logs.info("Sustainable was added successfully")
+                except Exception as e:
+                    self.logs.error(f"Error occurred while adding sustainable. Error: {e}")
+                    raise
+
+        class Character(baseclass):
+            def __init__(self, driver, logs):
+                super().__init__(driver)
+                self.driver = driver
+                self.logs = logs
+
+            select_character_field = "//div[@id='Character']//div[@class='ant-select-selector']"
+            select_character = "//div[@class='ant-select-item-option-content'][normalize-space()='{}']"
+
+            def wait_character_field(self):
+                self.wait_for_clickability_of_element(By.XPATH, self.select_character_field)
+
+            def wait_character_type(self, character):
+                self.wait_for_clickability_of_element(By.XPATH, self.select_character.format(character))
+
+            def get_character_field(self):
+                return self.driver.find_element(By.XPATH, self.select_character_field)
+
+            def get_character_type(self, character):
+                return self.driver.find_element(By.XPATH, self.select_character.format(character))
+
+            def click_character_field(self):
+                self.wait_character_field()
+                self.get_character_field().click()
+                self.logs.info("Character button was clicked")
+
+            def click_character_type(self, character):
+                self.wait_character_type(character)
+                element = self.get_character_type(character)
+                self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
+                self.driver.execute_script("arguments[0].click();", element)
+                self.logs.info("Character type was selected")
+
+            def character(self, character):
+                try:
+                    self.click_character_field()
+                    self.click_character_type(character)
+                    self.logs.info("Character type was added successfully")
+                except Exception as e:
+                    self.logs.error(f"Error occurred while adding character. Error: {e}")
+                    raise
+
+
+        class Multipack_Set(baseclass):
+            def __init__(self, driver, logs):
+                super().__init__(driver)
+                self.driver = driver
+                self.logs = logs
+
+            select_multipack_set = "//div[@id='Multipack Set']//div[@class='ant-select-selector']"
+            select_multipack_set_type = "//div[@title='{}']"
+
+            def wait_multipack_set(self):
+                self.wait_for_clickability_of_element(By.XPATH, self.select_multipack_set)
+
+            def wait_multipack_set_type(self, multipack_set_options):
+                self.wait_for_clickability_of_element(By.XPATH, self.select_multipack_set_type.format(multipack_set_options))
+
+            def get_multipack_set(self):
+                return self.driver.find_element(By.XPATH, self.select_multipack_set)
+
+            def get_multipack_set_type(self, multipack_set_options):
+                return self.driver.find_element(By.XPATH, self.select_multipack_set_type.format(multipack_set_options))
+
+            def click_multipack_set(self):
+                self.wait_multipack_set()
+                self.get_multipack_set().click()
+                self.logs.info("Multipack set button clicked")
+
+            def click_multipack_set_type(self, multipack_set_options):
+                self.wait_multipack_set_type(multipack_set_options)
+                element = self.get_multipack_set_type(multipack_set_options)
+                self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
+                self.driver.execute_script("arguments[0].click();", element)
+                self.logs.info("Multipack set type was selected")
+
+            def multipack_set(self, multipack_set_options):
+                try:
+                    self.click_multipack_set()
+                    self.click_multipack_set_type(multipack_set_options)
+                    self.logs.info("Multipack set type was added successfully")
+                except Exception as e:
+                    self.logs.error(f"Error occurred while adding multipack_set. Error: {e}")
+                    raise
+
+        class Discount(baseclass):
+            def __init__(self, driver, logs):
+                super().__init__(driver)
+                self.driver = driver
+                self.logs = logs
+
+            select_discount = "//div[@id='Discount ']//child::input"
+
+            def wait_discount(self):
+                self.wait_for_visibility_of_element(By.XPATH, self.select_discount)
+
+            def get_discount(self):
+                return self.driver.find_element(By.XPATH, self.select_discount)
+
+            def discount(self, discount):
+                try:
+                    self.wait_discount()
+                    text_area = self.get_discount()
+                    text_area.send_keys(Keys.CONTROL + "a")
+                    text_area.send_keys(Keys.DELETE)
+                    text_area.send_keys(discount)
+                    self.logs.info("Discount was added successfully")
+                except Exception as e:
+                    self.logs.error(f"Error occurred while adding discount. Error: {e}")
+                    raise
+
+        class Edit_Optional_Attributes(baseclass):
+            def __init__(self, driver, logs):
+                super().__init__(driver)
+                self.driver = driver
+                self.logs = logs
+                self.edit = Edit_Single_View(driver)
+                self.bottom_closure = Single_Viewer.Optional_Attributes.Bottom_Closure(driver, logs)
+                self.wash_care = Single_Viewer.Optional_Attributes.Wash_Care(driver, logs)
+                self.sustainable = Single_Viewer.Optional_Attributes.Sustainable(driver, logs)
+                self.character = Single_Viewer.Optional_Attributes.Character(driver, logs)
+                self.multipack_set = Single_Viewer.Optional_Attributes.Multipack_Set(driver, logs)
+                self.discount = Single_Viewer.Optional_Attributes.Discount(driver, logs)
+
+            def edit_optional_attributes(self, bottom_closure_options, wash_care, sustainable, character, multipack_set_options, discount):
+                self.edit.edit_single_view()
+                time.sleep(2)
+                self.bottom_closure.bottom_closure(bottom_closure_options)
+                time.sleep(2)
+                self.wash_care.wash_care(wash_care)
+                time.sleep(2)
+                self.sustainable.click_sustainable(sustainable)
+                time.sleep(2)
+                self.character.character(character)
+                time.sleep(2)
+                self.multipack_set.multipack_set(multipack_set_options)
+                time.sleep(2)
+                self.discount.discount(discount)
+                time.sleep(2)
 
     class Images(baseclass):
 
@@ -1001,7 +1194,7 @@ class Single_Viewer(baseclass):
         def get_product_images(self):
             return self.driver.find_elements(By.XPATH, self.select_product_images)
 
-        def click_product_images(self):
+        def images(self):
             self.wait_product_images()
             actions = ActionChains(self.driver)
             actions.double_click(self.get_product_images()).perform()
@@ -1015,81 +1208,175 @@ class Single_Viewer(baseclass):
         def __init__(self, driver):
             super().__init__(driver)  # Call to baseclass constructor for utility methods
             self.driver = driver  # Assign driver for local use in this class
+            self.image_click = Image(driver)
 
-        select_show_original = "//span[@class = 'image-viewer-footer-text link enable-pointer active disable-html'][normalize-space() = 'Show Original']"
-        select_restore_original = "//span[@class = 'image-viewer-footer-text active link enable-pointer disable-html'][normalize-space() = 'Restore Original']"
-        select_edit_image = "//div[contains(@class,'action-button enable-pointer active')][normalize-space() = 'Edit Image']"
-        select_upload_image = "//div[@class='image-carousal-content-upload enable-pointer']//img"
-        select_delete_image = "//div[@class='delete-button enable-pointer ']"
-        select_file_name_edit = "(//div[@class = 'property']//child::div[contains(@class, 'ant-image')])[1]"
-        select_file_image_edit = "(//div[@class = 'property']//child::div[contains(@class, 'ant-image')])[2]"
-        select_next_image = "//span[normalize-space()='chevron_right']"
-        select_previous_image = "//span[normalize-space()='chevron_left']"
-        select_cancel_button = "//img[@alt='close icon']"
-        select_save_button = "//button[@id='save-button']"
+        class Show_Original(baseclass):
+            def __init__(self, driver, logs):
+                super().__init__(driver)
+                self.driver = driver
+                self.logs = logs
 
-        def wait_show_original(self):
-            self.wait_for_clickability_of_element(By.XPATH, self.select_show_original)
+            select_show_original = "//span[@class = 'image-viewer-footer-text link enable-pointer active disable-html'][normalize-space() = 'Show Original']"
 
-        def wait_restore_original(self):
-            self.wait_for_clickability_of_element(By.XPATH, self.select_restore_original)
+            def wait_show_original(self):
+                self.wait_for_clickability_of_element(By.XPATH, self.select_show_original)
 
-        def wait_edit_image(self):
-            self.wait_for_clickability_of_element(By.XPATH, self.select_edit_image)
+            def get_show_original(self):
+                return self.driver.find_element(By.XPATH, self.select_show_original)
 
-        def wait_upload_image(self):
-            self.wait_for_clickability_of_element(By.XPATH, self.select_upload_image)
 
-        def wait_delete_image(self):
-            self.wait_for_clickability_of_element(By.XPATH, self.select_delete_image)
 
-        def wait_file_name_edit(self):
-            self.wait_for_clickability_of_element(By.XPATH, self.select_file_name_edit)
+        class Restore_Original(baseclass):
+            def __init__(self, driver, logs):
+                super().__init__(driver)
+                self.driver = driver
+                self.logs = logs
+            select_restore_original = "//span[@class = 'image-viewer-footer-text active link enable-pointer disable-html'][normalize-space() = 'Restore Original']"
 
-        def wait_file_image_edit(self):
-            self.wait_for_clickability_of_element(By.XPATH, self.select_file_image_edit)
+            def wait_restore_original(self):
+                self.wait_for_clickability_of_element(By.XPATH, self.select_restore_original)
 
-        def wait_next_image(self):
-            self.wait_for_clickability_of_element(By.XPATH, self.select_next_image)
+            def get_restore_original(self):
+                return self.driver.find_element(By.XPATH, self.select_restore_original)
 
-        def wait_previous_image(self):
-            self.wait_for_clickability_of_element(By.XPATH, self.select_previous_image)
+        class Edit_Image(baseclass):
+            def __init__(self, driver, logs):
+                super().__init__(driver)
+                self.driver = driver
+                self.logs = logs
 
-        def wait_cancel_button(self):
-            self.wait_for_clickability_of_element(By.XPATH, self.select_cancel_button)
+            select_edit_image = "//div[contains(@class,'action-button enable-pointer active')][normalize-space() = 'Edit Image']"
 
-        def wait_save_button(self):
-            self.wait_for_clickability_of_element(By.XPATH, self.select_save_button)
+            def wait_edit_image(self):
+                self.wait_for_clickability_of_element(By.XPATH, self.select_edit_image)
 
-        def get_show_original(self):
-            return self.driver.find_element(By.XPATH, self.select_show_original)
+            def get_edit_image(self):
+                return self.driver.find_element(By.XPATH, self.select_edit_image)
 
-        def get_restore_original(self):
-            return self.driver.find_element(By.XPATH, self.select_restore_original)
+            def click_edit_image(self):
+                self.wait_edit_image()
+                self.get_edit_image().click()
+                self.logs.info("Edit image button clicked")
 
-        def get_edit_image(self):
-            return self.driver.find_element(By.XPATH, self.select_edit_image)
+        class Replace_Image(baseclass):
+            def __init__(self, driver, logs):
+                super().__init__(driver)
+                self.driver = driver
+                self.logs = logs
 
-        def get_upload_image(self):
-            return self.driver.find_element(By.XPATH, self.select_upload_image)
+            select_upload_image = "//div[@class='image-carousal-content-upload enable-pointer']//img"
 
-        def get_delete_image(self):
-            return self.driver.find_element(By.XPATH, self.select_delete_image)
+            def wait_upload_image(self):
+                self.wait_for_clickability_of_element(By.XPATH, self.select_upload_image)
 
-        def get_file_name_edit(self):
-            return self.driver.find_element(By.XPATH, self.select_file_name_edit)
+            def get_upload_image(self):
+                return self.driver.find_element(By.XPATH, self.select_upload_image)
 
-        def get_file_image_edit(self):
-            return self.driver.find_element(By.XPATH, self.select_file_image_edit)
 
-        def get_next_image(self):
-            return self.driver.find_element(By.XPATH, self.select_next_image)
 
-        def get_previous_image(self):
-            return self.driver.find_element(By.XPATH, self.select_previous_image)
+        class Delete_Image(baseclass):
+            def __init__(self, driver, logs):
+                super().__init__(driver)
+                self.driver = driver
+                self.logs = logs
 
-        def get_cancel_button(self):
-            return self.driver.find_element(By.XPATH, self.select_cancel_button)
+            select_delete_image = "//div[@class='delete-button enable-pointer ']"
 
-        def get_save_button(self):
-            return self.driver.find_element(By.XPATH, self.select_save_button)
+            def wait_delete_image(self):
+                self.wait_for_clickability_of_element(By.XPATH, self.select_delete_image)
+
+            def get_delete_image(self):
+                return self.driver.find_element(By.XPATH, self.select_delete_image)
+
+
+
+        class File_Name(baseclass):
+            def __init__(self, driver, logs):
+                super().__init__(driver)
+                self.driver = driver
+                self.logs = logs
+
+            select_file_name_edit = "(//div[@class = 'property']//child::div[contains(@class, 'ant-image')])[1]"
+
+            def wait_file_name_edit(self):
+                self.wait_for_clickability_of_element(By.XPATH, self.select_file_name_edit)
+
+            def get_file_name_edit(self):
+                return self.driver.find_element(By.XPATH, self.select_file_name_edit)
+
+
+
+        class Image_Group(baseclass):
+            def __init__(self, driver, logs):
+                super().__init__(driver)
+                self.driver = driver
+                self.logs = logs
+
+            select_file_image_edit = "(//div[@class = 'property']//child::div[contains(@class, 'ant-image')])[2]"
+
+            def wait_file_image_edit(self):
+                self.wait_for_clickability_of_element(By.XPATH, self.select_file_image_edit)
+
+            def get_file_image_edit(self):
+                return self.driver.find_element(By.XPATH, self.select_file_image_edit)
+
+
+
+
+        class Goto_Next_Image(baseclass):
+            def __init__(self, driver, logs):
+                super().__init__(driver)
+                self.driver = driver
+                self.logs = logs
+
+            select_next_image = "//span[normalize-space()='chevron_right']"
+
+            def wait_next_image(self):
+                self.wait_for_clickability_of_element(By.XPATH, self.select_next_image)
+
+            def get_next_image(self):
+                return self.driver.find_element(By.XPATH, self.select_next_image)
+
+
+
+        class Goto_Previous_Image(baseclass):
+            def __init__(self, driver, logs):
+                super().__init__(driver)
+                self.driver = driver
+                self.logs = logs
+
+            select_previous_image = "//span[normalize-space()='chevron_left']"
+
+            def wait_previous_image(self):
+                self.wait_for_clickability_of_element(By.XPATH, self.select_previous_image)
+
+            def get_previous_image(self):
+                return self.driver.find_element(By.XPATH, self.select_previous_image)
+
+        class Cancel_Image_Edit(baseclass):
+            def __init__(self, driver, logs):
+                super().__init__(driver)
+                self.driver = driver
+                self.logs = logs
+
+            select_cancel_button = "//img[@alt='close icon']"
+
+            def wait_cancel_button(self):
+                self.wait_for_clickability_of_element(By.XPATH, self.select_cancel_button)
+
+            def get_cancel_button(self):
+                return self.driver.find_element(By.XPATH, self.select_cancel_button)
+
+        class Save_Image(baseclass):
+            def __init__(self, driver, logs):
+                super().__init__(driver)
+                self.driver = driver
+                self.logs = logs
+
+            select_save_button = "//button[@id='save-button']"
+
+            def wait_save_button(self):
+                self.wait_for_clickability_of_element(By.XPATH, self.select_save_button)
+
+            def get_save_button(self):
+                return self.driver.find_element(By.XPATH, self.select_save_button)
