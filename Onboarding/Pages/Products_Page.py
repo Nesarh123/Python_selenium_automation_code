@@ -11,6 +11,54 @@ from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from webdriver_manager.core import driver
 
+class Organization(baseclass):
+    # Initializing the logger for this class with INFO level
+    logs = utils.logger(loglevel=logging.INFO)
+
+    # Constructor to initialize the WebDriver instance
+    def __init__(self, driver):
+        super().__init__(driver)
+        self.driver = driver
+        self.actions = ActionChains(self.driver)
+
+    select_organization_for_marketplace_view = "(//span[contains(@class,'ant-select-selection-item')])[1]"
+    select_organization = "//span[contains(@class, 'ant-typography')][normalize-space() = '{}']"
+
+    def wait_organization_for_marketplace_view(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_organization_for_marketplace_view)
+
+    def wait_organization(self, organization):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_organization.format(organization))
+
+    def get_organization_for_marketplace_view(self):
+        return self.driver.find_element(By.XPATH, self.select_organization_for_marketplace_view)
+
+    def get_organization(self, organization):
+        return self.driver.find_elements(By.XPATH, self.select_organization.format(organization))
+
+    def click_organization_for_marketplace_view(self):
+        self.wait_organization_for_marketplace_view()
+        self.get_organization_for_marketplace_view().click()
+        self.logs.info("Select organization for marketplace view clicked")
+
+    def click_organization(self, organization):
+        self.wait_organization(organization)
+        for org in self.get_organization(organization):
+            if org.text == organization:
+                org.click()
+        self.logs.info("Organization is selected")
+
+    def organization_for_marketplace_view(self, organization):
+        try:
+            self.click_organization_for_marketplace_view()
+            self.click_organization(organization)
+            self.logs.info("In the particular organization view")
+        except Exception as e:
+            self.logs.error(f"Unable to click organization for: {e}")
+            raise
+
+class View(baseclass):
+    
 
 class Visible_Columns_Filter(baseclass):
     # Initializing the logger for this class with INFO level
@@ -22,7 +70,7 @@ class Visible_Columns_Filter(baseclass):
         self.driver = driver
         self.actions = ActionChains(self.driver)
 
-    cancel_button = "(//span[@class='ant-select-arrow'])[3]"
+    cancel_button = "//span[normalize-space()='Visible Columns']"
 
     def wait_cancel_button(self):
         self.wait_for_clickability_of_element(By.XPATH, self.cancel_button)

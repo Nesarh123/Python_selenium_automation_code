@@ -136,3 +136,50 @@ class Dashboard(baseclass):
         self.help.click_onboard_button()
         self.click_dashboard()
         self.logs.info("Directed to dashboard page")
+
+class Logout(baseclass):
+    # Logger instance initialized with INFO level for debugging and reporting
+    logs = utils.logger(loglevel=logging.INFO)
+
+    # Constructor: accepts the Selenium WebDriver instance
+    def __init__(self, driver):
+        super().__init__(driver)  # Call to baseclass constructor for utility methods
+        self.driver = driver  # Assign driver for local use in this class
+
+    # XPath locators for various elements involved in the Logout operation
+    profile_button = "//div[@class='ant-dropdown-trigger content']"  # Profile icon or menu
+    logout_button = "//span[contains(text(),'Logout')]"  # Logout menu item
+
+    # Wait until the profile button is clickable
+    def wait_profile_button(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.profile_button)
+
+    # Wait until the logout button is clickable
+    def wait_logout_button(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.logout_button)
+
+    # Get the profile button element after waiting for it to be clickable
+    def get_profile_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.profile_button)
+
+    # Get the logout button element after waiting for it to be clickable
+    def get_logout_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.logout_button)
+
+    # Click the profile button to reveal the logout option
+    def click_profile_button(self):
+        self.wait_profile_button()
+        self.get_profile_button().click()
+        self.logs.info("Profile Button Clicked")
+
+    # Click the logout button to initiate logout
+    def click_logout_button(self):
+        self.wait_logout_button()
+        self.get_logout_button().click()
+        self.logs.info("Logout Button Clicked")
+
+    # High-level method to perform the logout operation end-to-end
+    def logout(self):
+        self.click_profile_button()       # Step 1: Open the profile dropdown
+        self.click_logout_button()        # Step 2: Click the logout option
+        self.logs.info("User Logged Out Successfully")  # Log successful logout
