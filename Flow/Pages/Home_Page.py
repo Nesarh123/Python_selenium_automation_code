@@ -222,14 +222,36 @@ class Hold(baseclass):
 
     # XPath locator for the 'Hold' button in the options dropdown
     hold_button = "//span[normalize-space()='Hold']"
+    # status_text = "//td[@class = 'ant-table-cell custom-order-header-cell'][normalize-space() = 'New Order']"
+    # ordername_text = "//span[normalize-space()='Test_demo_cata']"
 
     # Wait until the Hold button is clickable on the DOM
     def wait_hold_button(self):
         self.wait_for_clickability_of_element(By.XPATH, self.hold_button)
 
-    # Get the WebElement for the Hold button
+    # def wait_status_text(self):
+    #     self.wait_for_visibility_of_element(By.XPATH, self.status_text)
+    #
+    # def wait_ordername_text(self):
+    #     self.wait_for_visibility_of_element(By.XPATH, self.ordername_text)
+    #
+    # # Get the WebElement for the Hold button
     def get_hold_button(self):
         return self.driver.find_element(By.XPATH, self.hold_button)
+    #
+    # def get_status_text(self):
+    #     return self.driver.find_element(By.XPATH, self.status_new)
+    #
+    # def get_ordername_text(self):
+    #     return self.driver.find_element(By.XPATH, self.ordername_text)
+    #
+    # def status_new(self):
+    #     self.wait_status_text()
+    #     self.get_status_text().is_displayed()
+    #
+    # def order_status(self):
+    #     self.wait_ordername_text()
+    #     self.get_status_text().text.strip()
 
     # Wait and click the Hold button, log the action
     def click_hold_button(self):
@@ -240,6 +262,7 @@ class Hold(baseclass):
     # High-level method to put a specific order on hold
     def hold_order(self, ordername):
         try:
+            # if self.status_new() and self.ordername_text == ordername:
             self.helper.click_options_button(ordername)  # Open the options dropdown for the specified order
             self.click_hold_button()                     # Click the Hold option
             self.helper.assert_success_message()         # Verify success message after action
@@ -261,14 +284,36 @@ class Resume_Order(baseclass):
 
     # XPath locator for the 'Resume' button in the options menu
     resume_button = "//span[normalize-space()='Resume']"
+    status_text = "//td[@class = 'ant-table-cell custom-order-header-cell'][normalize-space() = 'New Order']"
+    ordername_text = "//span[normalize-space()='Test_demo_cata']"
 
     # Wait until the Resume button is clickable
     def wait_resume_button(self):
         self.wait_for_clickability_of_element(By.XPATH, self.resume_button)
 
+    def wait_status_text(self):
+        self.wait_for_visibility_of_element(By.XPATH, self.status_new)
+
+    def wait_ordername_text(self):
+        self.wait_for_visibility_of_element(By.XPATH, self.ordername_text)
+
     # Get the WebElement of the Resume button
     def get_resume_button(self):
         return self.driver.find_element(By.XPATH, self.resume_button)
+
+    def get_status_text(self):
+        return self.driver.find_element(By.XPATH, self.status_new)
+
+    def get_ordername_text(self):
+        return self.driver.find_element(By.XPATH, self.ordername_text)
+
+    def status_new(self):
+        self.wait_status_text()
+        self.get_status_text().is_displayed()
+
+    def order_status(self):
+        self.wait_ordername_text()
+        self.get_status_text().text.strip()
 
     # Wait for and click the Resume button
     def click_resume_button(self):
@@ -279,10 +324,11 @@ class Resume_Order(baseclass):
     # High-level method to resume a specific order
     def resume_order(self, ordername):
         try:
-            self.helper.click_options_button(ordername)       # Open options for the specified order
-            self.helper_hold.click_hold_button()              # Temporarily put the order on hold
-            self.helper.click_options_button(ordername)       # Re-open options after holding the order
-            self.click_resume_button()                        # Click Resume to continue the order
+            if self.status_new and self.ordername_text == ordername:
+                self.helper.click_options_button(ordername)       # Open options for the specified order
+                self.helper_hold.click_hold_button()              # Temporarily put the order on hold
+                self.helper.click_options_button(ordername)       # Re-open options after holding the order
+                self.click_resume_button()                        # Click Resume to continue the order
         except Exception:
             self.logs.error("There is an exception while resuming the order")  # Log if any error occurs
             raise  # Re-raise the exception for upstream handling or test failure
