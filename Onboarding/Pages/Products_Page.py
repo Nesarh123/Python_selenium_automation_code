@@ -12,6 +12,69 @@ from selenium.webdriver.support import expected_conditions as EC
 from webdriver_manager.core import driver
 
 class Organization(baseclass):
+    # Initialize a logger specific to this class with INFO log level
+    logs = utils.logger(loglevel=logging.INFO)
+
+    # Constructor: sets up the WebDriver instance and initializes ActionChains
+    def __init__(self, driver):
+        super().__init__(driver)  # Call the parent class constructor
+        self.driver = driver      # Store the WebDriver instance
+        self.actions = ActionChains(self.driver)  # For performing advanced user interactions
+
+    # XPath locators
+    # Locator for the organization selection dropdown in marketplace view
+    select_organization_for_marketplace_view = "(//span[contains(@class,'ant-select-selection-item')])[1]"
+    # Locator for selecting a specific organization by its displayed name
+    select_organization = "//span[contains(@class, 'ant-typography')][normalize-space() = '{}']"
+
+    # Wait Methods
+    def wait_organization_for_marketplace_view(self):
+        """Wait until the marketplace organization dropdown is clickable."""
+        self.wait_for_clickability_of_element(By.XPATH, self.select_organization_for_marketplace_view)
+
+    def wait_organization(self, organization):
+        """Wait until the specific organization option is clickable."""
+        self.wait_for_clickability_of_element(By.XPATH, self.select_organization.format(organization))
+
+    # Getter Methods
+    def get_organization_for_marketplace_view(self):
+        """Get the marketplace organization dropdown WebElement."""
+        return self.driver.find_element(By.XPATH, self.select_organization_for_marketplace_view)
+
+    def get_organization(self, organization):
+        """Get all WebElements matching the given organization name."""
+        return self.driver.find_elements(By.XPATH, self.select_organization.format(organization))
+
+    # Click Methods
+    def click_organization_for_marketplace_view(self):
+        """Click the marketplace organization dropdown."""
+        self.wait_organization_for_marketplace_view()  # Ensure it's clickable
+        self.get_organization_for_marketplace_view().click()
+        self.logs.info("Select organization for marketplace view clicked")
+
+    def click_organization(self, organization):
+        """Click on the specified organization name from the dropdown list."""
+        self.wait_organization(organization)  # Ensure the organization is clickable
+        for org in self.get_organization(organization):
+            if org.text == organization:  # Match exact text before clicking
+                org.click()
+        self.logs.info("Organization is selected")
+
+    # High-Level Action Method
+    def organization_for_marketplace_view(self, organization):
+        """
+        High-level method to switch to a specific organization in marketplace view.
+        Combines dropdown click and organization selection.
+        """
+        try:
+            self.click_organization_for_marketplace_view()
+            self.click_organization(organization)
+            self.logs.info("In the particular organization view")
+        except Exception as e:
+            self.logs.error(f"Unable to click organization for: {e}")
+            raise
+
+class View_Selection(baseclass):
     # Initializing the logger for this class with INFO level
     logs = utils.logger(loglevel=logging.INFO)
 
@@ -21,44 +84,26 @@ class Organization(baseclass):
         self.driver = driver
         self.actions = ActionChains(self.driver)
 
-    select_organization_for_marketplace_view = "(//span[contains(@class,'ant-select-selection-item')])[1]"
-    select_organization = "//span[contains(@class, 'ant-typography')][normalize-space() = '{}']"
+    select_view_button = "(//span[@class = 'ant-select-selection-item'])[2]"
+    select_view = "//div[@class = 'ant-select-item-option-content']//span[contains(text(),'{}')]"
 
-    def wait_organization_for_marketplace_view(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_organization_for_marketplace_view)
+    def wait_view_button(self):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_view_button)
 
-    def wait_organization(self, organization):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_organization.format(organization))
+    def wait_view(self, view):
+        self.wait_for_clickability_of_element(By.XPATH, self.select_view.format(view))
 
-    def get_organization_for_marketplace_view(self):
-        return self.driver.find_element(By.XPATH, self.select_organization_for_marketplace_view)
+    def get_view_button(self):
+        return self.driver.find_element(By.XPATH, self.select_view_button)
 
-    def get_organization(self, organization):
-        return self.driver.find_elements(By.XPATH, self.select_organization.format(organization))
+    def get_view(self, view):
+        return self.driver.find_elements(By.XPATH, self.select_view.format(view))
 
-    def click_organization_for_marketplace_view(self):
-        self.wait_organization_for_marketplace_view()
-        self.get_organization_for_marketplace_view().click()
-        self.logs.info("Select organization for marketplace view clicked")
+    def click_view_button(self):
+        self.wait_view_button()
+        self.get_view_button().click()
+        self.logs.info("View button clicked")
 
-    def click_organization(self, organization):
-        self.wait_organization(organization)
-        for org in self.get_organization(organization):
-            if org.text == organization:
-                org.click()
-        self.logs.info("Organization is selected")
-
-    def organization_for_marketplace_view(self, organization):
-        try:
-            self.click_organization_for_marketplace_view()
-            self.click_organization(organization)
-            self.logs.info("In the particular organization view")
-        except Exception as e:
-            self.logs.error(f"Unable to click organization for: {e}")
-            raise
-
-class View(baseclass):
-    
 
 class Visible_Columns_Filter(baseclass):
     # Initializing the logger for this class with INFO level
