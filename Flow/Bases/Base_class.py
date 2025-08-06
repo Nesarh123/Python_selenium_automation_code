@@ -127,6 +127,21 @@ class baseclass:
         return wait.until(EC.presence_of_all_elements_located((locator_type, locator_value)))
 
     # -------------------------------------
+    # Method: wait_for_visibility_of_all_elements
+    # -------------------------------------
+    def wait_for_visibility_of_all_elements(self, locator_type, locator_value):
+        """
+        Waits until the element is visible and enabled (i.e., ready to be clicked).
+        Args:
+            locator_type: Type of locator
+            locator_value: The locator string
+        Returns:
+            WebElement once it's clickable
+        """
+        wait = WebDriverWait(self.driver, 30)
+        return wait.until(EC.visibility_of_all_elements_located((locator_type, locator_value)))
+
+    # -------------------------------------
     # Method: is_element_present
     # -------------------------------------
     def is_element_present(self, locator_type, locator_value):

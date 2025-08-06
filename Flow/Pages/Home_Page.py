@@ -23,28 +23,20 @@ class Order(baseclass):
     add_order = "//button[@type = 'button']//span[text() = 'Add Order']"
 
     # ----- WAIT METHOD -----
-    def wait_add_order(self):
+    def click_add_order(self):
         """
         Waits until the 'Add Order' button becomes clickable.
         Prevents script failure due to timing or loading issues.
         """
-        self.wait_for_clickability_of_element(By.XPATH, self.add_order)
-
-    # ----- GETTER METHOD -----
-    def get_add_order(self):
-        """
-        Returns the WebElement of the 'Add Order' button.
-        Used for performing click or visibility actions.
-        """
-        return self.driver.find_element(By.XPATH, self.add_order)
+        return self.wait_for_clickability_of_element(By.XPATH, self.add_order)
 
     # ----- ACTION METHOD -----
-    def click_add_order(self):
+    def add_order_click(self):
         """
         Performs click action on the 'Add Order' button.
         Logs the action for reporting/debugging purposes.
         """
-        self.get_add_order().click()
+        self.click_add_order().click()
         self.logs.info("Clicked on Add Order")
 
 # The Send class is responsible for handling notification-related actions,
@@ -222,36 +214,36 @@ class Hold(baseclass):
 
     # XPath locator for the 'Hold' button in the options dropdown
     hold_button = "//span[normalize-space()='Hold']"
-    # status_text = "//td[@class = 'ant-table-cell custom-order-header-cell'][normalize-space() = 'New Order']"
-    # ordername_text = "//span[normalize-space()='Test_demo_cata']"
+    status_text = "//td[@class = 'ant-table-cell custom-order-header-cell'][normalize-space() = 'New Order']"
+    ordername_text = "//span[normalize-space()='Test_demo_cata']"
 
     # Wait until the Hold button is clickable on the DOM
     def wait_hold_button(self):
         self.wait_for_clickability_of_element(By.XPATH, self.hold_button)
 
-    # def wait_status_text(self):
-    #     self.wait_for_visibility_of_element(By.XPATH, self.status_text)
-    #
-    # def wait_ordername_text(self):
-    #     self.wait_for_visibility_of_element(By.XPATH, self.ordername_text)
-    #
+    def wait_status_text(self):
+        self.wait_for_visibility_of_element(By.XPATH, self.status_text)
+
+    def wait_ordername_text(self):
+        self.wait_for_visibility_of_element(By.XPATH, self.ordername_text)
+
     # # Get the WebElement for the Hold button
     def get_hold_button(self):
         return self.driver.find_element(By.XPATH, self.hold_button)
-    #
-    # def get_status_text(self):
-    #     return self.driver.find_element(By.XPATH, self.status_new)
-    #
-    # def get_ordername_text(self):
-    #     return self.driver.find_element(By.XPATH, self.ordername_text)
-    #
-    # def status_new(self):
-    #     self.wait_status_text()
-    #     self.get_status_text().is_displayed()
-    #
-    # def order_status(self):
-    #     self.wait_ordername_text()
-    #     self.get_status_text().text.strip()
+
+    def get_status_text(self):
+        return self.driver.find_element(By.XPATH, self.status_new)
+
+    def get_ordername_text(self):
+        return self.driver.find_element(By.XPATH, self.ordername_text)
+
+    def status_new(self):
+        self.wait_status_text()
+        self.get_status_text().is_displayed()
+
+    def order_status(self):
+        self.wait_ordername_text()
+        self.get_status_text().text.strip()
 
     # Wait and click the Hold button, log the action
     def click_hold_button(self):

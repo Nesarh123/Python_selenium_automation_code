@@ -24,71 +24,50 @@ class Order_Name(baseclass):
     select_text_field_order_name = "(//input[@type='text'])[2]"  # Text field to input order name
 
     # Wait until 'Order Name' filter section is clickable
-    def wait_order_name(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_order_name)
+    def click_order_name(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.select_order_name)
 
     # Wait until type dropdown is clickable
-    def wait_type_button(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_type_order_name_button)
+    def click_type_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.select_type_order_name_button)
 
     # Wait until the specific type option is clickable
-    def wait_type(self, type_order_name):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_type_order_name.format(type_order_name))
+    def click_type(self, type_order_name):
+        return self.wait_for_visibility_of_all_elements(By.XPATH, self.select_type_order_name.format(type_order_name))
 
     # Wait until the text field is visible
-    def wait_text_field(self):
-        self.wait_for_visibility_of_element(By.XPATH, self.select_text_field_order_name)
-
-    # Get the WebElement of the 'Order Name' section
-    def get_order_name(self):
-        return self.driver.find_element(By.XPATH, self.select_order_name)
-
-    # Get the WebElement of the type dropdown button
-    def get_type_button(self):
-        return self.driver.find_element(By.XPATH, self.select_type_order_name_button)
-
-    # Get all WebElements matching the specific type option
-    def get_type(self, type_order_name):
-        return self.driver.find_elements(By.XPATH, self.select_type_order_name.format(type_order_name))
-
-    # Get the WebElement of the text input field
-    def get_text_field(self):
-        return self.driver.find_element(By.XPATH, self.select_text_field_order_name)
+    def input_text_field(self):
+        return self.wait_for_visibility_of_element(By.XPATH, self.select_text_field_order_name)
 
     # Click on the 'Order Name' section to expand it
-    def click_order_name(self):
-        self.wait_order_name()
-        self.get_order_name().click()
+    def order_name_click(self):
+        self.click_order_name().click()
         self.logs.info("Order Name Button Clicked")
 
     # Click the type dropdown to open the list of types
-    def click_type_button(self):
-        self.wait_type_button()
-        self.get_type_button().click()
+    def type_button_click(self):
+        self.click_type_button().click()
         self.logs.info("Order Type Button Clicked")
 
     # Click a specific type option from the dropdown
-    def click_type(self, type_order_name):
-        self.wait_type(type_order_name)
-        for option in self.get_type(type_order_name):
+    def type_click(self, type_order_name):
+        for option in self.click_type(type_order_name):
             if option.text.strip() == type_order_name:
                 option.click()
                 break
         self.logs.info("Order Type Selected")
 
     # Enter the given text into the text field for filtering by order name
-    def click_text_field(self, text_order_name):
-        self.wait_text_field()
-        self.get_text_field().send_keys(text_order_name)
+    def text_field_click(self, text_order_name):
+        self.input_text_field().send_keys(text_order_name)
         self.logs.info("Order Text Field Entered")
 
     # High-level method to perform the complete filter operation using Order Name
     def order_name(self, type_order_name, text_order_name):
-        self.help.click_filter()  # Click the main filter button
-        self.click_order_name()  # Expand the Order Name filter section
-        self.click_type_button()  # Open the type dropdown
-        self.click_type(type_order_name)  # Select the desired type
-        self.click_text_field(text_order_name)  # Enter the order name in the text field
+        self.order_name_click()  # Expand the Order Name filter section
+        self.type_button_click()  # Open the type dropdown
+        self.type_click(type_order_name)  # Select the desired type
+        self.text_field_click(text_order_name)  # Enter the order name in the text field
         self.logs.info("Filtered Order Name")  # Log completion
 
 
@@ -109,71 +88,50 @@ class Client_Name(baseclass):
     select_text_field_client_name = "(//input[@type='text'])[3]"
 
     # Wait until 'Client Name' filter section is clickable
-    def wait_client_name(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_client_name)
+    def click_client_name(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.select_client_name)
 
     # Wait until type dropdown is clickable
-    def wait_type_button(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_type_client_name_button)
+    def click_type_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.select_type_client_name_button)
 
     # Wait until the specific type option is clickable
-    def wait_type(self, type_client_name):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_type_client_name.format(type_client_name))
+    def click_type(self, type_client_name):
+        return self.wait_for_visibility_of_all_elements(By.XPATH, self.select_type_client_name.format(type_client_name))
 
     # Wait until the text field is visible
-    def wait_text_field(self):
-        self.wait_for_visibility_of_element(By.XPATH, self.select_text_field_client_name)
-
-    # Get the WebElement of the 'Client Name' section
-    def get_client_name(self):
-        return self.driver.find_element(By.XPATH, self.select_client_name)
-
-    # Get the WebElement of the type dropdown button
-    def get_type_button(self):
-        return self.driver.find_element(By.XPATH, self.select_type_client_name_button)
-
-    # Get all WebElements matching the specific type option
-    def get_type(self, type_client_name):
-        return self.driver.find_elements(By.XPATH, self.select_type_client_name.format(type_client_name))
-
-    # Get the WebElement of the text input field
-    def get_text_field(self):
-        return self.driver.find_element(By.XPATH, self.select_text_field_client_name)
+    def input_text_field(self):
+        return self.wait_for_visibility_of_element(By.XPATH, self.select_text_field_client_name)
 
     # Click on the 'Client Name' section to expand it
-    def click_client_name(self):
-        self.wait_client_name()
-        self.get_client_name().click()
+    def client_name_click(self):
+        self.click_client_name().click()
         self.logs.info("Client Name Button Clicked")
 
     # Click the type dropdown to open the list of types
-    def click_type_button(self):
-        self.wait_type_button()
-        self.get_type_button().click()
+    def type_button_click(self):
+        self.click_type_button().click()
         self.logs.info("Client Type Button Clicked")
 
     # Click a specific type option from the dropdown
-    def click_type(self, type_client_name):
-        self.wait_type(type_client_name)
-        for option in self.get_type(type_client_name):
+    def type_click(self, type_client_name):
+        for option in self.click_type(type_client_name):
             if option.text.strip() == type_client_name:
                 option.click()
                 break
         self.logs.info("Client Type Selected")
 
     # Enter the given text into the text field for filtering by client name
-    def click_text_field(self, text_client_name):
-        self.wait_text_field()
-        self.get_text_field().send_keys(text_client_name)
+    def text_field_click(self, text_client_name):
+        self.input_text_field().send_keys(text_client_name)
         self.logs.info("Client Text Field Entered")
 
     # High-level method to perform the complete filter operation using Client Name
     def client_name(self, type_client_name, text):
-        # self.help.click_filter()  # Click the main filter button
-        self.click_client_name()  # Expand the Order Name filter section
-        self.click_type_button()  # Open the type dropdown
-        self.click_type(type_client_name)  # Select the desired type
-        self.click_text_field(text)  # Enter the order name in the text field
+        self.client_name_click()  # Expand the Order Name filter section
+        self.type_button_click()  # Open the type dropdown
+        self.type_click(type_client_name)  # Select the desired type
+        self.text_field_click(text)  # Enter the order name in the text field
         self.logs.info("Filtered Client Name")  # Log completion
 
 
@@ -191,40 +149,37 @@ class Project_Type(baseclass):
     select_project_type = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Project Type')]"
     select_types_project = "//span[@class='ant-checkbox-label'][normalize-space()='{}']"
 
-    def wait_project_type(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_project_type)
+    # Wait until 'Project Type' filter section is clickable
+    def click_project_type_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.select_project_type)
 
-    def wait_type(self, type_of_project):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_types_project.format(type_of_project))
+    # Wait until specific project type options are visible
+    def get_type_options(self, type_of_project):
+        return self.wait_for_visibility_of_all_elements(
+            By.XPATH, self.select_types_project.format(type_of_project)
+        )
 
-    def get_project_type(self):
-        return self.driver.find_element(By.XPATH, self.select_project_type)
-
-    def get_type(self, type_of_project):
-        return self.driver.find_elements(By.XPATH, self.select_types_project.format(type_of_project))
-
-    def click_project_type(self):
-        self.wait_project_type()
-        self.get_project_type().click()
+    # Click on the 'Project Type' section to expand it
+    def project_type_click(self):
+        self.click_project_type_button().click()
         self.logs.info("Project Type Button Clicked")
 
-    def click_type(self, type_of_project):
+    # Click specific project type checkboxes
+    def type_click(self, type_of_project):
         for project in type_of_project.split(","):
             project = project.strip()
             if project == "None" or not project:
                 continue
-            self.wait_type(project)
-            for option in self.get_type(project):
+            for option in self.get_type_options(project):
                 option.click()
             self.logs.info(f"Work Type Selected: {project}")
 
+    # High-level method to perform complete project type selection
     def project_type(self, type_of_project):
-        # self.help.click_filter()
-        self.click_project_type()
+        self.project_type_click()
         time.sleep(1)
-        self.click_type(type_of_project)
-        self.logs.info("Project Type Button Clicked")
-
+        self.type_click(type_of_project)
+        self.logs.info("Project Type Filter Applied")
 
 class Work_Type(baseclass):
     # Logger instance initialized with INFO level for debugging and reporting
@@ -241,43 +196,32 @@ class Work_Type(baseclass):
     select_types_work = "//span[normalize-space()='{}']"  # Specific work type option
 
     # Wait until 'Work Type' filter section is clickable
-    def wait_work_type(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_work_type)
+    def click_work_type_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.select_work_type)
 
-    # Wait until the specific work type option is clickable
-    def wait_type(self, type_of_work):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_types_work.format(type_of_work))
-
-    # Get the WebElement of the 'Work Type' section
-    def get_work_type(self):
-        return self.driver.find_element(By.XPATH, self.select_work_type)
-
-    # Get all WebElements matching the specific work type option
-    def get_type(self, type_of_work):
-        return self.driver.find_elements(By.XPATH, self.select_types_work.format(type_of_work))
+    # Wait until the specific work type options are visible
+    def get_type_options(self, type_of_work):
+        return self.wait_for_visibility_of_all_elements(By.XPATH, self.select_types_work.format(type_of_work))
 
     # Click on the 'Work Type' section to expand it
-    def click_work_type(self):
-        self.wait_work_type()
-        self.get_work_type().click()
+    def work_type_click(self):
+        self.click_work_type_button().click()
         self.logs.info("Work Type Button Clicked")
 
-    # Click on all options that match the given work type(s)
-    def click_type(self, type_of_work):
+    # Click specific work type(s)
+    def type_click(self, type_of_work):
         for work in type_of_work.split(","):
             work = work.strip()
             if work == "None" or not work:
                 continue
-            self.wait_type(work)
-            for option in self.get_type(work):
+            for option in self.get_type_options(work):
                 option.click()
             self.logs.info(f"Work Type Selected: {work}")
 
     # High-level method to perform the complete filter operation using Work Type
     def work_type(self, type_of_work):
-        # self.help.click_filter()  # Click the main filter button
-        self.click_work_type()  # Expand the Work Type filter section
-        self.click_type(type_of_work)  # Select the desired work type(s)
+        self.work_type_click()  # Expand the Work Type filter section
+        self.type_click(type_of_work)  # Select the desired work type(s)
         self.logs.info("Work Type Filtered")  # Log completion
 
 class Account_Manager(baseclass):
@@ -295,43 +239,32 @@ class Account_Manager(baseclass):
     select_account_manager_names = "//span[@class='ant-checkbox-label'][normalize-space()='{}']"  # Specific account manager option
 
     # Wait until 'Account Manager' filter section is clickable
-    def wait_account_manager(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_account_manager)
+    def click_account_manager_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.select_account_manager)
 
-    # Wait until a specific account manager checkbox option is clickable
-    def wait_type_account_manager(self, name_account_manager):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_account_manager_names.format(name_account_manager))
-
-    # Get the WebElement of the 'Account Manager' section
-    def get_account_manager(self):
-        return self.driver.find_element(By.XPATH, self.select_account_manager)
-
-    # Get all WebElements matching the specific account manager option
-    def get_type_account_manager(self, name_account_manager):
-        return self.driver.find_elements(By.XPATH, self.select_account_manager_names)
+    # Wait until specific account manager options are clickable
+    def get_account_manager_options(self, name_account_manager):
+        return self.wait_for_visibility_of_all_elements(By.XPATH, self.select_account_manager_names.format(name_account_manager))
 
     # Click on the 'Account Manager' section to expand it
-    def click_account_manager(self):
-        self.wait_account_manager()
-        self.get_account_manager().click()
+    def account_manager_click(self):
+        self.click_account_manager_button().click()
         self.logs.info("Account Manager Button Clicked")
 
     # Click on all options that match the given account manager name(s)
-    def click_type_account_manager(self, name_account_manager):
+    def type_click(self, name_account_manager):
         for account in name_account_manager.split(","):
             account = account.strip()
             if account == "None" or not account:
                 continue
-            self.wait_type_account_manager(account)
-            for option in self.get_type_account_manager(account):
+            for option in self.get_account_manager_options(account):
                 option.click()
-            self.logs.info(f"Work Type Selected: {account}")
+            self.logs.info(f"Account Manager Selected: {account}")
 
     # High-level method to perform the complete filter operation using Account Manager
     def account_manager(self, name_account_manager):
-        # self.help.click_filter() # Click the main filter button
-        self.click_account_manager()  # Expand the Account Manager filter section
-        self.click_type_account_manager(name_account_manager)  # Select the desired account manager(s)
+        self.account_manager_click()  # Expand the Account Manager filter section
+        self.type_click(name_account_manager)  # Select the desired account manager(s)
         self.logs.info("Filtered Account Manager")  # Log completion
 
 class Request_Type(baseclass):
@@ -350,72 +283,51 @@ class Request_Type(baseclass):
     select_type_request = "(//div[@class='ant-select-item-option-content'][normalize-space()='{}'])[3]"  # Specific request type option
     select_text_field_request_type = "(//input[@type='text'])[4]"  # Input field for entering request type text
 
-    # Wait until the 'Request Type' filter section is clickable
-    def wait_request_type(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_request_type)
+    # Wait until 'Request Type' filter section is clickable
+    def click_request_type_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.select_request_type)
 
-    # Wait until the type dropdown button is clickable
-    def wait_type_request_button(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_type_request_button)
+    # Wait until type dropdown is clickable
+    def click_type_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.select_type_request_button)
 
     # Wait until the specific type option is clickable
-    def wait_type_request(self, type_of_request):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_type_request.format(type_of_request))
+    def click_type_option(self, type_of_request):
+        return self.wait_for_clickability_of_element(By.XPATH, self.select_type_request.format(type_of_request))
 
-    # Wait until the text input field is visible
-    def wait_text_field_request_type(self):
-        self.wait_for_visibility_of_element(By.XPATH, self.select_text_field_request_type)
-
-    # Get the WebElement of the 'Request Type' section
-    def get_request_type(self):
-        return self.driver.find_element(By.XPATH, self.select_request_type)
-
-    # Get the WebElement of the dropdown button for type selection
-    def get_type_request_button(self):
-        return self.driver.find_element(By.XPATH, self.select_type_request_button)
-
-    # Get all WebElements matching the specific request type option
-    def get_type_request(self, type_of_request):
-        return self.driver.find_elements(By.XPATH, self.select_type_request.format(type_of_request))
-
-    # Get the WebElement of the text input field
-    def get_text_field_request_type(self):
-        return self.driver.find_element(By.XPATH, self.select_text_field_request_type)
+    # Wait until the text field is visible
+    def input_text_field(self):
+        return self.wait_for_visibility_of_element(By.XPATH, self.select_text_field_request_type)
 
     # Click on the 'Request Type' section to expand it
-    def click_request_type(self):
-        self.wait_request_type()
-        self.get_request_type().click()
-        self.logs.info("Request Button Clicked")
-
-    # Click the dropdown to display available request types
-    def click_type_request_button(self):
-        self.wait_type_request_button()
-        self.get_type_request_button().click()
+    def request_type_click(self):
+        self.click_request_type_button().click()
         self.logs.info("Request Type Button Clicked")
 
+    # Click the dropdown to display available request types
+    def type_button_click(self):
+        self.click_type_button().click()
+        self.logs.info("Request Type Dropdown Clicked")
+
     # Select the desired request type from the dropdown
-    def click_type_request(self, type_of_request):
-        self.wait_type_request(type_of_request)
-        for option in self.get_type_request(type_of_request):
+    def type_click(self, type_of_request):
+        for option in self.click_type_option(type_of_request):
             if option.text.strip() == type_of_request:
                 option.click()
                 break
         self.logs.info("Request Type Selected")
 
     # Enter the given value in the request type text field
-    def click_text_field_request_type(self, text_field_request):
-        self.wait_text_field_request_type()
-        self.get_text_field_request_type().send_keys(text_field_request)
-        self.logs.info("Request Text Field Entered")
+    def text_field_click(self, text_field_request):
+        self.input_text_field().send_keys(text_field_request)
+        self.logs.info("Request Type Text Field Entered")
 
     # High-level method to perform the complete filter operation using Request Type
     def request_type(self, type_of_request, text_field_request):
-        # self.help.click_filter()  # Click the main filter button
-        self.click_request_type()  # Expand the Request Type filter section
-        self.click_type_request_button()  # Open the dropdown
-        self.click_type_request(type_of_request)  # Select the desired type
-        self.click_text_field_request_type(text_field_request)  # Enter request text
+        self.request_type_click()  # Expand the Request Type filter section
+        self.type_button_click()  # Open the dropdown
+        self.type_click(type_of_request)  # Select the desired type
+        self.text_field_click(text_field_request)  # Enter request text
         self.logs.info("Filtered Request Type")  # Log completion
 
 class Order_Placed_At(baseclass):
@@ -429,105 +341,81 @@ class Order_Placed_At(baseclass):
         self.help = Filters(driver)  # Create instance of Filters class to reuse filter logic
 
     # XPath locators for interacting with 'Order Placed At' filter section
-    select_order_placed = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Order Placed At')]"  # Section header
-    start_date_button = "//input[@id='createdAt']"  # Start date calendar input
-    end_date_button = "(//input[@placeholder='End date'])[1]"  # End date calendar input
-    all_date_button = "(//table[@class='ant-picker-content'])[1]//div[@class = 'ant-picker-cell-inner'][normalize-space() = '{}']"  # All date options in calendar
-    ok_button = "//span[normalize-space()='OK']"  # OK button to confirm date selection
+    select_order_placed = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Order Placed At')]"
+    start_date_button = "//input[@id='createdAt']"
+    end_date_button = "(//input[@placeholder='End date'])[1]"
+    all_date_button = "(//table[@class='ant-picker-content'])[1]//div[@class = 'ant-picker-cell-inner'][normalize-space() = '{}']"
+    ok_button = "//span[normalize-space()='OK']"
 
     # Wait until 'Order Placed At' section is clickable
-    def wait_order_placed(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_order_placed)
+    def click_order_placed_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.select_order_placed)
 
     # Wait until start date input is clickable
-    def wait_start_date(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.start_date_button)
+    def click_start_date_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.start_date_button)
 
     # Wait until end date input is clickable
-    def wait_end_date(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.end_date_button)
+    def click_end_date_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.end_date_button)
 
-    # Wait until date elements are clickable in calendar popup
-    def wait_all_date_button(self, date_order_placed_at):
-        self.wait_for_clickability_of_element(By.XPATH, self.all_date_button.format(date_order_placed_at))
+    # Wait until a date in the calendar is clickable
+    def click_date_option(self, date_order_placed_at):
+        return self.wait_for_visibility_of_all_elements(By.XPATH, self.all_date_button.format(date_order_placed_at))
 
-    # Wait until OK button is clickable in date picker
-    def wait_ok_button(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.ok_button)
+    # Wait until OK button is clickable
+    def click_ok_button_element(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.ok_button)
 
-    # Get the WebElement for the 'Order Placed At' section
-    def get_order_placed(self):
-        return self.driver.find_element(By.XPATH, self.select_order_placed)
-
-    # Get the WebElement for the start date input
-    def get_start_date(self):
-        return self.driver.find_element(By.XPATH, self.start_date_button)
-
-    # Get the WebElement for the end date input
-    def get_end_date(self):
-        return self.driver.find_element(By.XPATH, self.end_date_button)
-
-    # Get all date WebElements available in the calendar
-    def get_all_date_button(self, date_order_placed_at):
-        return self.driver.find_elements(By.XPATH, self.all_date_button.format(date_order_placed_at))
-
-    # Get the WebElement for the OK button in the calendar popup
-    def get_ok_button(self):
-        return self.driver.find_element(By.XPATH, self.ok_button)
-
-    # Click on the 'Order Placed At' section to expand it
-    def click_order_placed(self):
-        self.wait_order_placed()
-        self.get_order_placed().click()
+    # Click 'Order Placed At' section
+    def order_placed_click(self):
+        self.click_order_placed_button().click()
         self.logs.info("Order Placed Button Clicked")
 
-    # Click the start date field to open the calendar
-    def click_start_date(self):
-        self.wait_start_date()
-        self.get_start_date().click()
+    # Click start date input
+    def start_date_click(self):
+        self.click_start_date_button().click()
         self.logs.info("Order Start Date Button Clicked")
 
-    # Click the end date field to open the calendar
-    def click_end_date(self):
-        self.wait_end_date()
-        self.get_end_date().click()
+    # Click end date input
+    def end_date_click(self):
+        self.click_end_date_button().click()
         self.logs.info("Order End Date Button Clicked")
 
-    # Select a specific day from the calendar based on given `date` object
-    def click_all_dates(self, date_order_placed_at):
-        self.wait_all_date_button(date_order_placed_at)
+    # Select a date from the calendar
+    def date_click(self, date_order_placed_at):
+        self.click_date_option(date_order_placed_at)
         time.sleep(2)  # Allow time for calendar to render
-        #Determine the day as string based on input type
+
+        # Determine the day to click
         if isinstance(date_order_placed_at, int):
             day = str(date_order_placed_at)
         elif isinstance(date_order_placed_at, dt_date):
             day = str(date_order_placed_at.day)
         else:
             raise ValueError("Expected a date object or integer for date_value")
-        # Select the date from the calendar popup
-        for date_elem in self.get_all_date_button(date_order_placed_at):
+
+        for date_elem in self.driver.find_elements(By.XPATH, self.all_date_button.format(date_order_placed_at)):
             if date_elem.text.strip() == day:
                 date_elem.click()
-                return
+                break
         self.logs.info("Order date selected")
 
-    # Click the OK button to confirm the selected date
-    def click_ok_button(self):
-        self.wait_ok_button()
-        self.get_ok_button().click()
+    # Click OK button
+    def ok_button_click(self):
+        self.click_ok_button_element().click()
         self.logs.info("Order Ok Button Clicked")
 
-    # High-level method to apply the date filter using the same start and end date
+    # High-level method to apply date filter
     def order_place_at(self, date_order_placed_at):
-        self.help.click_filter()  # Click the main filter button
-        self.click_order_placed()  # Expand the 'Order Placed At' section
-        self.click_start_date()  # Open start date picker
-        self.click_all_dates(date_order_placed_at)  # Select the desired start date
-        self.click_ok_button()  # Confirm start date
-        self.click_end_date()  # Open end date picker
-        self.click_all_dates(date_order_placed_at)  # Select the same end date (for single-day filter)
-        self.click_ok_button()  # Confirm end date
-        self.logs.info("Filtered Order Placed At")  # Log completion
+        self.order_placed_click()  # Expand section
+        self.start_date_click()  # Open start date picker
+        self.date_click(date_order_placed_at)  # Select date
+        self.ok_button_click()  # Confirm start date
+        self.end_date_click()  # Open end date picker
+        self.date_click(date_order_placed_at)  # Select same end date
+        self.ok_button_click()  # Confirm end date
+        self.logs.info("Filtered Order Placed At")
 
 class TAT(baseclass):
     # Logger instance initialized with INFO level for debugging and reporting
@@ -535,9 +423,9 @@ class TAT(baseclass):
 
     # Constructor: accepts the Selenium WebDriver instance
     def __init__(self, driver):
-        super().__init__(driver)  # Call to baseclass constructor for utility methods
-        self.driver = driver  # Assign driver for local use in this class
-        self.help = Filters(driver)  # Create instance of Filters class to reuse filter logic
+        super().__init__(driver)  # Call baseclass constructor for utility methods
+        self.driver = driver      # Local driver reference
+        self.help = Filters(driver)  # Reuse filter logic from Filters class
 
     # XPath locators for interacting with 'TAT' filter section
     select_tat = "//span[contains(text(),'TAT')]"
@@ -546,107 +434,77 @@ class TAT(baseclass):
     select_all_dates = "(//table[@class='ant-picker-content'])[2]//div[@class = 'ant-picker-cell-inner'][normalize-space() = '{}']"
     select_ok_button = "(//span[contains(text(),'OK')])[2]"
 
-    # Waits until the TAT filter is clickable
-    def wait_tat(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_tat)
+    # Wait until 'TAT' section is clickable
+    def click_tat_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.select_tat)
 
-    # Waits until the Start Date calendar input is clickable
-    def wait_start_date(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_start_date)
+    # Wait until Start Date input is clickable
+    def click_start_date_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.select_start_date)
 
-    # Waits until the End Date calendar input is clickable
-    def wait_end_date(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_end_date)
+    # Wait until End Date input is clickable
+    def click_end_date_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.select_end_date)
 
-    # Waits until the calendar date buttons are clickable
-    def wait_all_dates_button(self, date_tat):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_all_dates.format(date_tat))
+    # Wait until a date in the calendar is clickable
+    def click_date_option(self, date_tat):
+        return self.wait_for_visibility_of_all_elements(By.XPATH, self.select_all_dates.format(date_tat))
 
-    # Waits until the OK button is clickable
-    def wait_ok_button(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_ok_button)
+    # Wait until OK button is clickable
+    def click_ok_button_element(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.select_ok_button)
 
-    # Returns the 'TAT' filter clickable element
-    def get_tat(self):
-        return self.driver.find_element(By.XPATH, self.select_tat)
+    # Click 'TAT' section
+    def tat_click(self):
+        self.click_tat_button().click()
+        self.logs.info("TAT Button Clicked")
 
-    # Returns the Start Date input element
-    def get_start_date(self):
-        return self.driver.find_element(By.XPATH, self.select_start_date)
-
-    # Returns the End Date input element
-    def get_end_date(self):
-        return self.driver.find_element(By.XPATH, self.select_end_date)
-
-    # Returns all available date buttons (calendar cells)
-    def get_all_dates_button(self, date_tat):
-        return self.driver.find_elements(By.XPATH, self.select_all_dates.format(date_tat))
-
-    # Returns the OK button element
-    def get_ok_button(self):
-        return self.driver.find_element(By.XPATH, self.select_ok_button)
-
-    # Clicks on the 'TAT' section to expand the filter panel
-    def click_tat(self):
-        self.wait_tat()
-        self.get_tat().click()
-        self.logs.info("Tat Button Clicked")
-
-    # Clicks the calendar Start Date field
-    def click_start_date(self):
-        self.wait_start_date()
-        self.get_start_date().click()
+    # Click Start Date input
+    def start_date_click(self):
+        self.click_start_date_button().click()
         self.logs.info("TAT Start Date Button Clicked")
 
-    # Clicks the calendar End Date field
-    def click_end_date(self):
-        self.wait_end_date()
-        self.get_end_date().click()
+    # Click End Date input
+    def end_date_click(self):
+        self.click_end_date_button().click()
         self.logs.info("TAT End Date Button Clicked")
 
-    # Selects the specified day from the calendar
-    def click_all_dates(self, date_tat):
-        """
-        Selects a date from the calendar popup by matching the day.
-        Accepts a datetime.date object or an integer day.
-        """
-        self.wait_all_dates_button(date_tat)  # Wait for calendar to be ready
-        time.sleep(2)  # Ensure calendar UI is fully rendered
+    # Select date from calendar
+    def date_click(self, date_tat):
+        self.click_date_option(date_tat)
+        time.sleep(2)  # Allow time for calendar to render
 
-        # Extract day as string (e.g., "5", "22") based on input type
+        # Determine the day value
         if isinstance(date_tat, dt_date):
-            target_day = str(date_tat.day)
+            day = str(date_tat.day)
         elif isinstance(date_tat, int):
-            target_day = str(date_tat)
+            day = str(date_tat)
         else:
-            raise ValueError("click_all_dates() expects a datetime.date or integer.")
+            raise ValueError("Expected a date object or integer for date_value")
 
-        # Click on the matching day in calendar
-        for calendar_cell in self.get_all_dates_button(date_tat):
-            if calendar_cell.text.strip() == target_day:
-                calendar_cell.click()
-                self.logs.info(f"TAT date selected: {target_day}")
-                return
+        for date_elem in self.driver.find_elements(By.XPATH, self.select_all_dates.format(date_tat)):
+            if date_elem.text.strip() == day:
+                date_elem.click()
+                self.logs.info(f"TAT date selected: {day}")
+                break
+        else:
+            self.logs.warning(f"TAT date '{day}' not found in calendar.")
 
-        self.logs.warning(f"TAT date '{target_day}' not found in calendar.")
-
-    # Clicks the OK button after date selection
-    def click_ok_button(self):
-        self.wait_ok_button()
-        self.get_ok_button().click()
+    # Click OK button
+    def ok_button_click(self):
+        self.click_ok_button_element().click()
         self.logs.info("TAT Ok Button Clicked")
 
-    # High-level method to apply the 'TAT' filter using the same date for start and end
+    # High-level method to apply TAT filter
     def tat(self, date_tat):
-        # self.help.click_filter()              # Expands the main filter panel
-        self.click_tat()                      # Expands the TAT section
-        self.click_start_date()              # Clicks the start date input
-        self.click_all_dates(date_tat)           # Selects the start date
-        self.click_ok_button()               # Confirms the date
-        self.click_end_date()                # Clicks the end date input
-        self.click_all_dates(date_tat)           # Selects the end date
-        self.click_ok_button()               # Confirms the date
-        self.logs.info("Filtered TAT")       # Logs successful filter application
+        self.tat_click()           # Expand section
+        self.start_date_click()    # Open start date picker
+        self.date_click(date_tat)  # Select start date
+        self.ok_button_click()     # Confirm start date
+        self.end_date_click()      # Open end date picker
+        self.date_click(date_tat)  # Select end date
+        self.ok_button_click()     # Confirm end date
+        self.logs.info("Filtered TAT")
 
 class Status(baseclass):
     # Logger instance initialized with INFO level for debugging and reporting
@@ -654,53 +512,43 @@ class Status(baseclass):
 
     # Constructor: accepts the Selenium WebDriver instance
     def __init__(self, driver):
-        super().__init__(driver)  # Call to baseclass constructor for utility methods
-        self.driver = driver  # Assign driver for local use in this class
-        self.help = Filters(driver)  # Create instance of Filters class to reuse filter logic
+        super().__init__(driver)  # Call baseclass constructor for utility methods
+        self.driver = driver      # Assign driver for local use
+        self.help = Filters(driver)  # Create Filters instance to reuse filter logic
 
     # XPath locators for interacting with 'Status' filter section
     select_status = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Status')]"
     select_type_status = "//span[@class='ant-checkbox-label'][normalize-space()='{}']"
 
-    # Waits until the Status section is clickable
-    def wait_status(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_status)
+    # Wait until 'Status' section is clickable
+    def click_status_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.select_status)
 
-    # Waits until a specific Status type checkbox is clickable
-    def wait_type_status(self, status_type):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_type_status.format(status_type))
+    # Wait until a specific Status option is clickable
+    def click_status_type_option(self, status_type):
+        return self.wait_for_clickability_of_element(By.XPATH, self.select_type_status.format(status_type))
 
-    # Returns the Status section element
-    def get_status(self):
-        return self.driver.find_element(By.XPATH, self.select_status)
-
-    # Returns the checkbox element corresponding to the given status type
-    def get_type_status(self, status_type):
-        return self.driver.find_elements(By.XPATH, self.select_type_status.format(status_type))
-
-    # Expands the Status filter section
-    def click_status(self):
-        self.wait_status()
-        self.get_status().click()
+    # Click on the 'Status' section to expand it
+    def status_click(self):
+        self.click_status_button().click()
         self.logs.info("Status Button Clicked")
 
-    # Selects the given status type checkbox from the list
-    def click_type_status(self, status_type):
+    # Click on one or more status type checkboxes
+    def type_status_click(self, status_type):
         for stat in status_type.split(","):
             stat = stat.strip()
             if stat == "None" or not stat:
                 continue
-            self.wait_type_status(status_type)
-            for status_option in self.get_type_status(status_type):  # Bug: get_type_status returns a single element, not iterable
-                status_option.click()
+            self.click_status_type_option(stat)
+            for option in self.driver.find_elements(By.XPATH, self.select_type_status.format(stat)):
+                option.click()
             self.logs.info(f"Type of Status Selected: {stat}")
 
-    # High-level method to apply the Status filter
+    # High-level method to perform complete status filter selection
     def status(self, status_type):
-        # self.help.click_filter()              # Opens the main filter section
-        self.click_status()                   # Expands the Status dropdown
-        self.click_type_status(status_type)   # Selects the specific status type
-        self.logs.info("Filtered Status")     # Logs that status filtering is complete
+        self.status_click()         # Expand 'Status' filter section
+        self.type_status_click(status_type)  # Select one or more status types
+        self.logs.info("Filtered Status")
 
 class Billing_Type(baseclass):
     # Logger instance initialized with INFO level for debugging and reporting
@@ -709,52 +557,42 @@ class Billing_Type(baseclass):
     # Constructor: accepts the Selenium WebDriver instance
     def __init__(self, driver):
         super().__init__(driver)  # Call to baseclass constructor for utility methods
-        self.driver = driver  # Assign driver for local use in this class
+        self.driver = driver      # Assign driver for local use in this class
         self.help = Filters(driver)  # Create instance of Filters class to reuse filter logic
 
     # XPath locators for interacting with 'Billing Type' filter section
     select_billing_type = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Billing Type')]"
     select_type_billing = "//span[normalize-space()='{}']"
 
-    # Waits until the 'Billing Type' dropdown is clickable
-    def wait_billing_type(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_billing_type)
+    # Wait until 'Billing Type' filter section is clickable
+    def click_billing_type_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.select_billing_type)
 
-    # Waits until a specific billing type option is clickable
-    def wait_type_billing(self, billing_type):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_type_billing.format(billing_type))
+    # Wait until the specific billing type option is clickable
+    def click_billing_type_option(self, billing_type):
+        return self.wait_for_clickability_of_element(By.XPATH, self.select_type_billing.format(billing_type))
 
-    # Returns the element for 'Billing Type' section
-    def get_billing_type(self):
-        return self.driver.find_element(By.XPATH, self.select_billing_type)
-
-    # Returns the billing type checkbox element for the given billing type
-    def get_type_billing(self, billing_type):
-        return self.driver.find_elements(By.XPATH, self.select_type_billing.format(billing_type))
-
-    # Expands the 'Billing Type' section in the filter
-    def click_billing_type(self):
-        self.wait_billing_type()
-        self.get_billing_type().click()
+    # Click on the 'Billing Type' section to expand it
+    def billing_type_click(self):
+        self.click_billing_type_button().click()
         self.logs.info("Billing Type Button Clicked")
 
-    # Selects the specified billing type option from the list
-    def click_type_billing(self, billing_type):
+    # Click one or more billing type options
+    def type_billing_click(self, billing_type):
         for bill in billing_type.split(","):
             bill = bill.strip()
             if bill == "None" or not bill:
                 continue
-            self.wait_type_billing(bill)
-            for billing_option in self.get_type_billing(bill):
-                billing_option.click()
-            self.logs.info("Type Of Billing Selected")
+            self.click_billing_type_option(bill)
+            for option in self.driver.find_elements(By.XPATH, self.select_type_billing.format(bill)):
+                option.click()
+            self.logs.info(f"Type Of Billing Selected: {bill}")
 
-    # High-level method to apply the 'Billing Type' filter
+    # High-level method to perform the complete filter operation using Billing Type
     def billing_type(self, billing_type):
-        # self.help.click_filter()                    # Opens the filter panel
-        self.click_billing_type()                   # Expands the Billing Type dropdown
-        self.click_type_billing(billing_type)       # Selects the specific billing type
-        self.logs.info("Filtered Billing Type")     # Logs that billing type filter is applied
+        self.billing_type_click()     # Expand the 'Billing Type' filter section
+        self.type_billing_click(billing_type)  # Select one or more billing type options
+        self.logs.info("Filtered Billing Type")
 
 class Total_Project_Billing(baseclass):
     # Logger instance initialized with INFO level for debugging and reporting
@@ -762,168 +600,110 @@ class Total_Project_Billing(baseclass):
 
     # Constructor: accepts the Selenium WebDriver instance
     def __init__(self, driver):
-        super().__init__(driver)  # Call to baseclass constructor for utility methods
-        self.driver = driver  # Assign driver for local use in this class
-        self.help = Filters(driver)  # Create instance of Filters class to reuse filter logic
+        super().__init__(driver)       # Call to baseclass constructor for utility methods
+        self.driver = driver           # Assign driver for local use in this class
+        self.help = Filters(driver)    # Create instance of Filters class to reuse filter logic
 
     # XPath locators for interacting with 'Total Project Billing' filter section
     select_total_project_billing = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Total Project Billing')]"
-    select_type_total_project_button = "(//div[@class='ant-select-selector'])[4]"  # Dropdown to choose type (e.g., =, >, <)
-    select_type_total_project = "(//div[@class = 'ant-select-item-option-content'][normalize-space()='{}'])[1]"  # Dropdown option
-    select_text_field_total_project_billing = "(//input[@type='text'])[5]"  # Input field for the billing amount
+    select_type_total_project_button = "(//div[@class='ant-select-selector'])[4]"
+    select_type_total_project = "(//div[@class = 'ant-select-item-option-content'][normalize-space()='{}'])[1]"
+    select_text_field_total_project_billing = "(//input[@type='text'])[5]"
 
-    # Wait until the 'Total Project Billing' section is clickable
-    def wait_total_project_billing(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_total_project_billing)
+    # Wait until 'Total Project Billing' filter section is clickable
+    def click_total_project_billing_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.select_total_project_billing)
 
-    # Wait until the comparison type dropdown button is clickable
-    def wait_type_total_project_button(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_type_total_project_button)
+    # Wait until the comparison type dropdown is clickable
+    def click_type_total_project_button_element(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.select_type_total_project_button)
 
-    # Wait until the specific comparison option (e.g., "Equals", "Greater Than") is clickable
-    def wait_type_total_project(self, project_total_type):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_type_total_project.format(project_total_type))
+    # Wait until the specific comparison option is clickable
+    def click_type_total_project_option(self, project_total_type):
+        return self.wait_for_clickability_of_element(By.XPATH, self.select_type_total_project.format(project_total_type))
 
-    # Wait until the text input field for billing amount is clickable
-    def wait_text_field_total_project_billing(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_text_field_total_project_billing)
+    # Wait until the billing amount text field is visible
+    def input_text_field_total_project_billing_element(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.select_text_field_total_project_billing)
 
-    # Get the element for 'Total Project Billing' filter header
-    def get_total_project_billing(self):
-        return self.driver.find_element(By.XPATH, self.select_total_project_billing)
+    # Click on the 'Total Project Billing' section to expand it
+    def total_project_billing_click(self):
+        self.click_total_project_billing_button().click()
+        self.logs.info("Total Project Billing Button Clicked")
 
-    # Get the dropdown trigger element to choose the comparison type
-    def get_type_total_project_button(self):
-        return self.driver.find_element(By.XPATH, self.select_type_total_project_button)
-
-    # Get all matching dropdown options (only one should match logically)
-    def get_type_total_project(self, project_total_type):
-        return self.driver.find_elements(By.XPATH, self.select_type_total_project.format(project_total_type))
-
-    # Get the input field to enter the billing value
-    def get_text_field_total_project_billing(self):
-        return self.driver.find_element(By.XPATH, self.select_text_field_total_project_billing)
-
-    # Clicks the 'Total Project Billing' filter header to expand the section
-    def click_total_project_billing(self):
-        self.wait_total_project_billing()
-        self.get_total_project_billing().click()
-        self.logs.info("Total Project Button Clicked")
-
-    # Clicks the dropdown to reveal comparison types (=, >, <)
-    def click_type_total_project_button(self):
-        self.wait_type_total_project_button()
-        self.get_type_total_project_button().click()
+    # Click the type dropdown to open the list of comparison types
+    def type_total_project_button_click(self):
+        self.click_type_total_project_button_element().click()
         self.logs.info("Type Of Total Project Button Clicked")
 
-    # Selects the required comparison type from the dropdown
-    def click_type_total_project(self, project_total_type):
-        self.wait_type_total_project(project_total_type)
-        for total_option in self.get_type_total_project(project_total_type):
-            if total_option.text.strip() == project_total_type:  # Match the text exactly
-                total_option.click()
+    # Select a specific comparison type from the dropdown
+    def type_total_project_click(self, project_total_type):
+        for option in self.driver.find_elements(By.XPATH, self.select_type_total_project.format(project_total_type)):
+            if option.text.strip() == project_total_type:
+                option.click()
                 break
         self.logs.info("Total Project Type Clicked")
 
-    # Inputs the billing amount in the text field
-    def click_text_field_total_project_billing(self, text_field_total_project_billing):
-        self.wait_text_field_total_project_billing()
-        self.get_text_field_total_project_billing().send_keys(text_field_total_project_billing)
+    # Enter the given amount in the text field
+    def text_field_total_project_billing_click(self, text_field_total_project_billing):
+        self.input_text_field_total_project_billing_element().send_keys(text_field_total_project_billing)
         self.logs.info("Entered Total Project Billing Values")
 
-    # High-level method to apply the total project billing filter
+    # High-level method to perform the complete filter operation using Total Project Billing
     def total_project_billing(self, project_total_type, text_field_total_project_billing):
-        # self.help.click_filter()  # Expand filter section
-        self.click_total_project_billing()  # Expand 'Total Project Billing' section
-        self.click_type_total_project_button() # Opens dropdown
-        self.click_type_total_project(project_total_type)  # Choose comparison type
-        self.click_text_field_total_project_billing(text_field_total_project_billing)  # Input billing value
-        self.logs.info("Filtered Total Project Billing")  # Final log entry for the flow
+        self.total_project_billing_click()  # Expand the section
+        self.type_total_project_button_click()  # Open the type dropdown
+        self.type_total_project_click(project_total_type)  # Select comparison type
+        self.text_field_total_project_billing_click(text_field_total_project_billing)  # Enter value
+        self.logs.info("Filtered Total Project Billing")
 
 class Estimated_Project_Billing(baseclass):
-    # Logger instance initialized with INFO level for debugging and reporting
+    # Logger instance initialized with INFO level
     logs = utils.logger(loglevel=logging.INFO)
 
-    # Constructor: accepts the Selenium WebDriver instance
     def __init__(self, driver):
-        super().__init__(driver)  # Call to baseclass constructor for utility methods
-        self.driver = driver  # Assign driver for local use in this class
-        self.help = Filters(driver)  # Create instance of Filters class to reuse filter logic
+        super().__init__(driver)        # Initialize baseclass
+        self.driver = driver            # Store driver instance
+        self.help = Filters(driver)     # For shared filter actions
 
-    # XPath locators for interacting with 'Estimated Project Billing' filter section
+    # Locators
     select_estimated_project_billing = "//span[@class='ant-collapse-header-text']//span[contains(text(),'Estimated Project Billing')]"
     select_type_estimated_project_button = "(//div[@class='ant-select-selector'])[5]"
     select_type_estimated_project = "(//div[@class = 'ant-select-item-option-content'][normalize-space()='{}'])[2]"
     select_text_field_estimated_project_billing = "(//input[@type='text'])[6]"
 
-    # Waits until the 'Estimated Project Billing' header is clickable
-    def wait_estimated_project_billing(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_estimated_project_billing)
+    # Actions
+    def estimated_project_billing_click(self):
+        """Expand the Estimated Project Billing section."""
+        self.wait_for_clickability_of_element(By.XPATH, self.select_estimated_project_billing).click()
+        self.logs.info("Estimated Project Billing Button Clicked")
 
-    # Waits until the dropdown button to select billing type is clickable
-    def wait_type_estimated_project_button(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_type_estimated_project_button)
-
-    # Waits until the desired billing type option is clickable
-    def wait_type_estimated_project(self, project_estimated_type):
-        self.wait_for_clickability_of_element(By.XPATH,
-                                              self.select_type_estimated_project.format(project_estimated_type))
-
-    # Waits until the estimated billing value text field is ready for input
-    def wait_text_field_estimated_project_billing(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_text_field_estimated_project_billing)
-
-    # Returns the 'Estimated Project Billing' header element
-    def get_estimated_project_billing(self):
-        return self.driver.find_element(By.XPATH, self.select_estimated_project_billing)
-
-    # Returns the dropdown button to select billing type
-    def get_type_estimated_project_button(self):
-        return self.driver.find_element(By.XPATH, self.select_type_estimated_project_button)
-
-    # Returns a list of matching billing type option elements
-    def get_type_estimated_project(self, project_estimated_type):
-        return self.driver.find_elements(By.XPATH, self.select_type_estimated_project.format(project_estimated_type))
-
-    # Returns the input field element for billing value
-    def get_text_field_estimated_project_billing(self):
-        return self.driver.find_element(By.XPATH, self.select_text_field_estimated_project_billing)
-
-    # Clicks the 'Estimated Project Billing' collapsible filter section
-    def click_estimated_project_billing(self):
-        self.wait_estimated_project_billing()
-        self.get_estimated_project_billing().click()
-        self.logs.info("Estimated Project Button Clicked")
-
-    # Clicks the dropdown to show billing type options
-    def click_type_estimated_project_button(self):
-        self.wait_type_estimated_project_button()
-        self.get_type_estimated_project_button().click()
+    def type_estimated_project_button_click(self):
+        """Click the dropdown to choose the type."""
+        self.wait_for_clickability_of_element(By.XPATH, self.select_type_estimated_project_button).click()
         self.logs.info("Type Of Estimated Project Button Clicked")
 
-    # Selects the correct billing type option based on user input
-    def click_type_estimated_project(self, project_estimated_type):
-        self.wait_type_estimated_project(project_estimated_type)
-        for option in self.get_type_estimated_project(project_estimated_type):
+    def type_estimated_project_click(self, project_estimated_type):
+        """Select a specific type from the dropdown."""
+        self.wait_for_clickability_of_element(By.XPATH, self.select_type_estimated_project.format(project_estimated_type))
+        for option in self.driver.find_elements(By.XPATH, self.select_type_estimated_project.format(project_estimated_type)):
             if option.text.strip() == project_estimated_type:
                 option.click()
                 break
         self.logs.info("Estimated Project Type Clicked")
 
-    # Enters the estimated billing amount into the input field
-    def click_text_field_estimated_project_billing(self, text_field_estimated_project_billing):
-        self.wait_text_field_estimated_project_billing()
-        self.get_text_field_estimated_project_billing().send_keys(text_field_estimated_project_billing)
-        self.logs.info("Entered Total Project Billing Values")
+    def text_field_estimated_project_billing_input(self, text_field_estimated_project_billing):
+        """Enter the estimated project billing value."""
+        self.wait_for_clickability_of_element(By.XPATH, self.select_text_field_estimated_project_billing).send_keys(text_field_estimated_project_billing)
+        self.logs.info("Entered Estimated Project Billing Values")
 
-    # Full workflow for applying the Estimated Project Billing filter
+    # High-level flow
     def estimated_project_billing(self, project_estimated_type, text_field_estimated_project_billing):
-        # self.help.click_filter()  # Clicks global filter button (from Filters class)
-        self.click_estimated_project_billing()  # Expands the section
-        self.click_type_estimated_project_button()  # Opens dropdown
-        self.click_type_estimated_project(project_estimated_type)  # Selects type
-        self.click_text_field_estimated_project_billing(text_field_estimated_project_billing)  # Enters value
-        self.logs.info("Filtered Estimated Project Billing") # Final log entry for the flow
+        self.estimated_project_billing_click()
+        self.type_estimated_project_button_click()
+        self.type_estimated_project_click(project_estimated_type)
+        self.text_field_estimated_project_billing_input(text_field_estimated_project_billing)
+        self.logs.info("Filtered Estimated Project Billing")
 
 class Cancel_Filter(baseclass):
     # Logger instance initialized with INFO level for debugging and reporting
@@ -937,15 +717,11 @@ class Cancel_Filter(baseclass):
 
     select_cancel_button =  "//span[normalize-space()='playlist_remove']"
 
-    def wait_cancel(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_cancel_button)
-
-    def get_cancel(self):
-        return self.driver.find_element(By.XPATH, self.select_cancel_button)
-
     def click_cancel(self):
-        self.wait_cancel()
-        self.get_cancel().click()
+        return self.wait_for_clickability_of_element(By.XPATH, self.select_cancel_button)
+
+    def cancel_click(self):
+        self.click_cancel().click()
         self.logs.info("Cancel Filter Clicked")
 
 class Apply_Filter(baseclass):
@@ -962,17 +738,12 @@ class Apply_Filter(baseclass):
     filter_submit_button = "//button[@type='submit']"
 
     # Waits until the submit button becomes clickable
-    def wait_filter_submit_button(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.filter_submit_button)
-
-    # Returns the submit button WebElement
-    def get_filter_submit_button(self):
-        return self.driver.find_element(By.XPATH, self.filter_submit_button)
+    def click_filter_submit_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.filter_submit_button)
 
     # Performs the click action on the filter's submit button
     def click_apply_filter_button(self):
-        self.wait_filter_submit_button()  # Waits for button to be interactable
-        self.get_filter_submit_button().click()  # Clicks the button
+        self.click_filter_submit_button().click()  # Clicks the button
         self.logs.info("Filtered Project Type")  # Logs the action
 
 class Filters_Logic(baseclass):
@@ -1001,10 +772,13 @@ class Filters_Logic(baseclass):
     def filters_logic(self, type_order_name, text_order_name, type_client_name, text_client_name,  type_of_project, type_of_work, name_account_manager,
                       type_of_request, text_field_request, date_order_placed_at, date_tat, status_type, billing_type, project_total_type,
                       text_field_total_project_billing, project_estimated_type, text_field_estimated_project_billing):
+
+        self.filters.click_filter()
+
         if type_order_name or text_order_name:
             self.on.order_name(type_order_name, text_order_name)
         if type_client_name or text_client_name:
-            self.cn.client_name(type_order_name, text_client_name)
+            self.cn.client_name(type_client_name, text_client_name)
         if type_of_project:
             self.pt.project_type(type_of_project)
         if type_of_work:
@@ -1026,4 +800,3 @@ class Filters_Logic(baseclass):
         if project_estimated_type or text_field_estimated_project_billing:
             self.epb.estimated_project_billing(project_estimated_type, text_field_estimated_project_billing)
         self.af.click_apply_filter_button()
-
