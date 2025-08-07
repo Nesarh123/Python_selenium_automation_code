@@ -21,18 +21,13 @@ class Goto_Settings(baseclass):
     # ----- LOCATOR -----
     settings = "//span[@class='group-label-text tour-step-settings'][normalize-space() = 'Settings']"
 
-    def wait_settings(self):
+    def click_settings(self):
         """Wait for the settings window to be opened"""
         self.wait_for_clickability_of_element(By.XPATH, self.settings)
 
-    def get_settings(self):
-        """Get the settings window"""
-        return self.driver.find_element(By.XPATH, self.settings)
-
-    def click_settings(self):
+    def settings_click(self):
         """Click on the settings window"""
-        self.wait_settings()
-        self.get_settings().click()
+        self.click_settings().click()
         self.logs.info("Settings window opened")
 
 class Settings_Page(baseclass):
@@ -75,45 +70,28 @@ class Settings_Page(baseclass):
             select_gst = "//input[@id='gst']"
             select_pan = "//input[@id='pan']"
 
-            def wait_name(self):
+            def input_name(self):
                 """Wait for the name to be opened"""
-                self.wait_for_visibility_of_element(By.XPATH, self.select_name)
+                return self.wait_for_visibility_of_element(By.XPATH, self.select_name)
 
-            def wait_type(self):
+            def click_type(self):
                 """Wait for the type to be opened"""
-                self.wait_for_clickability_of_element(By.XPATH, self.select_type)
+                return self.wait_for_clickability_of_element(By.XPATH, self.select_type)
 
-            def wait_tan(self):
+            def input_tan(self):
                 """Wait for the tan to be opened"""
-                self.wait_for_visibility_of_element(By.XPATH, self.select_tan)
+                return self.wait_for_visibility_of_element(By.XPATH, self.select_tan)
 
-            def wait_gst(self):
+            def click_gst(self):
                 """Wait for the gst be opened"""
-                self.wait_for_clickability_of_element(By.XPATH, self.select_gst)
+                return self.wait_for_clickability_of_element(By.XPATH, self.select_gst)
 
-            def wait_pan(self):
+            def click_pan(self):
                 """Wait for the pan to be opened"""
-                self.wait_for_clickability_of_element(By.XPATH, self.select_pan)
+                return self.wait_for_clickability_of_element(By.XPATH, self.select_pan)
 
-            def get_name(self):
-                """Get the name"""
-                return self.driver.find_element(By.XPATH, self.select_name)
-
-            def get_type(self):
-                """Get the type"""
-                return self.driver.find_element(By.XPATH, self.select_type)
-
-            def get_tan(self):
-                """Get the tan"""
-                return self.driver.find_element(By.XPATH, self.select_tan)
-
-            def get_gst(self):
-                """Get the gst"""
-                return self.driver.find_element(By.XPATH, self.select_gst)
-
-            def get_pan(self):
-                """Get the pan"""
-                return self.driver.find_element(By.XPATH, self.select_pan)
+            def name_click(self):
+                self.
 
         class Linked_Marketplace(baseclass):
             def __init__(self, driver, logs):

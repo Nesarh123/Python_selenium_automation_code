@@ -18,75 +18,68 @@ class Login(baseclass):
         self.driver = driver
 
     # Locators for login-related web elements (in XPath)
-    login = "//div[@class='flex h-full items-center']"
+    login_button = "//div[@class='flex h-full items-center']"
     email = "//input[@id='username']"
     password = "//input[@id='password']"
     proceed = "//button[normalize-space()='Continue']"
     demo = "//button[@type = 'submit']//span[normalize-space() = '{}']"
 
     # Waits until the login element is clickable
-    def wait_login(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.login)
+    def click_login(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.login_button)
 
-    def get_click_login(self):
-        return self.driver.find_element(By.XPATH, self.login)
+    # Waits until the email input field is visible
+    def input_email(self):
+        return self.wait_for_visibility_of_element(By.XPATH, self.email)
 
-    def wait_email(self):
-        self.wait_for_visibility_of_element(By.XPATH, self.email)
+    # Waits until the password input field is visible
+    def input_password(self):
+        return self.wait_for_visibility_of_element(By.XPATH, self.password)
 
-    def get_email(self):
-        return self.driver.find_element(By.XPATH, self.email)
+    # Waits until the proceed button is clickable
+    def click_proceed(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.proceed)
 
-    def wait_password(self):
-        self.wait_for_visibility_of_element(By.XPATH, self.password)
+    # Waits until the organization (demo) button is clickable
+    def click_demo(self, org_name):
+        return self.wait_for_clickability_of_element(By.XPATH, self.demo.format(org_name))
 
-    def get_password(self):
-        return self.driver.find_element(By.XPATH, self.password)
-
-    def wait_proceed(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.proceed)
-
-    def get_proceed(self):
-        return self.driver.find_element(By.XPATH, self.proceed)
-
-    # Updated wait_demo to return the clickable element
-    def wait_demo(self, org_name):
-        self.wait_for_clickability_of_element(By.XPATH, self.demo.format(org_name))
-
-    def get_demo(self, org_name):
-        return self.driver.find_element(By.XPATH, self.demo.format(org_name))
-
-    # Complete login process using given username and password
-    def get_login(self, username, password, org_name):
-        self.wait_login()
-        self.get_click_login().click()
+    # Clicks the login button
+    def login_click(self):
+        self.click_login().click()
         self.logs.info("clicked on login")
 
-        self.wait_email()
-        self.get_email().send_keys(username)
+    # Enters the provided username in the email field
+    def email_input(self, username):
+        self.input_email().send_keys(username)
         self.logs.info("username entered")
 
-        self.wait_password()
-        self.get_password().send_keys(password)
+    # Enters the provided password in the password field
+    def password_input(self, password):
+        self.input_password().send_keys(password)
         self.logs.info("password entered")
 
-        self.wait_proceed()
-        self.get_proceed().click()
+    # Clicks the proceed button
+    def proceed_click(self):
+        self.click_proceed().click()
         self.logs.info("clicked on proceed")
 
+    # Clicks on the organization name (demo) button
+    def demo_click(self, org_name):
+        self.click_demo(org_name).click()
+        self.logs.info("clicked on demo")
+
+    # Complete login process using given username, password, and organization name
+    def login(self, username, password, org_name):
         try:
-            self.wait_demo(org_name)
-            self.get_demo(org_name).click()
-            self.logs.info("clicked on demo")
+            self.login_click()
+            self.email_input(username)
+            self.password_input(password)
+            self.proceed_click()
+            self.demo_click(org_name)
+            self.logs.info("Login Successful")
         except StaleElementReferenceException:
             self.logs.warning("StaleElementReferenceException: Retrying demo button click...")
             time.sleep(1)
-            self.wait_demo(org_name)
-            self.get_demo(org_name).click()
+            self.demo_click(org_name)
             self.logs.info("Retried and clicked on demo")
-
-
-
-
-
-
