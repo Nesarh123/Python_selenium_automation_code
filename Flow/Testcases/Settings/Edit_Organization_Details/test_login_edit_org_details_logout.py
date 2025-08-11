@@ -4,7 +4,7 @@ import pytest
 
 # Importing Page Object Model (POM) classes for each page/screen
 from Flow.Pages.Login_Page import Login  # Handles login functionality
-from Flow.Pages.Settings_Page import Settings_Page  # Handles everything in the Home Page
+from Flow.Pages.Settings_Page import Personal_And_Organizations  # Handles everything in the Home Page
 from Flow.Pages.Home_Page import Logout
 
 
@@ -32,7 +32,7 @@ class TestCase_delete_order:
         time.sleep(5)  # Wait for dashboard to load after login
 
         #Step 2: Invite the user
-        self.invite = Settings_Page.Organization_Page.Teams(self.driver, utils.logger())
+        self.invite = Personal_And_Organizations.Organization_Page.Teams(self.driver, utils.logger())
         self.invite.invite_user_to_organization(email, google_or_email, user_role)
 
         # Step 3: Logout of the application

@@ -41,12 +41,12 @@ class TestCase:
 
         # Step 1: Login to the application
         self.lp = Login(self.driver)
-        self.lp.get_login(username, password, org_name)
+        self.lp.login(username, password, org_name)
         time.sleep(5)  # Wait for dashboard to load after login
 
         # Step 2: Click "Add Order" button
         self.add = Order(self.driver)
-        self.add.click_add_order()
+        self.add.add_order_click()
         time.sleep(5)  # Wait for Add Order form to load
 
         # Step 3: Fill out and submit order creation form
