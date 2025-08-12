@@ -64,7 +64,7 @@ class Edit_Single_View(baseclass):
     def edit_single_view(self):
         """Navigate to SKU Grid View and open it in edit mode."""
         try:
-            self.help.click_single_view()  # Switch to Single View first
+            self.help.single_view_click()  # Switch to Single View first
             self.click_edit().click()      # Click Edit button
             self.logs.info("Opened the SKU Grid View in edit mode.")
         except Exception as e:
@@ -416,7 +416,7 @@ class Single_Viewer(baseclass):
 
             # XPath locators for Add-Ons dropdown and its options
             select_add_ons = "//div[@id='Add-Ons']//span[@class='ant-select-selection-wrap']"
-            select_add_ons_type = "//div[contains(text(),'{}')]"
+            select_add_ons_type = "//div[contains(normalize-space(text()),'{}')]"
 
             # Wait until the Add-Ons dropdown is clickable
             def click_add_ons(self):
@@ -632,8 +632,7 @@ class Single_Viewer(baseclass):
             # Wait until a specific Bottom Pattern option is clickable
             def click_bottom_pattern_options(self, bottom_pattern_options):
                 return self.wait_for_clickability_of_element(
-                    By.XPATH, self.select_bottom_pattern_options.format(bottom_pattern_options)
-                )
+                    By.XPATH, self.select_bottom_pattern_options.format(bottom_pattern_options))
 
             # Click to open the Bottom Pattern dropdown
             def bottom_pattern_click(self):
@@ -730,7 +729,36 @@ class Single_Viewer(baseclass):
                     self.logs.error(f"Error occurred while adding body or garment size. Error: {e}")
                     raise
 
-        # Handles entering "Gender" value in a text area within Single Viewer
+        # Nested class to handle entering "Brand Name" value in a text area within Single Viewer
+        class Brand_Name(baseclass):
+            def __init__(self, driver, logs):
+                super().__init__(driver)  # Initialize baseclass with driver
+                self.driver = driver  # Store WebDriver instance
+                self.logs = logs  # Store logger instance
+
+            # XPath locator for the Gender text area
+            select_brand_name = "//div[@id='brandName']//child::textarea"
+
+            # Wait until the text area is visible
+            def click_brand_name(self):
+                return self.wait_for_visibility_of_element(By.XPATH, self.select_brand_name)
+
+            # Main method to clear and enter new Brand Name value
+            def brand_name(self, brand_name):
+                try:
+                    text_area = self.click_brand_name()
+                    # Clear existing text
+                    text_area.send_keys(Keys.CONTROL + "a")
+                    text_area.send_keys(Keys.DELETE)
+                    # Enter new gender
+                    text_area.send_keys(brand_name)
+                    self.logs.info("Brand name was added successfully")
+                except Exception as e:
+                    self.logs.error(f"Error occurred while adding brand name. Error: {e}")
+                    raise
+
+
+        # Nested class to handle entering "Gender" value in a text area within Single Viewer
         class Gender(baseclass):
             def __init__(self, driver, logs):
                 super().__init__(driver)   # Initialize baseclass with driver
@@ -842,61 +870,59 @@ class Single_Viewer(baseclass):
                     self.logs.error(f"Error occurred while adding price. Error: {e}")
                     raise
 
-# Handles editing all mandatory attributes in the Single Viewer page
-class Edit_Mandatory_Attributes(baseclass):
-    def __init__(self, driver, logs):
-        super().__init__(driver)  # Initialize baseclass with driver
-        self.driver = driver  # Store WebDriver instance
-        self.logs = logs  # Store logger instance
-        self.edit = Edit_Single_View(driver)  # Instance to trigger edit mode in Single Viewer
+    # Handles editing all mandatory attributes in the Single Viewer page
+        class Edit_Mandatory_Attributes(baseclass):
+            def __init__(self, driver, logs):
+                super().__init__(driver)  # Initialize baseclass with driver
+                self.driver = driver  # Store WebDriver instance
+                self.logs = logs  # Store logger instance
+                self.edit = Edit_Single_View(driver)  # Instance to trigger edit mode in Single Viewer
 
-        # List of all mandatory attribute names as defined in the application
-        mandatory_attributes = [ "description", "style_note", "material_and_core", "size_and_fit", "product_display_name", "list_view_name", "comments", "product_name",
+                # List of all mandatory attribute names as defined in the application
+                mandatory_attributes = [ "description", "style_note", "material_and_core", "size_and_fit", "product_display_name", "list_view_name", "comments", "product_name",
                                      "occasion", "sleeve_length", "neck", "add_ons", "top_fabric", "bottom_fabric", "bottom_type", "top_type", "bottom_pattern", "top_pattern",
                                      "body_or_garment_size", "brand_name", "gender", "usage", "quantity", "price"]
 
-        # Dynamically create and attach each attribute's class instance to this object
-        for attribute in mandatory_attributes:
-            words = attribute.split("_")  # Split by underscore (e.g., "style_note" → ["style", "note"])
-            capitalized_words = [word.capitalize() for word in words]  # Capitalize each word
-            class_name = "_".join(capitalized_words)  # Join into PascalCase with underscores (e.g., "Style_Note")
+                # Dynamically create and attach each attribute's class instance to this object
+                for attribute in mandatory_attributes:
+                    words = attribute.split("_")  # Split by underscore (e.g., "style_note" → ["style", "note"])
+                    capitalized_words = [word.capitalize() for word in words]  # Capitalize each word
+                    class_name = "_".join(capitalized_words)  # Join into PascalCase with underscores (e.g., "Style_Note")
 
-        # Get class reference from Single_Viewer.Mandatory_Attributes and create its instance
-            class_ref = getattr(Single_Viewer.Mandatory_Attributes, class_name)
-            setattr(self, attribute, class_ref(driver, logs))  # Assign instance to self
+                # Get class reference from Single_Viewer.Mandatory_Attributes and create its instance
+                    class_ref = getattr(Single_Viewer.Mandatory_Attributes, class_name)
+                    setattr(self, attribute, class_ref(driver, logs))  # Assign instance to self
 
-    # Edits all mandatory attributes sequentially
-    def edit_mandatory_attributes(self, description, style_note, material_and_core, size_and_fit, product_display_name, list_view_name, comments, product_name,
+            # Edits all mandatory attributes sequentially
+            def edit_mandatory_attributes(self, description, style_note, material_and_core, size_and_fit, product_display_name, list_view_name, comments, product_name,
                                                   occasion_type, sleeve_length_type, neck_type, add_ons_type, top_fabric_type, bottom_fabric_type, bottom_type_options,
                                                   top_type_options, bottom_pattern_options, top_pattern_options, body_or_garment_size, brand_name, gender, usage, quantity, price):
 
-        self.edit.edit_single_view()  # Switch Single Viewer into edit mode
-
-        # Fill in each attribute's value
-        self.description.description(description)
-        self.style_note.style_note(style_note)
-        self.material_and_core.material_and_core(material_and_core)
-        self.size_and_fit.size_and_fit(size_and_fit)
-        self.product_display_name.product_display_name(product_display_name)
-        self.list_view_name.list_view_name(list_view_name)
-        self.comments.comments(comments)
-        self.product_name.product_name(product_name)
-        self.occasion.occasion(occasion_type)
-        self.sleeve_length.sleeve_length(sleeve_length_type)
-        self.neck.neck(neck_type)
-        self.add_ons.add_ons(add_ons_type)
-        self.top_fabric.top_fabric(top_fabric_type)
-        self.bottom_fabric.bottom_fabric(bottom_fabric_type)
-        self.bottom_type.bottom_type(bottom_type_options)
-        self.top_type.top_type(top_type_options)
-        self.bottom_pattern.bottom_pattern(bottom_pattern_options)
-        self.top_pattern.top_pattern(top_pattern_options)
-        self.body_or_garment_size.body_or_garment_size(body_or_garment_size)
-        self.brand_name.brand_name(brand_name)
-        self.gender.gender(gender)
-        self.usage.usage(usage)
-        self.quantity.quantity(quantity)
-        self.price.price(price)
+                # Fill in each attribute's value
+                self.description.description(description)
+                self.style_note.style_note(style_note)
+                self.material_and_core.material_and_core(material_and_core)
+                self.size_and_fit.size_and_fit(size_and_fit)
+                self.product_display_name.product_display_name(product_display_name)
+                self.list_view_name.list_view_name(list_view_name)
+                self.comments.comments(comments)
+                self.product_name.product_name(product_name)
+                self.occasion.occasion(occasion_type)
+                self.sleeve_length.sleeve_length(sleeve_length_type)
+                self.neck.neck(neck_type)
+                self.add_ons.add_ons(add_ons_type)
+                self.top_fabric.top_fabric(top_fabric_type)
+                self.bottom_fabric.bottom_fabric(bottom_fabric_type)
+                self.bottom_type.bottom_type(bottom_type_options)
+                self.top_type.top_type(top_type_options)
+                self.bottom_pattern.bottom_pattern(bottom_pattern_options)
+                self.top_pattern.top_pattern(top_pattern_options)
+                self.body_or_garment_size.body_or_garment_size(body_or_garment_size)
+                self.brand_name.brand_name(brand_name)
+                self.gender.gender(gender)
+                self.usage.usage(usage)
+                self.quantity.quantity(quantity)
+                self.price.price(price)
 
     class Optional_Attributes(baseclass):
 
@@ -1130,7 +1156,6 @@ class Edit_Mandatory_Attributes(baseclass):
 
             # Main method: edits all optional attributes with given values
             def edit_optional_attributes(self, bottom_closure_options, wash_care, sustainable, character, multipack_set_options, discount):
-                self.edit.edit_single_view()
                 self.bottom_closure.bottom_closure(bottom_closure_options)
                 self.wash_care.wash_care(wash_care)
                 self.sustainable.sustainable(sustainable)

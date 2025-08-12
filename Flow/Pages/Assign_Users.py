@@ -61,7 +61,7 @@ class Assignee(baseclass):
         return self.wait_for_clickability_of_element(By.XPATH, self.date)
 
     def click_bulk_assign_button(self):
-        return self.wait_for_clickability_of_element(By.XPATH, self.bulk_assign_button)
+        return self.wait_for_visibility_of_element(By.XPATH, self.bulk_assign_button)
 
     def click_roles(self):
         return self.wait_for_presence_of_all_elements(By.XPATH, self.roles) or []
@@ -185,7 +185,7 @@ class Assignee(baseclass):
         self.enter_number_of_tasks(number_of_tasks)
         self.editor(role, role_assignee_user)
         self.user_tat(role_tat, specific_date)
-        self.click_bulk_assign()
+        self.click_bulk_assign_submit()
         self.click_sku_viewer().click()
 
     # Individual Assign Flow
