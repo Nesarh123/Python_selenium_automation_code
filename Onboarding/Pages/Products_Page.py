@@ -28,34 +28,23 @@ class Organization(baseclass):
     select_organization = "//span[contains(@class, 'ant-typography')][normalize-space() = '{}']"
 
     # Wait Methods
-    def wait_organization_for_marketplace_view(self):
-        """Wait until the marketplace organization dropdown is clickable."""
-        self.wait_for_clickability_of_element(By.XPATH, self.select_organization_for_marketplace_view)
-
-    def wait_organization(self, organization):
-        """Wait until the specific organization option is clickable."""
-        self.wait_for_clickability_of_element(By.XPATH, self.select_organization.format(organization))
-
-    # Getter Methods
-    def get_organization_for_marketplace_view(self):
-        """Get the marketplace organization dropdown WebElement."""
-        return self.driver.find_element(By.XPATH, self.select_organization_for_marketplace_view)
-
-    def get_organization(self, organization):
-        """Get all WebElements matching the given organization name."""
-        return self.driver.find_elements(By.XPATH, self.select_organization.format(organization))
-
-    # Click Methods
     def click_organization_for_marketplace_view(self):
-        """Click the marketplace organization dropdown."""
-        self.wait_organization_for_marketplace_view()  # Ensure it's clickable
-        self.get_organization_for_marketplace_view().click()
-        self.logs.info("Select organization for marketplace view clicked")
+        """Wait until the marketplace organization dropdown is clickable."""
+        return self.wait_for_clickability_of_element(By.XPATH, self.select_organization_for_marketplace_view)
 
     def click_organization(self, organization):
+        """Wait until the specific organization option is clickable."""
+        return self.wait_for_clickability_of_element(By.XPATH, self.select_organization.format(organization))
+
+    # Click Methods
+    def organization_for_marketplace_view_click(self):
+        """Click the marketplace organization dropdown."""
+        self.click_organization_for_marketplace_view().click()
+        self.logs.info("Select organization for marketplace view clicked")
+
+    def organization_click(self, organization):
         """Click on the specified organization name from the dropdown list."""
-        self.wait_organization(organization)  # Ensure the organization is clickable
-        for org in self.get_organization(organization):
+        for org in self.click_organization(organization):
             if org.text == organization:  # Match exact text before clicking
                 org.click()
         self.logs.info("Organization is selected")
@@ -67,8 +56,8 @@ class Organization(baseclass):
         Combines dropdown click and organization selection.
         """
         try:
-            self.click_organization_for_marketplace_view()
-            self.click_organization(organization)
+            self.organization_for_marketplace_view_click()
+            self.organization_click(organization)
             self.logs.info("In the particular organization view")
         except Exception as e:
             self.logs.error(f"Unable to click organization for: {e}")
@@ -87,23 +76,28 @@ class View_Selection(baseclass):
     select_view_button = "(//span[@class = 'ant-select-selection-item'])[2]"
     select_view = "//div[@class = 'ant-select-item-option-content']//span[contains(text(),'{}')]"
 
-    def wait_view_button(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_view_button)
-
-    def wait_view(self, view):
-        self.wait_for_clickability_of_element(By.XPATH, self.select_view.format(view))
-
-    def get_view_button(self):
-        return self.driver.find_element(By.XPATH, self.select_view_button)
-
-    def get_view(self, view):
-        return self.driver.find_elements(By.XPATH, self.select_view.format(view))
-
     def click_view_button(self):
-        self.wait_view_button()
-        self.get_view_button().click()
+        return self.wait_for_clickability_of_element(By.XPATH, self.select_view_button)
+
+    def click_view(self, view):
+        return self.wait_for_visibility_of_all_elements(By.XPATH, self.select_view.format(view))
+
+    def view_button_click(self):
+        self.click_view_button().click()
         self.logs.info("View button clicked")
 
+    def view_click(self, view):
+        self.click_view(view).click()
+        self.logs.info("View clicked")
+
+    def view(self, view):
+        try:
+            self.view_button_click()
+            self.view_click(view)
+            self.logs.info("View Selected")
+        except Exception as e:
+            self.logs.error(f"Unable to select view : {e}")
+            raise
 
 class Visible_Columns_Filter(baseclass):
     # Initializing the logger for this class with INFO level
@@ -117,121 +111,99 @@ class Visible_Columns_Filter(baseclass):
 
     cancel_button = "//span[normalize-space()='Visible Columns']"
 
-    def wait_cancel_button(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.cancel_button)
-
-    def get_cancel_button(self):
-        return self.driver.find_element(By.XPATH, self.cancel_button)
-
     def click_cancel_button(self):
-        self.wait_cancel_button()
-        self.actions.move_to_element(self.get_cancel_button()).perform()
-        self.wait_cancel_button()
-        self.actions.click(self.get_cancel_button()).perform()
+        return self.wait_for_clickability_of_element(By.XPATH, self.cancel_button)
 
-class Product_Table(baseclass):
-    # Initializing the logger for this class with INFO level
-    logs = utils.logger(loglevel=logging.INFO)
-
-    # Constructor to initialize the WebDriver instance
-    def __init__(self, driver):
-        super().__init__(driver)
-        self.driver = driver
-        self.actions = ActionChains(self.driver)
-        self.help = Visible_Columns_Filter(self.driver)
-
-    variant_id = "//div[@class='rg-pane rg-pane-center-middle']//span[normalize-space() = '{}']"
-    checkboxes_list = "//div[contains(@class,'rg-cell rg-checkboxCell-cell')]"
-    publish_to_marketplace_button = "//div[contains(@class,'rg-cell rg-checkboxCell-cell')]"
-    marketplace_button = "//span[normalize-space()='{}']"
-    market_place = "//div[@class='ant-modal-mask']"
-    confirm_button = "//span[normalize-space()='Confirm']"
-    proceed_confirmation_button = "//span[normalize-space()='YES']"
-
-    def wait_variant_id(self, id_variant):
-        self.wait_for_clickability_of_element(By.XPATH, self.variant_id.format(id_variant))
-
-    def wait_checkboxes_list(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.checkboxes_list)
-
-    def wait_publish_to_marketplace_button(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.publish_to_marketplace_button)
-
-    def wait_marketplace_button(self, marketplace):
-        self.wait_for_clickability_of_element(By.XPATH, self.marketplace_button.format(marketplace))
-
-    def wait_market_place(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.market_place)
-
-    def wait_confirm_button(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.confirm_button)
-
-    def wait_proceed_confirmation_button(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.proceed_confirmation_button)
-
-    def get_variant_id(self, id_variant):
-        return self.driver.find_element(By.XPATH, self.variant_id.format(id_variant))
-
-    def get_checkboxes_list(self):
-        return self.driver.find_elements(By.XPATH, self.checkboxes_list)
-
-    def get_publish_to_marketplace_button(self):
-        return self.driver.find_element(By.XPATH, self.publish_to_marketplace_button)
-
-    def get_marketplace_button(self, marketplace):
-        return self.driver.find_element(By.XPATH, self.marketplace_button.format(marketplace))
-
-    def get_market_place(self):
-        return self.driver.find_element(By.XPATH, self.market_place)
-
-    def get_confirm_button(self):
-        return self.driver.find_element(By.XPATH, self.confirm_button)
-
-    def get_proceed_confirmation_button(self):
-        return self.driver.find_element(By.XPATH, self.proceed_confirmation_button)
-
-    def click_checkbox(self, id_variant):
-        self.wait_variant_id(id_variant)
-        for checkbox in self.get_checkboxes_list():
-            if self.get_variant_id(id_variant).text.strip() == str(id_variant):
-                checkbox.click()
-                break
-        self.logs.info("Checkbox is clicked")
-
-    def click_publish_to_marketplace_button(self):
-        self.wait_publish_to_marketplace_button()
-        self.get_publish_to_marketplace_button().click()
-        self.logs.info("Publish to marketplace button is clicked")
-
-    def click_marketplace_button(self, marketplace):
+    def cancel_button_click(self):
         try:
-            self.wait_marketplace_button(marketplace)
-            option = self.get_marketplace_button(marketplace)
-            self.driver.execute_script("arguments[0].scrollIntoView(true);", option)
-            option.click()
-            self.logs.info(f"Marketplace '{marketplace}' selected")
+            element = self.click_cancel_button()  # Get the element once
+            self.actions.move_to_element(element).click(element).perform()
+            self.logs.info("The visible columns are cleared")
         except Exception as e:
-            self.logs.error(f"Could not select marketplace '{marketplace}': {e}")
+            self.logs.error(f"Unable to clear visible columns: {e}")
             raise
 
-    def click_confirm_button(self):
-        self.wait_confirm_button()
-        self.get_confirm_button().click()
-        self.logs.info("Confirm button is clicked")
+class Product_Table(baseclass):
 
-    def click_proceed_confirmation_button(self):
-        self.wait_proceed_confirmation_button()
-        self.get_proceed_confirmation_button().click()
-        self.logs.info("Proceed confirmation button is clicked")
+    class Publish_To_Marketplace(baseclass):
+        # Initializing the logger for this class with INFO level
+        logs = utils.logger(loglevel=logging.INFO)
 
-    def publish_to_marketplace(self, variant, marketplace):
-        self.help.click_cancel_button()
-        self.click_checkbox(variant)
-        self.click_publish_to_marketplace_button()
-        self.click_marketplace_button(marketplace)
-        self.click_confirm_button()
-        self.click_proceed_confirmation_button()
-        self.logs.info("Marketplace is selected")
+        # Constructor to initialize the WebDriver instance
+        def __init__(self, driver):
+            super().__init__(driver)
+            self.driver = driver
+            self.actions = ActionChains(self.driver)
+            self.help = View_Selection(self.driver)
+
+
+        select_cell_value = "(//span[normalize-space()='{}']/preceding::span[normalize-space()='{}'])"
+        checkboxes_list = "//div[contains(@class,'rg-cell rg-checkboxCell-cell')]"
+        publish_to_marketplace_button = "//div[contains(@class,'rg-cell rg-checkboxCell-cell')]"
+        marketplace_button = "//span[normalize-space()='{}']"
+        market_place = "//div[@class='ant-modal-mask']"
+        confirm_button = "//span[normalize-space()='Confirm']"
+        proceed_confirmation_button = "//span[normalize-space()='YES']"
+
+        def view_cell_value(self, column_name, id_variant):
+            return self.wait_for_visibility_of_element(By.XPATH, self.select_cell_value.format(column_name, id_variant))
+
+        def click_checkboxes_list(self):
+            return self.wait_for_visibility_of_all_elements(By.XPATH, self.checkboxes_list)
+
+        def click_publish_to_marketplace_button(self):
+            return self.wait_for_clickability_of_element(By.XPATH, self.publish_to_marketplace_button)
+
+        def click_marketplace_button(self, marketplace):
+            return self.wait_for_clickability_of_element(By.XPATH, self.marketplace_button.format(marketplace))
+
+        def click_market_place(self):
+            return self.wait_for_visibility_of_all_elements(By.XPATH, self.market_place)
+
+        def click_confirm_button(self):
+            return self.wait_for_clickability_of_element(By.XPATH, self.confirm_button)
+
+        def click_proceed_confirmation_button(self):
+            return self.wait_for_clickability_of_element(By.XPATH, self.proceed_confirmation_button)
+
+        def checkbox_click(self, column_name, id_variant):
+            for checkbox in self.click_checkboxes_list():
+                if self.view_cell_value(column_name, id_variant).text.strip() == str(column_name, id_variant):
+                    checkbox.click()
+                    break
+            self.logs.info("Checkbox is clicked")
+
+        def publish_to_marketplace_button_click(self):
+            self.click_publish_to_marketplace_button().click()
+            self.logs.info("Publish to marketplace button is clicked")
+
+        def marketplace_button_click(self, marketplace):
+            try:
+                for option in self.click_marketplace_button(marketplace):
+                    if option.text.strip() == str(marketplace):
+                        self.driver.execute_script("arguments[0].scrollIntoView(true);", option)
+                        option.click()
+                    self.logs.info(f"Marketplace '{marketplace}' selected")
+            except Exception as e:
+                self.logs.error(f"Could not select marketplace '{marketplace}': {e}")
+                raise
+
+        def confirm_button_click(self):
+            self.click_confirm_button().click()
+            self.logs.info("Confirm button is clicked")
+
+        def proceed_confirmation_button_click(self):
+            self.click_proceed_confirmation_button().click()
+            self.logs.info("Proceed confirmation button is clicked")
+
+        def publish_to_marketplace(self, view, column_header, variant, marketplace):
+            self.help.view(view)
+            self.checkbox_click(column_header, variant)
+            self.publish_to_marketplace_button_click()
+            self.marketplace_button_click(marketplace)
+            self.confirm_button_click()
+            self.proceed_confirmation_button_click()
+            self.logs.info("Marketplace is selected")
 
 
 

@@ -17,10 +17,9 @@ result_data = utils.get_test_data("Publish_To_Marketplace")
 @pytest.mark.usefixtures("setup")
 
 class TestCase_Onboard:
-    @pytest.mark.parametrize(
-        ("username", "password", "org_name", "variant", "marketplace"), result_data)
+    @pytest.mark.parametrize(("username", "password", "org_name", "view", "column_header", "variant", "marketplace"), result_data)
 
-    def test_marketplace(self, username, password, org_name, variant, marketplace):
+    def test_marketplace(self, username, password, org_name, view, column_header, variant, marketplace):
 
         # Step 1: Login to the application
         self.lp = Login(self.driver)
@@ -33,6 +32,6 @@ class TestCase_Onboard:
         time.sleep(5)  # Wait for dashboard to load after clicking on the dashboard
 
         # Step 3: Click on the cancel button
-        self.prod = Product_Table(self.driver)
-        self.prod.publish_to_marketplace(variant, marketplace)
+        self.prod = Product_Table.Publish_To_Marketplace(self.driver)
+        self.prod.publish_to_marketplace(view, column_header, variant, marketplace)
         time.sleep(5)

@@ -19,17 +19,12 @@ class Onboard_Click(baseclass):
     onboard_button = "//span[@class='group-label-text tour-step-onboard']"
 
     # Waits until the onboard button is clickable
-    def wait_onboard_button(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.onboard_button)
-
-    # Returns the onboard button web element
-    def get_onboard_button(self):
-        return self.driver.find_element(By.XPATH, self.onboard_button)
+    def click_onboard_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.onboard_button)
 
     # Performs the click action on the onboard button
-    def click_onboard_button(self):
-        self.wait_onboard_button()
-        self.get_onboard_button().click()
+    def onboard_button_click(self):
+        self.click_onboard_button().click()
         self.logs.info("Onboard Button Clicked")
 
 # Product class handles interaction with the Products section
@@ -48,23 +43,18 @@ class Product(baseclass):
     product_button = "//span[normalize-space()='Products']"
 
     # Waits until the product button is clickable
-    def wait_product_button(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.product_button)
-
-    # Returns the product button web element
-    def get_product_button(self):
-        return self.driver.find_element(By.XPATH, self.product_button)
+    def click_product_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.product_button)
 
     # Clicks the product button
-    def click_product_button(self):
-        self.wait_product_button()
-        self.get_product_button().click()
+    def product_button_click(self):
+        self.click_product_button().click()
         self.logs.info("Product Button Clicked")
 
     # Executes the flow: Click onboard, then product
     def product(self):
-        self.help.click_onboard_button()
-        self.click_product_button()
+        self.help.onboard_button_click()
+        self.product_button_click()
         self.logs.info("Directed to Product Page")
 
 # Taxonomies class handles interaction with the Taxonomies section
@@ -83,23 +73,18 @@ class Taxonomies(baseclass):
     taxonomies_button = "//span[normalize-space()='Taxonomies']"
 
     # Waits until the taxonomies button is clickable
-    def wait_taxonomies_button(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.taxonomies_button)
-
-    # Returns the taxonomies button web element
-    def get_taxonomies_button(self):
-        return self.driver.find_element(By.XPATH, self.taxonomies_button)
+    def click_taxonomies_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.taxonomies_button)
 
     # Clicks the taxonomies button
-    def click_taxonomies_button(self):
-        self.wait_taxonomies_button()
-        self.get_taxonomies_button().click()
+    def taxonomies_button_click(self):
+        self.click_taxonomies_button().click()
         self.logs.info("Taxonomies Button Clicked")
 
     # Executes the flow: Click onboard, then taxonomies
     def taxonomies(self):
-        self.help.click_onboard_button()
-        self.click_taxonomies_button()
+        self.help.onboard_button_click()
+        self.taxonomies_button_click()
         self.logs.info("Directed to taxonomies page")
 
 # Dashboard class handles interaction with the Dashboard section
@@ -118,23 +103,18 @@ class Dashboard(baseclass):
     dashboard_button = "//a[contains(@href,'/pim/dashboard')]//span[@class='sidebar-menu-label'][normalize-space()='Dashboard']"
 
     # Waits until the dashboard button is clickable
-    def wait_dashboard_button(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.dashboard_button)
-
-    # Returns the dashboard button web element
-    def get_dashboard_button(self):
-        return self.driver.find_element(By.XPATH, self.dashboard_button)
+    def click_dashboard_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.dashboard_button)
 
     # Clicks the dashboard button
-    def click_dashboard(self):
-        self.wait_dashboard_button()
-        self.get_dashboard_button().click()
+    def dashboard_click(self):
+        self.click_dashboard_button().click()
         self.logs.info("Dashboard Button Clicked")
 
     # Executes the flow: Click onboard, then dashboard
     def dashboard(self):
-        self.help.click_onboard_button()
-        self.click_dashboard()
+        self.help.onboard_button_click()
+        self.dashboard_click()
         self.logs.info("Directed to dashboard page")
 
 class Logout(baseclass):
@@ -151,35 +131,25 @@ class Logout(baseclass):
     logout_button = "//span[contains(text(),'Logout')]"  # Logout menu item
 
     # Wait until the profile button is clickable
-    def wait_profile_button(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.profile_button)
+    def click_profile_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.profile_button)  # Added return so .click() works
 
     # Wait until the logout button is clickable
-    def wait_logout_button(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.logout_button)
-
-    # Get the profile button element after waiting for it to be clickable
-    def get_profile_button(self):
-        return self.wait_for_clickability_of_element(By.XPATH, self.profile_button)
-
-    # Get the logout button element after waiting for it to be clickable
-    def get_logout_button(self):
-        return self.wait_for_clickability_of_element(By.XPATH, self.logout_button)
+    def click_logout_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.logout_button)  # Added return so .click() works
 
     # Click the profile button to reveal the logout option
-    def click_profile_button(self):
-        self.wait_profile_button()
-        self.get_profile_button().click()
+    def profile_button_click(self):
+        self.click_profile_button().click()  # Now works because click_profile_button() returns an element
         self.logs.info("Profile Button Clicked")
 
     # Click the logout button to initiate logout
-    def click_logout_button(self):
-        self.wait_logout_button()
-        self.get_logout_button().click()
+    def logout_button_click(self):
+        self.click_logout_button().click()  # Now works because click_logout_button() returns an element
         self.logs.info("Logout Button Clicked")
 
     # High-level method to perform the logout operation end-to-end
     def logout(self):
-        self.click_profile_button()       # Step 1: Open the profile dropdown
-        self.click_logout_button()        # Step 2: Click the logout option
+        self.profile_button_click()       # Step 1: Open the profile dropdown
+        self.logout_button_click()        # Step 2: Click the logout option
         self.logs.info("User Logged Out Successfully")  # Log successful logout

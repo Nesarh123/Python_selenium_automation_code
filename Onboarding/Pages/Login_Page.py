@@ -26,70 +26,58 @@ class Login(baseclass):
     homepage_screen = "//div[@class='orders-home-container']"
 
     # Waits until the login element is clickable
-    def wait_login(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.login)
+    def click_login(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.login)  # Added return so .click() works
 
-    def get_click_login(self):
-        return self.driver.find_element(By.XPATH, self.login)
+    def input_email(self):
+        return self.wait_for_visibility_of_element(By.XPATH, self.email)  # Added return so .send_keys() works
 
-    def wait_email(self):
-        self.wait_for_visibility_of_element(By.XPATH, self.email)
+    def input_password(self):
+        return self.wait_for_visibility_of_element(By.XPATH, self.password)  # Added return so .send_keys() works
 
-    def get_email(self):
-        return self.driver.find_element(By.XPATH, self.email)
+    def click_proceed(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.proceed)  # Added return so .click() works
 
-    def wait_password(self):
-        self.wait_for_visibility_of_element(By.XPATH, self.password)
+    def click_demo(self, org_name):
+        return self.wait_for_clickability_of_element(By.XPATH,
+                                                     self.demo.format(org_name))  # Added return so .click() works
 
-    def get_password(self):
-        return self.driver.find_element(By.XPATH, self.password)
+    def assert_homescreen(self):
+        return self.wait_for_presence_of_element(By.XPATH,
+                                                 self.homepage_screen)  # Added return so .is_displayed() works
 
-    def wait_proceed(self):
-        self.wait_for_clickability_of_element(By.XPATH, self.proceed)
+    def login_click(self):
+        self.click_login().click()
+        self.logs.info("clicked on login")
 
-    def wait_demo(self, org_name):
-        self.wait_for_clickability_of_element(By.XPATH, self.demo.format(org_name))
+    def email_input(self, username):
+        self.input_email().send_keys(username)
+        self.logs.info("username entered")
 
-    def wait_homescreen(self):
-        self.wait_for_presence_of_element(By.XPATH, self.homepage_screen)
+    def password_input(self, password):
+        self.input_password().send_keys(password)
+        self.logs.info("password entered")
 
-    def get_demo(self, org_name):
-        return self.driver.find_element(By.XPATH, self.demo.format(org_name))
+    def proceed_click(self):
+        self.click_proceed().click()
+        self.logs.info("clicked on proceed")
 
-    def get_proceed(self):
-        return self.driver.find_element(By.XPATH, self.proceed)
-
-    def get_homescreen(self):
-        return self.driver.find_element(By.XPATH, self.homepage_screen)
+    def demo_click(self, org_name):
+        self.click_demo(org_name).click()
+        self.logs.info("clicked on demo")
 
     # Complete login process using given username and password
     def perform_login(self, username, password, org_name):
-        self.wait_login()
-        self.get_click_login().click()
-        self.logs.info("clicked on login")
-
-        self.wait_email()
-        self.get_email().send_keys(username)
-        self.logs.info("username entered")
-
-        self.wait_password()
-        self.get_password().send_keys(password)
-        self.logs.info("password entered")
-
-        self.wait_proceed()
-        self.get_proceed().click()
-        self.logs.info("clicked on proceed")
-
+        self.login_click()
+        self.email_input(username)
+        self.password_input(password)
+        self.proceed_click()
         try:
-            self.wait_demo(org_name)
-            self.get_demo(org_name).click()
-            self.logs.info("clicked on demo")
+            self.demo_click(org_name)
         except StaleElementReferenceException:
+            # Handles case where DOM changes before interaction (common in dynamic pages)
             self.logs.warning("StaleElementReferenceException: Retrying demo button click...")
-            time.sleep(1)
-            self.wait_demo(org_name)
-            self.get_demo(org_name).click()
+            time.sleep(1)  # Added small delay before retry to ensure element is reloaded
+            self.demo_click(org_name)
             self.logs.info("Retried and clicked on demo")
-
-        self.wait_homescreen()
-        assert self.get_homescreen().is_displayed()
+        assert self.assert_homescreen().is_displayed()  # Ensures login success before proceeding

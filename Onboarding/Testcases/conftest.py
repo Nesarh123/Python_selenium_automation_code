@@ -77,4 +77,4 @@ def pytest_runtest_makereport(item):
 # Custom HTML report title
 # ----------------------------
 def pytest_html_report_title(report):
-    report.title = "Rubick_Flow_Report"
+    report.title = "Rubick_Onboard_Report"
