@@ -5,7 +5,7 @@ import pytest
 # Importing Page Object Model (POM) classes for each page/screen
 from Onboarding.Pages.Login_Page import Login
 from Onboarding.Pages.Home_Page import Product
-from Onboarding.Pages.Products_Page import Product_Table, Organization
+from Onboarding.Pages.Products_Page import Organization
 from Onboarding.Pages.Home_Page import Logout
 
 # Utility class for logging and reading data from Excel
@@ -19,8 +19,7 @@ result_data = utils.get_test_data("Select_Marketplace")
 @pytest.mark.usefixtures("setup")
 
 class TestCase_Marketplace_View:
-    @pytest.mark.parametrize(
-        ("username", "password", "org_name", "marketplace"), result_data)
+    @pytest.mark.parametrize(("username", "password", "org_name", "marketplace"), result_data)
 
     def test_marketplace(self, username, password, org_name, marketplace):
 
@@ -35,11 +34,12 @@ class TestCase_Marketplace_View:
         time.sleep(5)  # Wait for dashboard to load after clicking on the dashboard
 
         #Step 3: Click on the marketplace page and select the marketplace
+        time.sleep(5)
         self.marketplace = Organization(self.driver)
         self.marketplace.organization_for_marketplace_view(marketplace)
         time.sleep(5)
 
-        # Step 3: Logout of the application
+        # Step 4: Logout of the application
         self.lo = Logout(self.driver)
         self.lo.logout()
 
