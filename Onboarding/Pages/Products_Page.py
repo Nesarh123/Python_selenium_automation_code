@@ -74,35 +74,111 @@ class View(baseclass):
             super().__init__(driver)
             self.driver = driver
             self.logs = logs
-            self.actions = ActionChains(self.driver)
+            self.actions = ActionChains(self.driver)  # Initialize ActionChains for advanced mouse/keyboard actions
 
+        # XPath locator for the second view selection dropdown
         select_view_button = "(//span[@class = 'ant-select-selection-item'])[2]"
+        # XPath locator for selecting a specific view option by name
         select_view = "//div[@class = 'ant-select-item-option-content']//span[contains(text(),'{}')]"
 
+        # Wait until the view selection dropdown is clickable
         def click_view_button(self):
             return self.wait_for_clickability_of_element(By.XPATH, self.select_view_button)
 
+        # Wait until all matching view options are visible
         def click_view(self, view):
             return self.wait_for_visibility_of_all_elements(By.XPATH, self.select_view.format(view))
 
+        # Click on the view selection dropdown
         def view_button_click(self):
             self.click_view_button().click()
             self.logs.info("View button clicked")
 
+        # Click on the specific view from the list
         def view_click(self, view):
-            elements = self.click_view(view)
+            elements = self.click_view(view)  # Get all elements matching the view text
             for element in elements:
-                if element.text == view:
+                if element.text == view:  # Ensure we click the exact match
                     element.click()
             self.logs.info("View clicked")
 
+        # High-level method to perform full view selection process
         def view_select(self, view):
+            """
+            High-level method to select a specific view.
+            Combines clicking the dropdown and selecting the matching view.
+            """
             try:
-                self.view_button_click()
-                self.view_click(view)
+                self.view_button_click()  # Open dropdown
+                self.view_click(view)  # Select the desired view
                 self.logs.info("View Selected")
             except Exception as e:
                 self.logs.error(f"Unable to select view : {e}")
+                raise
+
+    class View_Creation_And_Updation_Reusable_Methods_(baseclass):
+        def __init__(self, driver, logs):
+            super().__init__(driver)
+            self.driver = driver
+            self.logs = logs
+            self.actions = ActionChains(self.driver)  # Initialize ActionChains for advanced actions
+            self.select_view = View.View_Selection(self.driver,
+                                                   self.logs)  # Create View_Selection instance for reusability
+
+        # XPath locator for "Create New View" button
+        create_view_button = "//span[normalize-space()='Create New View']"
+        # XPath locator for the view name input field
+        name_field = "//input[@id='name']"
+        # XPath locator for view option checkboxes by label text
+        checkboxes = "//span[@class='ant-checkbox-label'][normalize-space()='{}']"
+
+        # Wait until the "Create New View" button is clickable
+        def click_create_view_button(self):
+            return self.wait_for_clickability_of_element(By.XPATH, self.create_view_button)
+
+        # Wait until the name input field is visible
+        def input_name(self):
+            return self.wait_for_visibility_of_element(By.XPATH, self.name_field)
+
+        # Wait until all checkboxes matching the given label text are visible
+        def select_checkbox(self, view_options):
+            return self.wait_for_visibility_of_all_elements(By.XPATH, self.checkboxes.format(view_options))
+
+        # Click on the "Create New View" button
+        def create_view_button_click(self):
+            self.click_create_view_button().click()
+            self.logs.info("View button clicked")
+
+        # Enter the provided view name in the name field
+        def name_input(self, view_name):
+            self.input_name().send_keys(view_name)
+            self.logs.info("View name added successfully")
+
+        # Select a checkbox matching the given view option label
+        def checkbox_select(self, view_options):
+            for option in self.select_checkbox(view_options):
+                if option.text.strip() == view_options:  # Ensure exact label match before clicking
+                    option.click()
+            self.logs.info("Unchecked the unnecessary views and only necessary views are selected")
+
+        # High-level reusable method for both view creation and updation process
+        def view_creation_and_updation_reusable_methods(self, view, view_name, view_options):
+            """
+            Reusable workflow that:
+            1. Selects the given view.
+            2. Clicks on the 'Create New View' button.
+            3. Inputs the new view name.
+            4. Selects the specified view options.
+            This method can be used for both creating a new view and updating an existing one.
+            """
+            try:
+                self.select_view.view_select(view)  # Step 1: Select the view
+                time.sleep(5)  # Temporary delay to ensure elements load (can be replaced with explicit wait)
+                self.create_view_button_click()  # Step 2: Click 'Create New View'
+                self.name_input(view_name)  # Step 3: Enter the view name
+                self.checkbox_select(view_options)  # Step 4: Select necessary view options
+            except Exception as e:
+                self.logs.error(f"Unable to create or update view: {e}")
                 raise
 
     class View_Creation(baseclass):
@@ -111,70 +187,86 @@ class View(baseclass):
             super().__init__(driver)
             self.driver = driver
             self.logs = logs
-            self.actions = ActionChains(self.driver)
-            self.select_view = View.View_Selection(self.driver, self.logs)
+            self.actions = ActionChains(self.driver)  # Initialize ActionChains for advanced interactions
+            # Create reusable methods instance for view creation and updation
+            self.reuse_view_methods = View.View_Creation_And_Updation_Reusable_Methods_(self.driver, self.logs)
 
-        create_view_button = "//span[normalize-space()='Create New View']"
-        name_field = "//input[@id='name']"
-        checkboxes= "//span[normalize-space()= '{}']"
+        # XPath locator for OK button in the modal
         ok_button = "//div[@class='ant-modal-footer']//div//div//button[@type='button']"
+        # XPath locator for "Create New" button
         create_new_button = "//span[normalize-space()='Create New']"
-        update_existing_button = "//span[normalize-space()='Update Existing']"
+        # XPath locator for "Cancel" button
         cancel_button = "//span[normalize-space()='Cancel']"
 
-        def click_create_view_button(self):
-            return self.wait_for_clickability_of_element(By.XPATH, self.create_view_button)
+        name_field_error = "//div[@class='ant-form-item-explain-error']"
 
-        def input_name(self):
-            return self.wait_for_visibility_of_element(By.XPATH, self.name_field)
-
-        def select_checkbox(self, view_options):
-            return self.wait_for_visibility_of_all_elements(By.XPATH, self.checkboxes.format(view_options))
-
+        # Wait until the OK button is clickable
         def click_ok_button(self):
             return self.wait_for_clickability_of_element(By.XPATH, self.ok_button)
 
+        # Wait until the "Create New" button is clickable
         def click_create_new_button(self):
             return self.wait_for_clickability_of_element(By.XPATH, self.create_new_button)
 
+        def view_name_field_error(self):
+            return self.wait_for_visibility_of_element(By.XPATH, self.name_field_error)
+
+        # Wait until the "Cancel" button is clickable
         def click_cancel_button(self):
             return self.wait_for_clickability_of_element(By.XPATH, self.cancel_button)
 
-        def create_view_button_click(self):
-            self.click_create_view_button().click()
-            self.logs.info("View button clicked")
-
-        def name_input(self, view_name):
-            self.input_name().send_keys(view_name)
-            self.logs.info("View name added successfully")
-
-        def checkbox_select(self, view_options):
-            WebDriverWait(self.driver, 30).until(EC.invisibility_of_element_located(By.XPATH, "//div[@class ='ant-modal-wrap']"))
-            for option in self.select_checkbox(view_options):
-                if option.text.strip() == view_options:
-                    option.click()
-            self.logs.info("Unchecked the unnecessary views and only necessary views are selected")
-
+        # Click the OK button
         def ok_button_click(self):
             self.click_ok_button().click()
             self.logs.info("Ok button clicked")
 
+        # Click the "Create New" button
         def create_new_button_click(self):
             self.click_create_new_button().click()
             self.logs.info("Create new view button clicked")
 
+        # High-level method to create a new view
         def create_new_view(self, view, view_name, view_options):
             try:
-                self.select_view.view_select(view)
-                time.sleep(5)
-                self.create_view_button_click()
-                self.name_input(view_name)
-                self.checkbox_select(view_options)
-                self.ok_button_click()
-                self.create_new_button_click()
+                # Reuse common steps for selecting view, adding name, and selecting options
+                self.reuse_view_methods.view_creation_and_updation_reusable_methods(view, view_name, view_options)
+                self.ok_button_click()  # Confirm creation
+                self.create_new_button_click()  # Finalize new view creation
                 self.logs.info("New view created successfully")
+            except self.view_name_field_error().is_displayed():
+                self.logs.error(f"Name field is empty")
+                return
             except Exception as e:
                 self.logs.error(f"Unable to create new view : {e}")
+                raise
+
+    class View_Updation(baseclass):
+        def __init__(self, driver, logs):
+            super().__init__(driver)
+            self.driver = driver
+            self.logs = logs
+            self.actions = ActionChains(self.driver)
+            self.reuse_view_methods = View.View_Creation_And_Updation_Reusable_Methods_(self.driver, self.logs)
+            self.create_view = View.View_Creation(self.driver, self.logs)
+
+        # XPath locator for "Update Existing" button
+        update_existing_button = "//span[normalize-space()='Update Existing']"
+
+        def click_update_existing_button(self):
+            return self.wait_for_clickability_of_element(By.XPATH, self.update_existing_button)
+
+        def update_existing_button_click(self):
+            self.click_update_existing_button().click()
+            self.logs.info("Update existing button clicked")
+
+        def update_existing_view(self, view, view_name, view_options):
+            try:
+                self.reuse_view_methods.view_creation_and_updation_reusable_methods(view, view_name,view_options)
+                self.create_view.ok_button_click()
+                self.update_existing_button_click()
+                self.logs.info("View updated successfully")
+            except Exception as e:
+                self.logs.error(f"Unable to update new view : {e}")
                 raise
 
 class Visible_Columns_Filter(baseclass):
@@ -185,16 +277,20 @@ class Visible_Columns_Filter(baseclass):
     def __init__(self, driver):
         super().__init__(driver)
         self.driver = driver
-        self.actions = ActionChains(self.driver)
+        self.actions = ActionChains(self.driver)  # For performing advanced user interactions
 
+    # XPath locator for the "Visible Columns" cancel button
     cancel_button = "//span[normalize-space()='Visible Columns']"
 
+    # Wait until the cancel button for visible columns is clickable
     def click_cancel_button(self):
         return self.wait_for_clickability_of_element(By.XPATH, self.cancel_button)
 
+    # Click the cancel button to clear visible columns
     def cancel_button_click(self):
         try:
-            element = self.click_cancel_button()  # Get the element once
+            element = self.click_cancel_button()  # Get the element once to avoid stale reference
+            # Move to the element and click using ActionChains for better interaction handling
             self.actions.move_to_element(element).click(element).perform()
             self.logs.info("The visible columns are cleared")
         except Exception as e:
@@ -202,89 +298,99 @@ class Visible_Columns_Filter(baseclass):
             raise
 
 class Product_Table(baseclass):
+    class Product_Table(baseclass):
 
-    class Publish_To_Marketplace(baseclass):
-        # Initializing the logger for this class with INFO level
-        logs = utils.logger(loglevel=logging.INFO)
+        class Publish_To_Marketplace(baseclass):
+            # Initializing the logger for this class with INFO level
+            logs = utils.logger(loglevel=logging.INFO)
 
-        # Constructor to initialize the WebDriver instance
-        def __init__(self, driver):
-            super().__init__(driver)
-            self.driver = driver
-            self.actions = ActionChains(self.driver)
-            self.help = View.View_Selection(self.driver)
+            # Constructor to initialize the WebDriver instance
+            def __init__(self, driver):
+                super().__init__(driver)
+                self.driver = driver
+                self.actions = ActionChains(self.driver)  # For advanced user interactions
+                self.help = View.View_Selection(self.driver)  # Helper class for view selection
 
+            # XPath locators
+            select_cell_value = "//span[contains(normalize-space(.), '{}')]"  # Cell value containing specific variant ID
+            checkboxes_list = "//div[contains(@class,'rg-cell rg-checkboxCell-cell')]"  # All checkboxes in the product table
+            publish_to_marketplace_button = "//div[contains(@class,'rg-cell rg-checkboxCell-cell')]"  # Publish button locator
+            marketplace_button = "//span[normalize-space()='{}']"  # Specific marketplace option by name
+            market_place = "//div[@class='ant-modal-mask']"  # Modal overlay for marketplace selection
+            confirm_button = "//span[normalize-space()='Confirm']"  # Confirm button locator
+            proceed_confirmation_button = "//span[normalize-space()='YES']"  # Final confirmation "YES" button
 
-        select_cell_value = "//span[contains(normalize-space(.), '{}')]"
-        checkboxes_list = "//div[contains(@class,'rg-cell rg-checkboxCell-cell')]"
-        publish_to_marketplace_button = "//div[contains(@class,'rg-cell rg-checkboxCell-cell')]"
-        marketplace_button = "//span[normalize-space()='{}']"
-        market_place = "//div[@class='ant-modal-mask']"
-        confirm_button = "//span[normalize-space()='Confirm']"
-        proceed_confirmation_button = "//span[normalize-space()='YES']"
+            # Wait until a specific cell value is visible
+            def view_cell_value(self, id_variant):
+                return self.wait_for_visibility_of_element(By.XPATH, self.select_cell_value.format(id_variant))
 
-        def view_cell_value(self, id_variant):
-            return self.wait_for_visibility_of_element(By.XPATH, self.select_cell_value.format(id_variant))
+            # Wait until all checkboxes in the table are visible
+            def click_checkboxes_list(self):
+                return self.wait_for_visibility_of_all_elements(By.XPATH, self.checkboxes_list)
 
-        def click_checkboxes_list(self):
-            return self.wait_for_visibility_of_all_elements(By.XPATH, self.checkboxes_list)
+            # Wait until publish button is clickable
+            def click_publish_to_marketplace_button(self):
+                return self.wait_for_clickability_of_element(By.XPATH, self.publish_to_marketplace_button)
 
-        def click_publish_to_marketplace_button(self):
-            return self.wait_for_clickability_of_element(By.XPATH, self.publish_to_marketplace_button)
+            # Wait until specific marketplace option is clickable
+            def click_marketplace_button(self, marketplace):
+                return self.wait_for_clickability_of_element(By.XPATH, self.marketplace_button.format(marketplace))
 
-        def click_marketplace_button(self, marketplace):
-            return self.wait_for_clickability_of_element(By.XPATH, self.marketplace_button.format(marketplace))
+            # Wait until marketplace modal is visible
+            def click_market_place(self):
+                return self.wait_for_visibility_of_all_elements(By.XPATH, self.market_place)
 
-        def click_market_place(self):
-            return self.wait_for_visibility_of_all_elements(By.XPATH, self.market_place)
+            # Wait until confirm button is clickable
+            def click_confirm_button(self):
+                return self.wait_for_clickability_of_element(By.XPATH, self.confirm_button)
 
-        def click_confirm_button(self):
-            return self.wait_for_clickability_of_element(By.XPATH, self.confirm_button)
+            # Wait until proceed confirmation button is clickable
+            def click_proceed_confirmation_button(self):
+                return self.wait_for_clickability_of_element(By.XPATH, self.proceed_confirmation_button)
 
-        def click_proceed_confirmation_button(self):
-            return self.wait_for_clickability_of_element(By.XPATH, self.proceed_confirmation_button)
+            # Click the checkbox corresponding to a specific variant ID
+            def checkbox_click(self, id_variant):
+                for checkbox in self.click_checkboxes_list():
+                    if self.view_cell_value(id_variant).text.strip() == id_variant:
+                        checkbox.click()
+                        break
+                self.logs.info("Checkbox is clicked")
 
-        def checkbox_click(self, id_variant):
-            for checkbox in self.click_checkboxes_list():
-                if self.view_cell_value(id_variant).text.strip() == id_variant:
-                    checkbox.click()
-                    break
-            self.logs.info("Checkbox is clicked")
+            # Click the publish to marketplace button
+            def publish_to_marketplace_button_click(self):
+                self.click_publish_to_marketplace_button().click()
+                self.logs.info("Publish to marketplace button is clicked")
 
-        def publish_to_marketplace_button_click(self):
-            self.click_publish_to_marketplace_button().click()
-            self.logs.info("Publish to marketplace button is clicked")
+            # Click the specified marketplace option
+            def marketplace_button_click(self, marketplace):
+                try:
+                    for option in self.click_marketplace_button(marketplace):
+                        if option.text.strip() == str(marketplace):
+                            # Scroll into view before clicking
+                            self.driver.execute_script("arguments[0].scrollIntoView(true);", option)
+                            option.click()
+                        self.logs.info(f"Marketplace '{marketplace}' selected")
+                except Exception as e:
+                    self.logs.error(f"Could not select marketplace '{marketplace}': {e}")
+                    raise
 
-        def marketplace_button_click(self, marketplace):
-            try:
-                for option in self.click_marketplace_button(marketplace):
-                    if option.text.strip() == str(marketplace):
-                        self.driver.execute_script("arguments[0].scrollIntoView(true);", option)
-                        option.click()
-                    self.logs.info(f"Marketplace '{marketplace}' selected")
-            except Exception as e:
-                self.logs.error(f"Could not select marketplace '{marketplace}': {e}")
-                raise
+            # Click the confirm button in marketplace modal
+            def confirm_button_click(self):
+                self.click_confirm_button().click()
+                self.logs.info("Confirm button is clicked")
 
-        def confirm_button_click(self):
-            self.click_confirm_button().click()
-            self.logs.info("Confirm button is clicked")
+            # Click the final "YES" button to proceed
+            def proceed_confirmation_button_click(self):
+                self.click_proceed_confirmation_button().click()
+                self.logs.info("Proceed confirmation button is clicked")
 
-        def proceed_confirmation_button_click(self):
-            self.click_proceed_confirmation_button().click()
-            self.logs.info("Proceed confirmation button is clicked")
-
-        def publish_to_marketplace(self, view, variant, marketplace):
-            time.sleep(2)
-            self.help.view(view)
-            self.checkbox_click(variant)
-            self.publish_to_marketplace_button_click()
-            self.marketplace_button_click(marketplace)
-            self.confirm_button_click()
-            self.proceed_confirmation_button_click()
-            self.logs.info("Marketplace is selected")
-
-
-
-
-
+            # High-level method to publish a variant to a specific marketplace
+            def publish_to_marketplace(self, view, variant, marketplace):
+                time.sleep(2)  # Allow time for elements to load
+                self.help.view_select(view)  # Switch to the specified view
+                self.checkbox_click(variant)  # Select the checkbox for the variant
+                self.publish_to_marketplace_button_click()  # Click publish button
+                self.marketplace_button_click(marketplace)  # Choose marketplace
+                self.confirm_button_click()  # Click confirm
+                self.proceed_confirmation_button_click()  # Click YES to proceed
+                self.logs.info("Marketplace is selected")
