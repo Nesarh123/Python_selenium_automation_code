@@ -269,7 +269,114 @@ class View(baseclass):
                 self.logs.error(f"Unable to update new view : {e}")
                 raise
 
+
 class Visible_Columns_Filter(baseclass):
+    # Initializing the logger for this class with INFO level
+    logs = utils.logger(loglevel=logging.INFO)
+
+    # Constructor to initialize the WebDriver instance
+    def __init__(self, driver):
+        super().__init__(driver)
+        self.driver = driver
+        # For performing advanced user interactions (like hover, click)
+        self.actions = ActionChains(self.driver)
+
+    # XPath locator for the "Visible Columns" dropdown button
+    visible_column_button = "//div[@class = 'ant-select-selection-overflow']//following::span[normalize-space(text())='Visible Columns']"
+
+    # XPath locator for specific visible column option based on its name
+    visible_column_options = "//span[normalize-space() = '{}']"
+
+    # Wait until the "Visible Columns" dropdown button is clickable
+    def click_visible_column_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.visible_column_button)
+
+    # Wait until all matching visible column options are present in the DOM
+    def click_visible_column_options(self, visible_column_options):
+        return self.wait_for_visibility_of_all_elements(By.XPATH,
+                                                        self.visible_column_options.format(visible_column_options))
+
+    # Perform click action on the "Visible Columns" button
+    def visible_column_click(self):
+        element = self.click_visible_column_button()  # Get the element
+        self.actions.move_to_element(element).click().perform()  # Move and click
+        self.logs.info("Visible column button clicked")
+
+    # Select a specific visible column option from the dropdown
+    def visible_columns_options_select(self, visible_column_options):
+        for option in self.click_visible_column_options(visible_column_options):
+            if option.text.strip() == visible_column_options.strip():
+                option.click()
+        self.logs.info("Selected the visible_columns_options")
+
+    # High-level method to filter and display specific visible columns
+    def visible_columns_filtered(self, visible_column_options):
+        try:
+            self.click_visible_column_button()  # Ensure dropdown is open
+            self.click_visible_column_options(visible_column_options)  # Ensure options are visible
+            self.logs.info(f"{visible_column_options} columns are being displayed")
+        except Exception as e:
+            self.logs.error(f"Unable to select the visible columns due to: {e}")
+            raise
+
+class Filters(baseclass):
+    # Initializing the logger for this class with INFO level
+    logs = utils.logger(loglevel=logging.INFO)
+
+    # Constructor to initialize the WebDriver instance
+    def __init__(self, driver):
+        super().__init__(driver)
+        self.driver = driver
+
+    filter_button = "//span[normalize-space()='Filters']"
+
+    def click_filter_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.filter_button)
+
+    def filter_button_click(self):
+        try:
+            self.click_filter_button().click()
+            self.logs.info("Filter button clicked")
+        except Exception as e:
+            self.logs.error(f"Unable to click the filter button due to: {e}")
+            raise
+
+    class Marketplace_Mapping(baseclass):
+        # Constructor to initialize the WebDriver instance
+        def __init__(self, driver, logs):
+            super().__init__(driver)
+            self.driver = driver
+            self.logs = logs
+            self.filters = Filters
+
+        marketplace_mapping_button = "//span[contains(@class,'ant-collapse-header-text')]//span[contains(text(),'Marketplace Mapping')]"
+        marketplace_mapping_options = "//span[normalize-space()='{}']"
+
+        def click_marketplace_mapping_button(self):
+            return self.wait_for_clickability_of_element(By.XPATH, self.marketplace_mapping_options)
+
+        def select_marketplace_mapping_options(self, marketplace_mapping_options):
+            return self.wait_for_visibility_of_all_elements(By.XPATH, self.marketplace_mapping_options.format(marketplace_mapping_options))
+
+        def marketplace_mapping_button_click(self):
+            self.click_marketplace_mapping_button().click()
+            self.logs.info("Marketplace mapping button clicked")
+
+        def marketplace_mapping_options_select(self, marketplace_mapping_options):
+            self.select_marketplace_mapping_options(marketplace_mapping_options)
+            self.logs.info("Selected the marketplace mapping options")
+
+        def marketplace_mapping(self, marketplace_mapping_options):
+            try:
+                self.marketplace_mapping_button_click()
+                self.marketplace_mapping_options_select(marketplace_mapping_options)
+                self.logs.info("Filtered marketplace mapping")
+            except Exception as e:
+                self.logs.error(f"Unable to filter the marketplace mapping due to: {e}")
+                raise
+
+
+class Products_Variants_Toggle(baseclass):
     # Initializing the logger for this class with INFO level
     logs = utils.logger(loglevel=logging.INFO)
 
@@ -279,22 +386,30 @@ class Visible_Columns_Filter(baseclass):
         self.driver = driver
         self.actions = ActionChains(self.driver)  # For performing advanced user interactions
 
-    # XPath locator for the "Visible Columns" cancel button
-    cancel_button = "//span[normalize-space()='Visible Columns']"
+    toggle_button = "(//span[@class = 'ant-dropdown-trigger'])[1]"
+    product_variant_button = "//span[@class = 'ant-dropdown-menu-title-content']//span[normalize-space() = '{}']"
 
-    # Wait until the cancel button for visible columns is clickable
-    def click_cancel_button(self):
-        return self.wait_for_clickability_of_element(By.XPATH, self.cancel_button)
+    def click_toggle_button(self):
+        return self.wait_for_clickability_of_element(By.XPATH, self.toggle_button)
 
-    # Click the cancel button to clear visible columns
-    def cancel_button_click(self):
+    def click_product_variant_button(self, products_or_variants):
+        return self.wait_for_clickability_of_element(By.XPATH, self.product_variant_button.format(products_or_variants))
+
+    def toggle_button_click(self):
+        self.click_toggle_button().click()
+        self.logs.info("Products/Variants toggle button clicked")
+
+    def product_variant_button_click(self, products_or_variants):
+        self.click_product_variant_button(products_or_variants).click()
+        self.logs.info("Products/Variants button clicked")
+
+    def toggle_product_variant_button(self, products_or_variants):
         try:
-            element = self.click_cancel_button()  # Get the element once to avoid stale reference
-            # Move to the element and click using ActionChains for better interaction handling
-            self.actions.move_to_element(element).click(element).perform()
-            self.logs.info("The visible columns are cleared")
+            self.toggle_button_click()
+            self.product_variant_button_click(products_or_variants)
+            self.logs.info(f"Navigated to {products_or_variants} page")
         except Exception as e:
-            self.logs.error(f"Unable to clear visible columns: {e}")
+            self.logs.error(f"Unable to navigate to {products_or_variants} page due to: {e}")
             raise
 
 class Product_Table(baseclass):
