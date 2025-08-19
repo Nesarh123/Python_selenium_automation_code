@@ -2,6 +2,7 @@
 import logging
 import time
 
+from Flow.Pages.Filters_Page import Apply_Filter
 from selenium.webdriver import ActionChains
 from selenium.webdriver.common.by import By
 from selenium.common.exceptions import StaleElementReferenceException
@@ -347,13 +348,13 @@ class Filters(baseclass):
             super().__init__(driver)
             self.driver = driver
             self.logs = logs
-            self.filters = Filters
+            self.filters = Filters(driver)
 
         marketplace_mapping_button = "//span[contains(@class,'ant-collapse-header-text')]//span[contains(text(),'Marketplace Mapping')]"
-        marketplace_mapping_options = "//span[normalize-space()='{}']"
+        marketplace_mapping_options = "//span[@class = 'ant-checkbox-label'][normalize-space()='{}']"
 
         def click_marketplace_mapping_button(self):
-            return self.wait_for_clickability_of_element(By.XPATH, self.marketplace_mapping_options)
+            return self.wait_for_clickability_of_element(By.XPATH, self.marketplace_mapping_button)
 
         def select_marketplace_mapping_options(self, marketplace_mapping_options):
             return self.wait_for_visibility_of_all_elements(By.XPATH, self.marketplace_mapping_options.format(marketplace_mapping_options))
@@ -363,11 +364,14 @@ class Filters(baseclass):
             self.logs.info("Marketplace mapping button clicked")
 
         def marketplace_mapping_options_select(self, marketplace_mapping_options):
-            self.select_marketplace_mapping_options(marketplace_mapping_options)
+            for option in self.select_marketplace_mapping_options(marketplace_mapping_options):
+                if option.text.strip() == marketplace_mapping_options.strip():
+                    option.click()
             self.logs.info("Selected the marketplace mapping options")
 
         def marketplace_mapping(self, marketplace_mapping_options):
             try:
+                self.filters.filter_button_click()
                 self.marketplace_mapping_button_click()
                 self.marketplace_mapping_options_select(marketplace_mapping_options)
                 self.logs.info("Filtered marketplace mapping")
@@ -375,6 +379,139 @@ class Filters(baseclass):
                 self.logs.error(f"Unable to filter the marketplace mapping due to: {e}")
                 raise
 
+    class New_Tax_Float(baseclass):
+        # Constructor to initialize the WebDriver instance
+        def __init__(self, driver, logs):
+            super().__init__(driver)
+            self.driver = driver
+            self.logs = logs
+            self.actions = ActionChains(self.driver)
+            self.filters = Filters(driver)
+
+        new_tax_float_button = "//span[contains(@class,'ant-collapse-header-text')]//span[contains(text(),'New_Tax_Float')]"
+        new_tax_float_type = "(//span[contains(@title,'Equal')][normalize-space()='Equal'])[1]"
+        new_tax_float_type_options = "//div[contains(@id, 'New_Tax_Float')]//div[@title = '{}']"
+        new_tax_float_textarea = "//input[@id='New_Tax_Float']"
+
+        def click_new_tax_float_button(self):
+            return self.wait_for_clickability_of_element(By.XPATH, self.new_tax_float_button)
+
+        def click_new_tax_float_type(self):
+            return self.wait_for_clickability_of_element(By.XPATH, self.new_tax_float_type)
+
+        def select_new_tax_float_type(self, new_tax_float_options):
+            return self.wait_for_visibility_of_all_elements(By.XPATH, self.new_tax_float_type_options.format(new_tax_float_options))
+
+        def input_new_tax_float_textarea(self):
+            return self.wait_for_visibility_of_element(By.XPATH, self.new_tax_float_textarea)
+
+        def new_tax_float_click(self):
+            self.click_new_tax_float_button().click()
+            self.logs.info("New tax float button clicked")
+
+        def new_tax_float_type_click(self):
+            self.click_new_tax_float_type().click()
+            self.logs.info("New tax float type button clicked")
+
+        def new_tax_float_type_select(self, new_tax_float_options):
+            for element in self.select_new_tax_float_type(new_tax_float_options):
+                if element.text.strip() == new_tax_float_options.strip():
+                    self.actions.move_to_element(element).click().perform()
+            self.logs.info("Selected the new tax float type")
+
+        def new_tax_float_textarea_input(self, new_tax_float):
+            self.input_new_tax_float_textarea().send_keys(new_tax_float)
+            self.logs.info("New Tax Float text input added")
+
+        def new_tax_float(self, new_tax_float_options, new_tax_float):
+            try:
+                self.new_tax_float_click()
+                self.new_tax_float_type_click()
+                self.new_tax_float_type_select(new_tax_float_options)
+                self.new_tax_float_textarea_input(new_tax_float)
+                self.logs.info("Filtered new tax float text")
+            except Exception as e:
+                self.logs.error(f"Unable to click the new tax float text due to: {e}")
+                raise
+
+    class New_Tax_Int(baseclass):
+        # Constructor to initialize the WebDriver instance
+        def __init__(self, driver, logs):
+            super().__init__(driver)
+            self.driver = driver
+            self.logs = logs
+            self.actions = ActionChains(self.driver)
+            self.filters = Filters(driver)
+
+        new_tax_int_button = "//span[contains(@class,'ant-collapse-header-text')]//span[contains(text(),'New_Tax_Int')]"
+        new_tax_int_type = "(//span[contains(@title,'Equal')][normalize-space()='Equal'])[2]"
+        new_tax_int_type_options = "//div[contains(@id, 'New_Tax_Int')]//div[@title = '{}']"
+        new_tax_int_textarea = "//input[@id='New_Tax_Int']"
+
+        def click_new_tax_int_button(self):
+            return self.wait_for_clickability_of_element(By.XPATH, self.new_tax_int_button)
+
+        def click_new_tax_int_type(self):
+            return self.wait_for_clickability_of_element(By.XPATH, self.new_tax_int_type)
+
+        def select_new_tax_int_type(self, new_tax_int_options):
+            return self.wait_for_visibility_of_all_elements(By.XPATH, self.new_tax_int_type_options.format(new_tax_int_options))
+
+        def input_new_tax_int_textarea(self):
+            return self.wait_for_visibility_of_element(By.XPATH, self.new_tax_int_textarea)
+
+        def new_tax_int_click(self):
+            self.click_new_tax_int_button().click()
+            self.logs.info("New tax int button clicked")
+
+        def new_tax_int_type_click(self):
+            self.click_new_tax_int_type().click()
+            self.logs.info("New tax int type button clicked")
+
+        def new_tax_int_type_select(self, new_tax_int_options):
+            for element in self.select_new_tax_int_type(new_tax_int_options):
+                if element.text.strip() == new_tax_int_options.strip():
+                    self.actions.move_to_element(element).click().perform()
+            self.logs.info("Selected the new tax int type")
+
+        def new_tax_int_textarea_input(self, new_tax_int):
+            self.input_new_tax_int_textarea().send_keys(new_tax_int)
+            self.logs.info("New tax int text input added")
+
+        def new_tax_int(self, new_tax_int_options, new_tax_int):
+            try:
+                self.new_tax_int_click()
+                self.new_tax_int_type_click()
+                self.new_tax_int_type_select(new_tax_int_options)
+                self.new_tax_int_textarea_input(new_tax_int)
+                self.logs.info("Filtered new tax float text")
+            except Exception as e:
+                self.logs.error(f"Unable to click the new tax float text due to: {e}")
+                raise
+
+
+    class Apply_Filters(baseclass):
+        def __init__(self, driver, logs):
+            super().__init__(driver)
+            self.driver = driver
+            self.logs = logs
+
+        apply_filters_button = "//button[@type='submit']"
+
+        def click_apply_filters_button(self):
+            return self.wait_for_clickability_of_element(By.XPATH, self.apply_filters_button)
+
+        def apply_filters_button_click(self):
+            self.click_apply_filters_button().click()
+            self.logs.info("Apply filters button clicked")
+
+        def apply_filters(self):
+            try:
+                self.apply_filters_button_click()
+                self.logs.info("Filter applied successfully")
+            except Exception as e:
+                self.logs.error(f"Unable to apply filters due to: {e}")
+                raise
 
 class Products_Variants_Toggle(baseclass):
     # Initializing the logger for this class with INFO level
